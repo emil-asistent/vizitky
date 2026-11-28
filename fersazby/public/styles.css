@@ -1198,3 +1198,18 @@ html.lenis { scroll-behavior: auto; }
 }
 .offers.offers-home { padding-bottom: clamp(40px, 5vw, 72px); }
 .offers-home + .lead { padding-top: clamp(48px, 6vw, 88px); }
+
+/* Recenze menší na počítači (Denisa 28. 11.: „přijde mi, že jsou velké“) */
+@media (min-width: 861px) {
+  .rv-rail { gap: 16px; padding-top: 32px; }
+  .rv-card { flex-basis: clamp(250px, 21.5vw, 292px); border-radius: 20px; padding: 20px 20px 18px; }
+  .rv-card::after { font-size: 62px; right: 18px; }
+  .rv-tag { font-size: 10px; padding: 5px 9px; }
+  .rv-card h3 { margin-top: 12px; font-size: 16.5px; padding-right: 30px; }
+  .rv-card blockquote { margin-top: 8px; }
+  .rv-card blockquote p { font-size: 14px; line-height: 1.55; -webkit-line-clamp: 5; }
+  .rv-more { font-size: 13px; }
+  .rv-card footer { margin-top: 14px; padding-top: 14px; gap: 10px; }
+  .rv-av { width: 34px; height: 34px; font-size: 12.5px; }
+  .rv-card cite { font-size: 14px; }
+}
