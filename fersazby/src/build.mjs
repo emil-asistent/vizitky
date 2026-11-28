@@ -294,7 +294,7 @@ const heroV2 = () => `
       <h1>Sazba, která<br class="hv-br"> je k&nbsp;vám<br class="hv-br"> <em>prostě&nbsp;fér.</em></h1>
       <div class="hv-perks">
         <ul>${[['coins', 'Bez poplatků'], ['handshake', 'Nezávazně'], ['gauge', 'Rychlá odezva']].map(([i, t]) => `<li>${icon(i)}<span>${t}</span></li>`).join('')}</ul>
-        <p><b>Tým FérSazby</b>, ${SITE.clients} spokojených klientů po celé ČR</p>
+        <p><b>Tým FérSazby</b></p>
       </div>
     </div>
     <div class="hv-card" id="spocitat">
@@ -379,11 +379,11 @@ const FAQ = [
   ['Jsou sazby v kalkulačce konečné?', 'Jsou orientační. Konečnou sazbu stanoví banka podle vašich příjmů, výdajů a dalších okolností. Naším úkolem je vyjednat co nejlepší podmínky.'],
   ['Jak rychle se mi ozvete a jak to celé probíhá?', 'Obvykle do 24 hodin v pracovní dny. Krátce probereme situaci, porovnáme nabídky a při zájmu pomůžeme s vyřízením.'],
   ['Musím někam jezdit podepisovat do banky?', 'Nemusíte, většinu zvládneme pohodlně online.'],
-  ['Co se děje po sjednání úvěru nebo hypotéky?', 'Jsme k dispozici i dál, třeba při dotazech ke splátkám, pojištění nebo při budoucím refinancování.'],
-  ['Na co si můžu úvěr vzít?', 'Spotřebitelský úvěr typicky na cokoliv: neúčelově pro vaši potřebu, na rekonstrukci, auto, vybavení nebo cesty. Hypotéku na bydlení, tedy na nemovitost.'],
+  ['Co se děje po sjednání úvěru nebo hypotéky?', 'Jsme k dispozici i dál – třeba při dotazech ke splátkám, pojištění nebo při budoucím refinancování.'],
+  ['Na co si můžu úvěr vzít?', 'U spotřebitelských úvěrů typicky na cokoliv (neúčelově pro vaši potřebu, na rekonstrukci, auto, vybavení, cesty), u hypoték na bydlení na nemovitost.'],
   ['Co všechno můžu sloučit?', 'Spotřebitelské úvěry, kreditní karty, kontokorenty i půjčky od nebankovních společností. Výsledkem je jedna splátka u jedné banky.'],
   ['Co když mi v bance zamítli úvěr, půjde to u vás řešit?', 'Ano, u nás již zamítnutý úvěr v bance není žádným problémem.'],
-  ['Co když vím, že nemám dostatečný příjem?', 'I s tímto si poradíme. Známe metodiky jednotlivých bank, které příjmy i výdaje započítávají různě, a prověříme, kde to lze nastavit tak, aby žádost dávala smysl.'],
+  ['Co když vím, že nemám dostatečný příjem?', 'I s tímto si poradíme – známe metodiky jednotlivých bank, které příjmy i výdaje započítávají různě, a prověříme, kde to lze nastavit tak, aby žádost dávala smysl.'],
   ['Je možná delší splatnost u spotřebitelského úvěru více než 10 let?', 'Ano, ve většině případů to je možné, ale posoudíme možnosti podle vaší situace.'],
 ];
 
