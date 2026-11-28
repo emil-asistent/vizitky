@@ -101,7 +101,6 @@ ${logoSprite()}
       <a href="${b}#recenze" data-spy="recenze">Recenze</a>
     </nav>
     <div class="head-act">
-      <a class="head-tel" href="${SITE.phoneHref}" aria-label="Zavolat ${SITE.phone}">${icon('phone')}<span>${SITE.phone}</span></a>
       <a class="head-cta" href="${b}#kontakt" data-spy="kontakt">${icon('chat')}<span>Kontakt</span></a>
     </div>
     <button class="head-burger" type="button" aria-expanded="false" aria-controls="mobmenu" aria-label="Menu"><span></span><span></span></button>

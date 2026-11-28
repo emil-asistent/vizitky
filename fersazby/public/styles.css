@@ -1213,3 +1213,8 @@ html.lenis { scroll-behavior: auto; }
   .rv-av { width: 34px; height: 34px; font-size: 12.5px; }
   .rv-card cite { font-size: 14px; }
 }
+
+/* Hlavička na mobilu jen logo a menu, Kontakt a telefon jsou v menu (Vojta 28. 11.) */
+@media (max-width: 860px) {
+  .head-act { display: none; }
+}
