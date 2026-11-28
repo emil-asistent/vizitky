@@ -233,10 +233,10 @@ const hvBox = (name, label, val, min, max, step, unit, id, ends, cls = '') => `
 </div>`;
 const HV = {
   uver: (id) => hvBox('castka', 'Kolik potřebujete?', 300000, 20000, 2500000, 10000, 'Kč', id, ['20 tis.', '2,5 mil.'])
-    + hvBox('mesice', 'Splatnost', 240, 12, 240, 12, 'měs.', id, ['12 měs.', '240 měs.']),
+    + hvBox('mesice', 'Splatnost', 240, 12, 240, 1, 'měs.', id, ['12 měs.', '240 měs.']),
   konsolidace: (id) => hvBox('castka', 'Kolik celkem dlužíte?', 500000, 50000, 3000000, 10000, 'Kč', id, ['50 tis.', '3 mil.'])
     + hvBox('splatka', 'Kolik teď měsíčně splácíte?', 9500, 500, 80000, 100, 'Kč', id, ['500 Kč', '80 tis.'])
-    + hvBox('mesice', 'Nová splatnost', 240, 12, 240, 12, 'měs.', id, ['12 měs.', '240 měs.']),
+    + hvBox('mesice', 'Nová splatnost', 240, 12, 240, 1, 'měs.', id, ['12 měs.', '240 měs.']),
   hypoteka: (id) => hvBox('cena', 'Cena nemovitosti', 5000000, 500000, 30000000, 100000, 'Kč', id, ['0,5 mil.', '30 mil.'], 'hv-slim')
     + hvBox('castka', 'Výše hypotéky', 4000000, 300000, 25000000, 100000, 'Kč', id, ['0,3 mil.', '25 mil.'], 'hv-slim')
     + hvBox('roky', 'Splatnost', 30, 5, 30, 1, 'let', id, ['5 let', '30 let'], 'hv-slim hv-roky')
@@ -332,9 +332,9 @@ const steps = () => `
 // Loga bank a spořitelen, se kterými tým spolupracuje (Denisa 27. 11., obrázek + Trinity, Zonky, Cofidis, RSTS, Buřinka).
 // [soubor, název, výška v px]: výšky vyrovnávají vizuální váhu log, ne jejich rámeček.
 const BANK_LOGOS = [
-  ['kb.svg', 'Komerční banka', 34], ['csob.svg', 'ČSOB', 42], ['raiffeisenbank.svg', 'Raiffeisenbank', 36],
+  ['kb.webp', 'Komerční banka', 36], ['csob.svg', 'ČSOB', 42], ['raiffeisenbank.webp', 'Raiffeisenbank', 40],
   ['ceska-sporitelna.webp', 'Česká spořitelna', 46], ['mbank.svg', 'mBank', 34], ['oberbank.svg', 'Oberbank', 30],
-  ['unicredit.svg', 'UniCredit Bank', 25], ['csob-hypotecni-banka.svg', 'ČSOB Hypoteční banka', 46],
+  ['unicredit-bank.webp', 'UniCredit Bank', 26], ['csob-hypotecni-banka.svg', 'ČSOB Hypoteční banka', 46],
   ['trinity-bank.svg', 'Trinity Bank', 14], ['zonky.svg', 'Zonky', 28], ['cofidis.svg', 'Cofidis', 28],
   ['raiffeisen-stavebni-sporitelna.svg', 'Raiffeisen stavební spořitelna', 34], ['burinka.svg', 'Stavební spořitelna České spořitelny – Buřinka', 46],
 ];
