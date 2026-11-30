@@ -832,6 +832,22 @@ const homeV3 = () => home()
   .replace(NOTE_RE, '')
   .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>');
 writeFileSync(new URL('navrh-hero.html', OUT), homeV3());
+// ---------- NÁVRH 2 hera (Vojta 30. 11. 2026): světlý den místo noci, hlavní motiv 3D znak FérSazby ----------
+// Znak (procento s fajfkou) vyrenderovaný v Blenderu (scratchpad b3d/mark.py), krémové pozadí, tmavé písmo,
+// výhody jako tři odznaky, kalkulačka stejná. Jen /navrh-hero-2, ostrý úvod beze změny.
+const homeV4 = () => home()
+  .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/znak-3d-1200.webp">')
+  .replace('</head>', `<link rel="stylesheet" href="/hero-v4.css?v=${V}">\n</head>`)
+  .replace('<body class="pg-home">', '<body class="pg-home hv4">')
+  .replace('<header class="site-head" id="hlavicka">', '<header class="site-head is-solid is-day" id="hlavicka">')
+  .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<div class="hv-3d" aria-hidden="true"><img src="/assets/znak-3d-1200.webp" srcset="/assets/znak-3d-600.webp 432w, /assets/znak-3d-1200.webp 864w" sizes="(max-width: 860px) 70vw, 34vw" alt="" width="864" height="935" fetchpriority="high"></div>`)
+  .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
+  .replace(NOTE_RE, '')
+  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>')
+  .replace('</body>', `<script>(()=>{const h=document.querySelector('.hv'),m=document.querySelector('.hv-3d');if(!h||!m||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();m.style.setProperty('--x',((e.clientX-r.left)/r.width-.5).toFixed(3));m.style.setProperty('--y',((e.clientY-r.top)/r.height-.5).toFixed(3))});h.addEventListener('pointerleave',()=>{m.style.setProperty('--x',0);m.style.setProperty('--y',0)})})();</script>\n</body>`);
+writeFileSync(new URL('navrh-hero-2.html', OUT), homeV4());
+
 
 for (const c of ACTIVE) writeFileSync(new URL(c.slug + '.html', OUT), catPage(c));
 for (const c of CATS.filter((x) => x.active === false)) { const f = new URL(c.slug + '.html', OUT); if (existsSync(f)) unlinkSync(f); }
