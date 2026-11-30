@@ -41,3 +41,7 @@
   .hv3 .hv-perks li { font-size: 15px; gap: 7px; }
   .hv3 .hv-perks .ic { width: 20px; height: 20px; }
 }
+/* západ slunce za výhodami: jemný tmavý stín drží čitelnost na oranžové záři */
+.hv3 .hv-perks li, .hv3 .hv-team { text-shadow: 0 1px 14px rgba(13, 31, 58, .75), 0 0 2px rgba(13, 31, 58, .35); }
+.hv3 .hv-perks .ic, .hv3 .hv-team-mark { filter: drop-shadow(0 1px 6px rgba(13, 31, 58, .7)); }
+.hv3 .hv-perks .ic { color: #fff; }

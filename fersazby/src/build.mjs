@@ -820,13 +820,13 @@ writeFileSync(new URL('index.html', OUT), home());
 const NOTE_RE = /<p class="hv-note">[\s\S]*?<\/p>/g;
 const homeV3 = () => home()
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
-  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/hero-dum-2400.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-dum-m-1000.webp" media="(max-width: 860px)">')
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/hero-zapad-2400.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-zapad-m-1000.webp" media="(max-width: 860px)">')
   .replace('</head>', `<link rel="stylesheet" href="/hero-v3.css?v=${V}">\n</head>`)
   .replace('<body class="pg-home">', '<body class="pg-home hv3">')
   .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<picture class="hv-pic">
-      <source media="(max-width: 860px)" srcset="/assets/hero-dum-m-1000.webp">
-      <source media="(max-width: 1600px)" srcset="/assets/hero-dum-1600.webp">
-      <img src="/assets/hero-dum-2400.webp" alt="" width="2400" height="1350" fetchpriority="high">
+      <source media="(max-width: 860px)" srcset="/assets/hero-zapad-m-1000.webp">
+      <source media="(max-width: 1600px)" srcset="/assets/hero-zapad-1600.webp">
+      <img src="/assets/hero-zapad-2400.webp" alt="" width="2400" height="1350" fetchpriority="high">
     </picture>`)
   .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
   .replace(NOTE_RE, '')
