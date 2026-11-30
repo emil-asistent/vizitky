@@ -814,25 +814,23 @@ ${footer()}
 ${scripts()}`);
 
 writeFileSync(new URL('index.html', OUT), home());
-// ---------- NÁVRH hera s kartotékou bank (Vojta 30. 11. 2026), jen /navrh-hero, ostrý úvod beze změny ----------
-// Místo fotky obýváku: za výsledkem kalkulačky vyrůstají karty bank se splátkou, kterou byste platili u nich.
-const KX_LOGOS = Object.fromEntries(BANK_LOGOS.map(([f, n, h]) => [n, [f, h]]));
-const kxCards = (key) => {
-  const r = RATES[key], [P, n] = HV_INIT[key];
-  return [...r.banks].sort((a, b) => a[1] - b[1]).map(([name, rate], i) => {
-    const [f, h] = KX_LOGOS[name] || [];
-    return `<div class="kx-c" data-bank="${name}" style="--i:${i}"><div class="kx-row">${f ? `<img src="/assets/banky/${f}" alt="" style="--h:${h}">` : ''}<span class="kx-name">${name}</span><span class="kx-rate">${pct(rate)}</span><span class="kx-pay"><b>${fmt(pmt(P, rate, n))}</b> Kč</span></div></div>`;
-  }).join('');
-};
+// ---------- NÁVRH pozadí hera (Vojta 30. 11. 2026), jen /navrh-hero, ostrý úvod beze změny ----------
+// Stejné texty a kalkulačka jako ostrý úvod. Jiná fotka: dům za modré hodinky, nebe je tmavé samo,
+// takže nadpis i menu leží na něm bez přechodu přes fotku. Výhody v jednom řádku, poznámky pod tlačítkem.
+const NOTE_RE = /<p class="hv-note">[\s\S]*?<\/p>/g;
 const homeV3 = () => home()
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
-  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '')
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/hero-dum-2400.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-dum-m-1000.webp" media="(max-width: 860px)">')
   .replace('</head>', `<link rel="stylesheet" href="/hero-v3.css?v=${V}">\n</head>`)
   .replace('<body class="pg-home">', '<body class="pg-home hv3">')
-  .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, '<span class="kx-glow"></span>')
-  .replace('<div class="wrap hv-in">', `<div class="wrap hv-in">
-    <div class="kx" aria-hidden="true"><div class="kx-stage"><div class="kx-deck">${kxCards('uver')}</div></div><p class="kx-cap"><span>Stejný úvěr napřímo u banky</span></p></div>`)
-  .replace('</body>', `<script>window.FS_LOGOS=${JSON.stringify(KX_LOGOS)};</script>\n<script src="/hero-v3.js?v=${V}" defer></script>\n</body>`);
+  .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<picture class="hv-pic">
+      <source media="(max-width: 860px)" srcset="/assets/hero-dum-m-1000.webp">
+      <source media="(max-width: 1600px)" srcset="/assets/hero-dum-1600.webp">
+      <img src="/assets/hero-dum-2400.webp" alt="" width="2400" height="1350" fetchpriority="high">
+    </picture>`)
+  .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
+  .replace(NOTE_RE, '')
+  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>');
 writeFileSync(new URL('navrh-hero.html', OUT), homeV3());
 
 for (const c of ACTIVE) writeFileSync(new URL(c.slug + '.html', OUT), catPage(c));

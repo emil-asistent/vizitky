@@ -20,9 +20,13 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/poppins-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=mx3op4r0">
+<link rel="stylesheet" href="/styles.css?v=mx3phtrp">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FinancialService","@id":"https://fersazby.cz/#sluzba","name":"FérSazby","url":"https://fersazby.cz","email":"info@fersazby.cz","telephone":"+420 737 202 797","areaServed":"CZ","description":"Srovnání nových úvěrů, konsolidací a hypoték."}]}</script>
-<link rel="stylesheet" href="/hero-v3.css?v=mx3op4r0">
+<link rel="preload" as="image" href="/assets/hero-dum-2400.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="/assets/hero-dum-m-1000.webp" media="(max-width: 860px)">
+<link rel="preload" as="image" href="/assets/hero-dum-2400.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="/assets/hero-dum-m-1000.webp" media="(max-width: 860px)">
+<link rel="stylesheet" href="/hero-v3.css?v=mx3phtrp">
 </head>
 <body class="pg-home hv3">
 
@@ -52,16 +56,19 @@
   
 <section class="hv">
   <div class="hv-bg">
-    <span class="kx-glow"></span>
+    <picture class="hv-pic">
+      <source media="(max-width: 860px)" srcset="/assets/hero-dum-m-1000.webp">
+      <source media="(max-width: 1600px)" srcset="/assets/hero-dum-1600.webp">
+      <img src="/assets/hero-dum-2400.webp" alt="" width="2400" height="1350" fetchpriority="high">
+    </picture>
   </div>
   <div class="wrap hv-in">
-    <div class="kx" aria-hidden="true"><div class="kx-stage"><div class="kx-deck"><div class="kx-c" data-bank="mBank" style="--i:0"><div class="kx-row"><img src="/assets/banky/mbank.svg" alt="" style="--h:34"><span class="kx-name">mBank</span><span class="kx-rate">4,49 %</span><span class="kx-pay"><b>1 896</b> Kč</span></div></div><div class="kx-c" data-bank="Raiffeisenbank" style="--i:1"><div class="kx-row"><img src="/assets/banky/raiffeisenbank.webp" alt="" style="--h:40"><span class="kx-name">Raiffeisenbank</span><span class="kx-rate">4,90 %</span><span class="kx-pay"><b>1 963</b> Kč</span></div></div><div class="kx-c" data-bank="Trinity Bank" style="--i:2"><div class="kx-row"><img src="/assets/banky/trinity-bank.svg" alt="" style="--h:14"><span class="kx-name">Trinity Bank</span><span class="kx-rate">4,97 %</span><span class="kx-pay"><b>1 975</b> Kč</span></div></div><div class="kx-c" data-bank="Zonky" style="--i:3"><div class="kx-row"><img src="/assets/banky/zonky.svg" alt="" style="--h:28"><span class="kx-name">Zonky</span><span class="kx-rate">4,99 %</span><span class="kx-pay"><b>1 978</b> Kč</span></div></div><div class="kx-c" data-bank="Komerční banka" style="--i:4"><div class="kx-row"><img src="/assets/banky/kb.webp" alt="" style="--h:36"><span class="kx-name">Komerční banka</span><span class="kx-rate">5,19 %</span><span class="kx-pay"><b>2 011</b> Kč</span></div></div><div class="kx-c" data-bank="Česká spořitelna" style="--i:5"><div class="kx-row"><img src="/assets/banky/ceska-sporitelna.webp" alt="" style="--h:46"><span class="kx-name">Česká spořitelna</span><span class="kx-rate">5,29 %</span><span class="kx-pay"><b>2 028</b> Kč</span></div></div><div class="kx-c" data-bank="UniCredit Bank" style="--i:6"><div class="kx-row"><img src="/assets/banky/unicredit-bank.webp" alt="" style="--h:26"><span class="kx-name">UniCredit Bank</span><span class="kx-rate">5,49 %</span><span class="kx-pay"><b>2 062</b> Kč</span></div></div><div class="kx-c" data-bank="ČSOB" style="--i:7"><div class="kx-row"><img src="/assets/banky/csob.svg" alt="" style="--h:42"><span class="kx-name">ČSOB</span><span class="kx-rate">5,90 %</span><span class="kx-pay"><b>2 132</b> Kč</span></div></div><div class="kx-c" data-bank="Cofidis" style="--i:8"><div class="kx-row"><img src="/assets/banky/cofidis.svg" alt="" style="--h:28"><span class="kx-name">Cofidis</span><span class="kx-rate">8,99 %</span><span class="kx-pay"><b>2 697</b> Kč</span></div></div></div></div><p class="kx-cap"><span>Stejný úvěr napřímo u banky</span></p></div>
     <div class="hv-txt">
       <p class="hv-brand"><svg class="logo-svg logo-hero" viewBox="0 0 688 130" role="img" aria-label="FérSazby.cz"><use href="#logo-a1"/></svg></p>
       <h1>Sazba, která<br class="hv-br"> je k&nbsp;vám<br class="hv-br"> <em>prostě&nbsp;fér.</em></h1>
       <div class="hv-perks">
         <ul><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg><span>Bez poplatků</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg><span>Nezávazně</span></li><li><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Rychlá odezva</span></li></ul>
-        <p><b>Tým FérSazby</b></p>
+        <p class="hv-team"><svg class="mark-svg hv-team-mark" viewBox="0 0 96 96" aria-hidden="true"><use href="#logo-mark"/></svg><b>Tým FérSazby</b></p>
       </div>
     </div>
     <div class="hv-card" id="spocitat">
@@ -95,7 +102,7 @@
   <input class="range" type="range" min="12" max="240" step="1" value="240" data-for="mesice" aria-label="Splatnost, posuvník" tabindex="-1">
   <div class="range-ends"><span>12 měs.</span><span>240 měs.</span></div>
 </div></div>
-    <p class="hv-note"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Nezávazně a&nbsp;zdarma</span><span>Srovnání 9 bank</span><span>Údaje nikam neposíláme, dokud sami nechcete</span></p>
+    
   </div>
   
   <div class="hv-res">
@@ -105,6 +112,7 @@
     </div>
     <p class="hv-diff">o&nbsp;<b data-out="rozdil">884 Kč</b> měsíčně méně než u&nbsp;nejdražší banky</p>
     <button class="btn btn-go" type="submit"><span>Chci nový úvěr s fér sazbou</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>
   </div>
 </form>
 <form class="calc hv-calc hv-konsolidace" data-cat="konsolidace" data-slug="konsolidace" data-mode="home" id="calc-h-konsolidace" role="tabpanel" aria-labelledby="tab-konsolidace" hidden novalidate>
@@ -143,7 +151,7 @@
   <input class="range" type="range" min="12" max="240" step="1" value="240" data-for="mesice" aria-label="Nová splatnost, posuvník" tabindex="-1">
   <div class="range-ends"><span>12 měs.</span><span>240 měs.</span></div>
 </div></div>
-    <p class="hv-note"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Nezávazně a&nbsp;zdarma</span><span>Srovnání 9 bank</span><span>Údaje nikam neposíláme, dokud sami nechcete</span></p>
+    
   </div>
   
   <div class="hv-res">
@@ -153,6 +161,7 @@
     </div>
     <p class="hv-diff hv-save" data-hv="uspora">Ušetříte až <b>6 478 Kč</b> měsíčně</p>
     <button class="btn btn-go" type="submit"><span>Chci ušetřit na splátkách díky fér konsolidaci</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>
   </div>
 </form>
 <form class="calc hv-calc hv-hypoteka" data-cat="hypoteka" data-slug="hypoteka" data-mode="home" id="calc-h-hypoteka" role="tabpanel" aria-labelledby="tab-hypoteka" hidden novalidate>
@@ -198,7 +207,7 @@
   </div>
   <span class="hv-fix-n">Jak dlouho vám banka sazbu podrží.</span>
 </div></div>
-    <p class="hv-note"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Nezávazně a&nbsp;zdarma</span><span>Srovnání 9 bank</span><span>Údaje nikam neposíláme, dokud sami nechcete</span></p>
+    
   </div>
   
   <div class="hv-res">
@@ -208,6 +217,7 @@
     </div>
     <p class="hv-diff">o&nbsp;<b data-out="rozdil">2 404 Kč</b> měsíčně méně než u&nbsp;nejdražší banky</p>
     <button class="btn btn-go" type="submit"><span>Chci fér sazbu na hypotéku</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>
   </div>
 </form>
       </div>
@@ -982,8 +992,6 @@
 
 <script>window.FS_RATES={"uver":{"our":3.97,"banks":[["mBank",4.49],["Raiffeisenbank",4.9],["Trinity Bank",4.97],["Zonky",4.99],["Komerční banka",5.19],["Česká spořitelna",5.29],["UniCredit Bank",5.49],["ČSOB",5.9],["Cofidis",8.99]]},"konsolidace":{"our":3.97,"banks":[["mBank",4.49],["Raiffeisenbank",4.9],["Trinity Bank",4.97],["Zonky",4.99],["Komerční banka",5.19],["Česká spořitelna",5.29],["UniCredit Bank",5.49],["ČSOB",5.9],["Cofidis",8.99]]},"hypoteka":{"our":5.19,"banks":[["UniCredit Bank",5.39],["Česká spořitelna",5.69],["Raiffeisenbank",5.69],["ČSOB",5.74],["mBank",5.89],["Komerční banka",6.14]],"fix":{"3":{"our":5.19,"banks":[["UniCredit Bank",5.39],["Česká spořitelna",5.69],["Raiffeisenbank",5.69],["ČSOB",5.74],["mBank",5.89],["Komerční banka",6.14]]},"5":{"our":5.39,"banks":[["Česká spořitelna",5.59],["UniCredit Bank",5.79],["Raiffeisenbank",5.89],["mBank",5.99],["ČSOB",6.14],["Komerční banka",6.49]]},"7":{"our":5.49,"banks":[["Česká spořitelna",5.69],["UniCredit Bank",5.79],["Raiffeisenbank",5.89],["mBank",5.99],["ČSOB",6.14],["Komerční banka",6.49]]},"10":{"our":5.59,"banks":[["Česká spořitelna",5.79],["UniCredit Bank",5.89],["Raiffeisenbank",5.99],["mBank",6.09],["ČSOB",6.24],["Komerční banka",6.59]]}}}};</script>
 <script src="/lenis.min.js?v=1.1.20" defer></script>
-<script src="/app.js?v=mx3op4r0" defer></script>
-<script>window.FS_LOGOS={"Komerční banka":["kb.webp",36],"ČSOB":["csob.svg",42],"Raiffeisenbank":["raiffeisenbank.webp",40],"Česká spořitelna":["ceska-sporitelna.webp",46],"mBank":["mbank.svg",34],"Oberbank":["oberbank.svg",30],"UniCredit Bank":["unicredit-bank.webp",26],"ČSOB Hypoteční banka":["csob-hypotecni-banka.svg",46],"Trinity Bank":["trinity-bank.svg",14],"Zonky":["zonky.svg",28],"Cofidis":["cofidis.svg",28],"Raiffeisen stavební spořitelna":["raiffeisen-stavebni-sporitelna.svg",34],"Stavební spořitelna České spořitelny – Buřinka":["burinka.svg",46]};</script>
-<script src="/hero-v3.js?v=mx3op4r0" defer></script>
+<script src="/app.js?v=mx3phtrp" defer></script>
 </body>
 </html>

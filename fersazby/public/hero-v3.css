@@ -1,97 +1,43 @@
 /* =========================================================
-   NÁVRH hera: kartotéka bank (Vojta 30. 11. 2026), jen stránka /navrh-hero.
-   Fotka obýváku pryč. Kalkulačka je přední stěna kartotéky a za výsledkem z ní
-   vyrůstají karty bank: logo, sazba a splátka, kterou byste platili u nich.
-   Nejlevnější banka stojí nejblíž, nejdražší nejvýš vzadu.
+   NÁVRH pozadí hera (Vojta 30. 11. 2026), jen stránka /navrh-hero.
+   Stejné texty a kalkulačka jako ostrý úvod. Fotka domu za modré hodinky vyplní celé hero,
+   tmavé nebe vlevo nese nadpis i menu samo (žádný přechod přes fotku).
    ========================================================= */
-.hv3 .hv { --deckW: calc(var(--res) + 40px); --step: 44px;
-  --tw: min(640px, calc(100vw - 2 * var(--left) - var(--deckW) - 70px)); }
-.hv3 .hv-bg { background:
-  radial-gradient(60% 75% at 84% 62%, #1d3a60 0%, #17304f 30%, #12284a 55%, #0f2241 78%, var(--navy) 100%); }
-.hv3 .hv-bg::after { background:
-  linear-gradient(180deg, rgba(13, 31, 58, .55) 0, rgba(13, 31, 58, 0) 160px); }
-/* zrno proti pruhům v přechodu */
-.hv3 .hv-bg::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .32; mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.hv3 .hv-card { z-index: 2; }
-.hv3 .hv-txt { position: relative; z-index: 3; pointer-events: none; }
-.hv3 .hv-txt * { pointer-events: none; }
-
-/* ----- kartotéka ----- */
-.kx:not(.ready) .kx-c { opacity: 0; }
-.kx { position: absolute; z-index: 1; top: 0; right: calc(var(--gut) + 14px + (var(--res) - var(--deckW)) / 2); width: var(--deckW); height: var(--Y); pointer-events: none; }
-.kx-stage { position: absolute; inset: 0; }
-.kx-deck { --mx: 0; position: absolute; left: 0; right: 0; top: var(--ft, 300px); height: var(--ch, 220px); }
-.kx-c { --i: 0; --lift: 0px; position: absolute; inset: 0; border-radius: 20px; pointer-events: auto;
-  background: linear-gradient(180deg, #fff 0, #fff 30px, #f6f4ef 100%);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(13, 31, 58, .06), 0 -1px 0 rgba(13, 31, 58, .18);
-  transform-origin: 50% 0;
-  transform: translate(calc(var(--mx) * var(--i) * 1px), calc(var(--i) * var(--step) * -1 - var(--lift))) scale(calc(1 - var(--i) * .026)) rotate(var(--rot, 0deg));
-  transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .5s, filter .4s; }
-/* stín, který přední karta vrhá na tu za sebou */
-.kx-c::before { content: ''; position: absolute; left: 3%; right: 3%; bottom: 100%; height: 12px; pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 20, 40, 0), rgba(8, 20, 40, .05) 60%, rgba(8, 20, 40, .14)); border-radius: 50% 50% 0 0 / 100% 100% 0 0; filter: blur(3px); }
-/* vzdálenější karty jsou o kousek tmavší, jako v hloubce krabice */
-.kx-c::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--navy); opacity: calc(var(--i) * .016); transition: opacity .4s; }
-.kx-row { position: relative; z-index: 1; height: var(--step); display: flex; align-items: center; gap: 10px; padding: 0 18px 0 20px; color: var(--navy); }
-.kx-row img { height: calc(var(--h) * .56px); max-height: 26px; max-width: 122px; width: auto; flex: none; object-fit: contain; }
-.kx-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.kx-rate { margin-left: auto; font: 700 12.5px/1 var(--f-num); color: rgba(13, 31, 58, .48); letter-spacing: -.01em; white-space: nowrap; }
-.kx-pay { min-width: 92px; text-align: right; font: 600 12px/1 var(--f); color: rgba(13, 31, 58, .55); white-space: nowrap; }
-.kx-pay b { font: 900 18px/1 var(--f-num); letter-spacing: -.03em; color: var(--navy); }
-/* nejdražší banka vzadu nahoře: splátka do červena, ať je rozdíl vidět */
-.kx-c.is-max .kx-pay b { color: #b4473c; }
-/* najetí myší: karta se povytáhne z kartotéky a ukáže, o kolik víc byste platili */
-.kx-c:hover { --lift: 16px; }
-.kx-c:hover::after { opacity: 0; }
-.kx-more { position: absolute; z-index: 1; left: 20px; right: 18px; top: calc(var(--step) + 2px); display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: rgba(13, 31, 58, .6); opacity: 0; transition: opacity .3s; }
-.kx-more b { color: #b4473c; font-weight: 800; }
-.kx-c:hover .kx-more { opacity: 1; }
-/* příchod: karty dopadnou do kartotéky jedna po druhé */
-.kx-c.in { transform: translate(0, calc(var(--i) * var(--step) * -1 - 70vh)) scale(calc(1 - var(--i) * .026)); opacity: 0; transition: none; }
-.kx-c.out { transform: translate(0, calc(var(--i) * var(--step) * -1 - 60vh)) scale(calc(1 - var(--i) * .026)); opacity: 0; transition: transform .45s cubic-bezier(.5, 0, .9, .4), opacity .35s .1s; }
-
-/* popisek kartotéky: tenká linka a text vlevo od nejvyšší karty */
-.kx-cap { position: absolute; left: 14px; top: var(--capY, 120px); transform: translateY(-100%); display: flex; align-items: center; gap: 12px; white-space: nowrap;
-  font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .55); transition: bottom .8s cubic-bezier(.2, .8, .2, 1), opacity .5s; }
-.kx-cap::before { content: ''; width: 22px; height: 1px; background: rgba(153, 198, 195, .7); }
-
-@media (prefers-reduced-motion: reduce) { .kx-c, .kx-cap { transition: none !important; } }
-
-/* ----- počítač s užším oknem ----- */
-@media (max-width: 1180px) and (min-width: 861px) {
-  .hv3 .hv { --deckW: calc(var(--res) + 20px); }
-  .kx-cap { display: none; }
+.hv3 .hv-bg::after { display: none; }
+.hv3 .hv-pic { inset: 0; top: 0; right: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.hv3 .hv-pic img { object-fit: cover; object-position: 72% 50%; }
+.hv3 .hv-pic::after { background: none; }
+@media (min-width: 1200px) {
+  /* sloupec pro nadpis už neurčuje šířka rodiny na fotce */
+  .hv3 .hv { --col: min(640px, calc(100vw - var(--left) * 2 - 420px)); --col1: var(--col); }
+  .hv3 .hv-pic { top: 0; bottom: 0; }
+}
+@media (min-width: 861px) and (max-width: 1199.98px) {
+  .hv3 .hv { --tw: min(560px, 52vw); }
 }
 
-/* ----- mobil: nadpis, pod ním kartotéka, která vyrůstá z kalkulačky ----- */
+/* výhody v jednom řádku, pod nimi podpis týmu se znakem loga */
+.hv3 .hv-perks ul { gap: 10px clamp(18px, 2vw, 30px); }
+.hv3 .hv-perks li { font-size: clamp(15px, 1.15vw, 17px); }
+.hv3 .hv-perks .ic { width: 22px; height: 22px; }
+.hv3 .hv-team { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13.5px; color: #fff; }
+.hv3 .hv-team b { color: #fff; font-weight: 700; }
+.hv3 .hv-team-mark { width: 17px; height: 17px; flex: none; }
+
+/* záložky plné, ne průhledné přes fotku */
+.hv3 .hv-tabs button:not([aria-selected="true"]) { background: rgba(13, 31, 58, .92); }
+.hv3 .hv-tabs button:not([aria-selected="true"]):hover { background: var(--navy-3); }
+
+/* poznámky pod tlačítkem ve výsledku místo šedého řádku pod poli */
+.hv3 .hv-main { justify-content: center; }
+.hv-res-note { margin-top: 8px; text-align: center; font-size: 11.5px; line-height: 1.3; color: rgba(255, 255, 255, .5); }
+
+/* ----- mobil: dům nahoře přes celou šířku, nadpis na nebi pod ním ----- */
 @media (max-width: 860px) {
-  .hv3 .hv-bg { height: 120px; background: var(--navy); }
-  .hv3 .hv-bg::before { display: none; }
-  .hv3 .hv { background: radial-gradient(120% 40% at 50% 42%, #1d3a60 0%, #152e50 45%, var(--navy) 100%); }
-  .hv3 .hv-in { margin-top: -18px; display: flex; flex-direction: column; }
-  .hv3 .hv-txt { order: 1; padding-bottom: 0; }
-  .hv3 .hv h1 { font-size: 34px; line-height: 1.02; letter-spacing: -.04em; }
-  .hv3 .hv .hv-perks ul { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; }
-  .hv3 .hv .hv-perks li { font-size: 14px; gap: 7px; }
-  .hv3 .hv-perks li .ic { width: 19px; height: 19px; }
-  .hv3 .hv-perks p { display: none; }
-  .kx { order: 2; --step: 29px; position: relative; right: auto; top: auto; width: auto; margin: 24px 6px 0; height: calc(var(--n, 9) * var(--step) + 8px); overflow: hidden; }
-  .kx-deck { top: calc(var(--n, 9) * var(--step) - var(--step) + 8px - 0px); }
-  .kx-row { padding: 0 14px 0 16px; gap: 8px; }
-  .kx-row img { max-height: 16px; max-width: 90px; }
-  .kx-rate { font-size: 11px; }
-  .kx-pay b { font-size: 15px; }
-  .kx-pay { min-width: 76px; font-size: 11px; }
-  .kx-c { border-radius: 16px; }
-  .kx-cap { display: none; }
-  .kx-c:hover { --lift: 0px; }
-  .kx-more { display: none; }
-  .hv3 .hv-card { order: 3; margin-top: -2px; }
-  .hv3 .hv-tabs button:not([aria-selected="true"]) { background: #1b3253; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hv3 .hv-bg { height: 440px; }
+  .hv3 .hv-pic img { object-position: 50% 50%; }
+  .hv3 .hv-pic::after { background: linear-gradient(180deg, rgba(13, 31, 58, 0) 60%, var(--navy) 100%); }
+  .hv3 .hv-perks ul { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+  .hv3 .hv-perks li { font-size: 15px; gap: 7px; }
+  .hv3 .hv-perks .ic { width: 20px; height: 20px; }
 }
-
-/* málo karet (hypotéka): víc místa, rozdíl proti FérSazby je vidět rovnou */
-.kx.roomy .kx-row { height: calc(var(--step) * .58); margin-top: calc(var(--step) * .06); }
-.kx.roomy .kx-more { top: calc(var(--step) * .6); opacity: 1; }
-.kx.roomy .kx-c:hover { --lift: 0px; }
