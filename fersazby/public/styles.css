@@ -1220,3 +1220,95 @@ html.lenis { scroll-behavior: auto; }
 }
 /* +/- jdou podržet, na telefonu bez výběru textu a lupy (Denisa 29. 11.) */
 .money-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* =========================================================
+   RESPONZIVITA (Vojta 1. 12. 2026): mobil
+   ========================================================= */
+@media (max-width: 860px) {
+  /* poznámka pod kalkulačkou se láme jen mezi položkami, ne uprostřed věty */
+  .hv-note span { white-space: nowrap; }
+  .hv-note span:last-child { display: block; white-space: normal; }
+  .hv-note span:last-child::before { display: none; }
+  /* Poslední krok: výhody i na mobilu (Denisa je chtěla), jen úsporněji */
+  .lead-side .ticks { display: grid; gap: 8px; margin-top: 18px; }
+  .lead-side .ticks li { font-size: 15px; }
+  /* Tým poradců: všechna tři čísla v jednom řádku (13 nevisí samo) */
+  .tm-stats { grid-template-columns: auto auto auto; justify-content: space-between; gap: 18px; margin-top: 30px; }
+  .tm-stats dt { font-size: clamp(27px, 8.2vw, 36px); }
+  .tm-stats dd { font-size: 10.5px; letter-spacing: .08em; max-width: 13ch; }
+  /* větší dotykové plochy bez změny vzhledu */
+  .rv-more { padding: 10px 0; margin: -2px 0 -10px; }
+  .flip-go { padding: 12px 0; margin-top: 12px; }
+  .foot-nav { gap: 0; }
+  .foot-nav a { display: block; padding: 9px 0; }
+  .foot-sig-in > span a, .foot-gdpr { padding: 8px 0; }
+}
+@media (max-width: 520px) {
+  /* patička: čitelné písmo, když se nevejde do řádku, zalomí se */
+  .foot-sig-in { flex-wrap: wrap; justify-content: center; row-gap: 2px; column-gap: 18px; font-size: 11px; letter-spacing: .1em; padding-top: 10px; padding-bottom: 12px; }
+}
+@media (max-width: 380px) { .foot-sig-in { font-size: 10.5px; letter-spacing: .08em; } }
+
+/* ===== RESPONZIVITA: tablet na výšku (600–860 px), ne roztažený mobil ===== */
+@media (min-width: 600px) and (max-width: 860px) {
+  /* hero: vyšší fotka, stín pod hlavičkou kvůli čitelnosti loga, větší nadpis, výhody v řádku */
+  .hv-bg { height: 440px; }
+  .hv-pic::after { background: linear-gradient(180deg, rgba(13, 31, 58, .94) 0%, rgba(13, 31, 58, .7) 14%, rgba(13, 31, 58, .2) 26%, rgba(13, 31, 58, 0) 34%, rgba(13, 31, 58, 0) 46%, rgba(13, 31, 58, .85) 78%, var(--navy) 100%); }
+  .hv-in { margin-top: -190px; }
+  .hv h1 { font-size: clamp(40px, 6.2vw, 52px); line-height: 1.02; letter-spacing: -.04em; max-width: 14em; }
+  .hv-perks ul { flex-direction: row; flex-wrap: wrap; gap: 10px 26px; }
+  .hv-perks li { font-size: 18px; }
+  /* kalkulačka: pole vedle sebe, výsledek s tlačítkem vpravo */
+  .hv-body { padding: 24px 22px 22px; }
+  .hv-fields { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+  .hv-konsolidace .hv-fields > :last-child { grid-column: 1 / -1; }
+  .hv-hypoteka .hv-fields { grid-template-columns: 1fr 1fr; }
+  .hv-res { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 20px; padding: 20px 22px; }
+  .hv-res-top { grid-column: 1; }
+  .hv-res .hv-diff { grid-column: 1; }
+  .hv-res .btn-go { grid-column: 2; grid-row: 1 / 3; align-self: end; width: auto; margin-top: 0; padding: 10px 26px; }
+  .hv-res-top { justify-content: flex-start; gap: 40px; }
+  .hv-rate { text-align: left; }
+  /* služby: fotka a text vedle sebe místo obří fotky přes celou šířku */
+  .svc-head { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .svc-flip .svc-img { order: 2; }
+  .svc-img img { aspect-ratio: 4 / 5; }
+  .svc-lead { font-size: 17px; }
+  /* tým: čísla nad mapou s víc vzduchem */
+  .tm-stats { justify-content: start; gap: 22px 56px; }
+  .tm-stats dt { font-size: 44px; }
+  .tm-stats dd { font-size: 11.5px; }
+  .tm-map { max-width: 620px; margin-inline: auto; }
+  /* formuláře v rozumné šíři, ne přes celý tablet */
+  .lead-card, .ct-card, .contact-card { max-width: 640px; }
+}
+/* fotka hera na mobilu a tabletu začíná nahoře (pravidlo pro počítač ji posouvalo o 19 % výš a tmavý přechod pod logem byl mimo obraz) */
+@media (max-width: 860px) { .hv-pic { top: 0; left: 0; right: 0; width: 100%; height: 100%; aspect-ratio: auto; } }
+@media (min-width: 600px) and (max-width: 860px) {
+  /* patička na tabletu: odkazy v řádku, tlačítko jen tak široké, jak potřebuje */
+  .foot-nav { flex-direction: row; gap: 0 28px; }
+  .foot-btn { width: auto; justify-self: start; }
+  .rv-card { flex-basis: 360px; }
+}
+
+/* ===== RESPONZIVITA: velké monitory (Vojta 1. 12.: „aby to nebylo sražené uprostřed“) =====
+   Celé bloky se úměrně zvětší (zoom), ne jen roztáhnou. Zoom jde na obsah sekcí a na kalkulačku,
+   ne na celou stránku, protože by zvětšil i výšku okna (100vh) a hero by přeteklo. */
+@media (min-width: 1760px) {
+  :root { --Z: 1.12; }
+  .site-head .head-in, main .wrap:not(.hv-in), .site-foot .wrap, .hv-card, .hv-perks, .hv-team { zoom: var(--Z); }
+  .hv { --C: calc(294px * var(--Z)); --fmax: 98px; }
+  /* hero: šířka obsahu stejná jako u zvětšených sekcí */
+  .hv-in { max-width: calc(var(--wrap) * var(--Z)); }
+  /* pás recenzí leží mimo .wrap, zvětší se zvlášť; odsazení přepočtené tak, ať první karta lícuje s nadpisem */
+  .rv-rail { zoom: var(--Z); --pad: max(var(--gut), calc((100vw / var(--Z) - var(--wrap)) / 2 + var(--gut))); }
+  .hv { --left: max(var(--gut), calc((100vw - var(--wrap) * var(--Z)) / 2 + var(--gut))); }
+}
+@media (min-width: 2200px) {
+  :root { --Z: 1.3; }
+  .hv { --fmax: 116px; }
+}
+@media (min-width: 3000px) {
+  :root { --Z: 1.6; }
+  .hv { --fmax: 140px; }
+}
