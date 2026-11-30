@@ -832,16 +832,15 @@ const homeV3 = () => home()
   .replace(NOTE_RE, '')
   .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>');
 writeFileSync(new URL('navrh-hero.html', OUT), homeV3());
-// ---------- NÁVRH 2 hera (Vojta 30. 11. 2026): světlý den místo noci, hlavní motiv 3D znak FérSazby ----------
+// ---------- NÁVRH 2 hera (Vojta 30. 11. 2026): tmavě modré hero, hlavní motiv 3D znak FérSazby (světlou verzi Vojta odmítl) ----------
 // Znak (procento s fajfkou) vyrenderovaný v Blenderu (scratchpad b3d/mark.py), krémové pozadí, tmavé písmo,
 // výhody jako tři odznaky, kalkulačka stejná. Jen /navrh-hero-2, ostrý úvod beze změny.
 const homeV4 = () => home()
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
-  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/znak-3d-1200.webp">')
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/znak-3d-modry-1200.webp">')
   .replace('</head>', `<link rel="stylesheet" href="/hero-v4.css?v=${V}">\n</head>`)
   .replace('<body class="pg-home">', '<body class="pg-home hv4">')
-  .replace('<header class="site-head" id="hlavicka">', '<header class="site-head is-solid is-day" id="hlavicka">')
-  .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<div class="hv-3d" aria-hidden="true"><img src="/assets/znak-3d-1200.webp" srcset="/assets/znak-3d-600.webp 432w, /assets/znak-3d-1200.webp 864w" sizes="(max-width: 860px) 70vw, 34vw" alt="" width="864" height="935" fetchpriority="high"></div>`)
+  .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<div class="hv-3d" aria-hidden="true"><img src="/assets/znak-3d-modry-1200.webp" srcset="/assets/znak-3d-modry-600.webp 418w, /assets/znak-3d-modry-1200.webp 837w" sizes="(max-width: 860px) 70vw, 34vw" alt="" width="837" height="936" fetchpriority="high"></div>`)
   .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
   .replace(NOTE_RE, '')
   .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>')

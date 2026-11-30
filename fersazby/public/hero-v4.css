@@ -1,17 +1,14 @@
 /* =========================================================
    NÁVRH 2 hera (Vojta 30. 11. 2026), jen stránka /navrh-hero-2.
-   Opak návrhu 1 (dům v noci): světlé krémové hero za dne, tmavé písmo a jako jediný motiv
-   velký 3D znak FérSazby (procento s fajfkou) z Blenderu. Výhody jako tři odznaky,
-   kalkulačka stejná, záložky jako papírové karty.
+   Tmavě modré hero bez fotky, jediný motiv velký 3D znak FérSazby (bílé kroužky, tyrkysová fajfka
+   jako logo na tmavém podkladu) z Blenderu. Výhody jako tři odznaky, kalkulačka stejná.
+   Světlou krémovou verzi Vojta odmítl („víc v té modré, ať to ladí s webem“).
    ========================================================= */
-.hv4 .hv, .hv4 .hv-bg { background: var(--cream); color: var(--navy); }
+.hv4 .hv, .hv4 .hv-bg { background: var(--navy); }
 .hv4 .hv-bg::after { display: none; }
-/* jemné světlo za znakem, ať nevisí v plochém pozadí (široký měkký přechod bez hrany) */
+/* jemné prosvětlení modré za znakem (široký měkký přechod bez hrany) */
 .hv4 .hv-bg::before { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(42% 58% at 70% 44%, #fff 0%, rgba(255, 255, 255, .72) 30%, rgba(255, 255, 255, .3) 62%, rgba(255, 255, 255, 0) 100%); }
-
-/* hlavička nad světlým heroem: průhledná, tmavé logo a menu */
-.hv4 .site-head.is-day:not(.scrolled):not(.menu-open) { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  background: radial-gradient(44% 62% at 72% 44%, #23426b 0%, #1d3a60 22%, #172f51 48%, #122746 74%, rgba(13, 31, 58, 0) 100%); }
 
 /* 3D znak */
 .hv-3d { position: absolute; z-index: 0; --x: 0; --y: 0; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; perspective: 1200px; }
@@ -22,24 +19,19 @@
   .hv-3d img { animation: z3in 1.2s cubic-bezier(.2, .8, .2, 1) both .1s; }
   @keyframes z3in { from { opacity: 0; transform: translateY(40px) scale(.94); } }
 }
+.hv4 .hv h1 { text-shadow: none; }
 
-/* písmo tmavé, bez stínů z tmavé verze */
-.hv4 .hv h1 { color: var(--navy); text-shadow: none; }
-.hv4 .hv h1 em { color: var(--teal-dark); }
-
-/* výhody jako tři odznaky: tmavé kolečko s ikonou a popisek */
+/* výhody jako tři odznaky: kolečko s ikonou a popisek */
 .hv4 .hv-perks ul { gap: 12px clamp(20px, 2.2vw, 34px); }
-.hv4 .hv-perks li { gap: 11px; color: var(--navy); text-shadow: none; font-size: clamp(15px, 1.12vw, 17px); }
-.hv4 .hv-perks .ic { box-sizing: content-box; width: 20px; height: 20px; padding: 11px; border-radius: 50%; background: var(--navy); color: var(--teal); stroke-width: 1.9; }
-.hv4 .hv-team { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13.5px; color: var(--muted); text-shadow: none; }
-.hv4 .hv-team b { color: var(--navy); font-weight: 700; }
-.hv4 .hv-team-mark { width: 17px; height: 17px; flex: none; --m-r: var(--navy); --m-t: var(--teal-dark); }
+.hv4 .hv-perks li { gap: 11px; text-shadow: none; font-size: clamp(15px, 1.12vw, 17px); }
+.hv4 .hv-perks .ic { box-sizing: content-box; width: 20px; height: 20px; padding: 11px; border-radius: 50%; background: rgba(153, 198, 195, .14); box-shadow: inset 0 0 0 1px rgba(153, 198, 195, .3); color: var(--teal); stroke-width: 1.9; }
+.hv4 .hv-team { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13.5px; color: #fff; text-shadow: none; }
+.hv4 .hv-team b { font-weight: 700; }
+.hv4 .hv-team-mark { width: 17px; height: 17px; flex: none; }
 
-/* záložky jako papírové karty v krémové, vybraná bílá */
-.hv4 .hv-tabs button:not([aria-selected="true"]) { background: #E9E4D9; color: var(--navy); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.hv4 .hv-tabs button:not([aria-selected="true"]):hover { background: #DFD9CB; }
-.hv4 .hv-tabs button .ic, .hv4 .hv-tabs .hv-tr { color: var(--teal-dark); }
-.hv4 .hv-body { box-shadow: 0 40px 80px -40px rgba(13, 31, 58, .35), 0 12px 30px -18px rgba(13, 31, 58, .18); }
+/* záložky plné modré, vybraná bílá */
+.hv4 .hv-tabs button:not([aria-selected="true"]) { background: var(--navy-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hv4 .hv-tabs button:not([aria-selected="true"]):hover { background: var(--navy-3); }
 .hv4 .hv-main { justify-content: center; }
 .hv-res-note { margin-top: 8px; text-align: center; font-size: 11.5px; line-height: 1.3; color: rgba(255, 255, 255, .5); }
 
@@ -55,11 +47,10 @@
 /* ----- mobil: znak nahoře, pod ním nadpis ----- */
 @media (max-width: 860px) {
   .hv4 .hv-bg { height: 320px; }
-  .hv4 .hv-bg::before { background: radial-gradient(60% 50% at 50% 55%, #fff 0%, rgba(255, 255, 255, .5) 50%, rgba(255, 255, 255, 0) 100%); }
+  .hv4 .hv-bg::before { background: radial-gradient(70% 55% at 50% 58%, #22406a 0%, #1a3559 40%, #132a4a 70%, rgba(13, 31, 58, 0) 100%); }
   .hv-3d { inset: 84px 0 6px; }
   .hv4 .hv-in { margin-top: -10px; }
   .hv4 .hv-perks ul { flex-direction: row; flex-wrap: wrap; gap: 10px 18px; }
   .hv4 .hv-perks li { font-size: 15px; }
   .hv4 .hv-perks .ic { width: 17px; height: 17px; padding: 9px; }
-  .hv4 .hv-tabs button:not([aria-selected="true"]) { background: #E9E4D9; }
 }
