@@ -142,7 +142,22 @@
   $$('form.calc').forEach((form) => {
     $$('.money', form).forEach((box) => {
       const inp = $('.money-in', box), name = inp.name, step = +box.dataset.step;
-      $$('.money-btn', box).forEach((b) => b.addEventListener('click', () => { setVal(form, name, num(inp.value) + step * b.dataset.dir); calc(form); }));
+      // Klik = jeden krok, podržení = samo skáče dál a postupně zrychluje (Denisa 29. 11.)
+      $$('.money-btn', box).forEach((b) => {
+        const bump = () => { setVal(form, name, num(inp.value) + step * b.dataset.dir); calc(form); };
+        let t = null, n = 0;
+        const stop = () => { clearTimeout(t); t = null; };
+        const loop = () => { bump(); n++; t = setTimeout(loop, n < 6 ? 140 : n < 20 ? 70 : 35); };
+        b.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0) return;
+          e.preventDefault(); stop(); n = 0; bump();
+          try { b.setPointerCapture(e.pointerId); } catch {}
+          t = setTimeout(loop, 400);
+        });
+        ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach((ev) => b.addEventListener(ev, stop));
+        b.addEventListener('contextmenu', (e) => e.preventDefault());
+        b.addEventListener('click', (e) => { if (e.detail === 0) bump(); });
+      });
       inp.addEventListener('input', () => {
         const caret = inp.value.length - inp.selectionStart;
         const n = num(inp.value); inp.value = n ? fmt(n) : '';

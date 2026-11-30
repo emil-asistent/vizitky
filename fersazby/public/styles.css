@@ -1218,3 +1218,5 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 860px) {
   .head-act { display: none; }
 }
+/* +/- jdou podržet, na telefonu bez výběru textu a lupy (Denisa 29. 11.) */
+.money-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
