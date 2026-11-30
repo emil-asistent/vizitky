@@ -846,6 +846,61 @@ const homeV4 = () => home()
   .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>')
   .replace('</body>', `<script>(()=>{const h=document.querySelector('.hv'),m=document.querySelector('.hv-3d');if(!h||!m||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();m.style.setProperty('--x',((e.clientX-r.left)/r.width-.5).toFixed(3));m.style.setProperty('--y',((e.clientY-r.top)/r.height-.5).toFixed(3))});h.addEventListener('pointerleave',()=>{m.style.setProperty('--x',0);m.style.setProperty('--y',0)})})();</script>\n</body>`);
 writeFileSync(new URL('navrh-hero-2.html', OUT), homeV4());
+// ---------- NÁVRH 3 hera (Vojta 30. 11. 2026): „bankovka“ ----------
+// Za heroem ochranná rozeta jako na penězích (gilošé, počítané křivky), hlavní motiv obří živé číslo,
+// kolik klient ušetří proti nejdražší bance za celou splatnost. Texty a kalkulačka stejné. Jen /navrh-hero-3.
+// Gilošé jako na bankovce: pásy z vlnitých linek r = R + A·sin(n·t + φ), dvě proti sobě posunuté rodiny se prolínají.
+// Linky jsou v samostatném souboru (/assets/rozeta.svg, ať HTML nebobtná), mikrotext po obvodu je inline.
+const rozetaSvg = () => {
+  const band = (R, A, n, K, pts) => {
+    const out = [];
+    for (const fam of [0, 1]) for (let k = 0; k < K; k++) {
+      const ph = (k / K) * Math.PI * 2 / n * (fam ? -1 : 1) + (fam ? Math.PI / n : 0);
+      let d = '';
+      for (let i = 0; i <= pts; i++) {
+        const t = (i / pts) * Math.PI * 2;
+        const r = R + A * Math.sin(n * t + ph * n) * (fam ? 1 : 1);
+        d += (i ? 'L' : 'M') + Math.round(r * Math.cos(t) * 2) / 2 + ' ' + Math.round(r * Math.sin(t) * 2) / 2;
+      }
+      out.push(`<path class="b${fam}" d="${d}Z"/>`);
+    }
+    return out.join('');
+  };
+  const circ = (r, c = 'c') => `<circle class="${c}" r="${r}"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-560 -560 1120 1120"><style>path,circle{fill:none;stroke-width:1.1}.b0{stroke:#99C6C3;stroke-opacity:.5}.b1{stroke:#BFDCDA;stroke-opacity:.32}.c{stroke:#99C6C3;stroke-opacity:.55}.c2{stroke:#99C6C3;stroke-opacity:.3}</style>
+${band(494, 16, 90, 7, 1440)}${circ(516)}${circ(472)}
+${band(370, 34, 54, 9, 1200)}${circ(410, 'c2')}${circ(330, 'c2')}
+${band(250, 30, 36, 8, 900)}${circ(214, 'c2')}
+</svg>`;
+};
+writeFileSync(new URL('assets/rozeta.svg', OUT), rozetaSvg());
+const guilloche = () => {
+  const text = 'FÉRSAZBY · FÉR SAZBA · ÚVĚR · KONSOLIDACE · HYPOTÉKA · ';
+  return `<img class="g-img" src="/assets/rozeta.svg?v=${V}" alt="" width="1120" height="1120">
+<svg class="g-svg" viewBox="-560 -560 1120 1120" aria-hidden="true">
+  <defs><path id="g-tp" d="M-441 0a441 441 0 1 1 882 0a441 441 0 1 1 -882 0"/></defs>
+  <text class="g-t"><textPath href="#g-tp">${text.repeat(3)}</textPath></text>
+</svg>`;
+};
+const homeV5 = () => home()
+  .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '')
+  .replace('</head>', `<link rel="stylesheet" href="/hero-v5.css?v=${V}">\n</head>`)
+  .replace('<body class="pg-home">', '<body class="pg-home hv5">')
+  .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<div class="g-wrap">${guilloche()}</div>`)
+  .replace('<div class="wrap hv-in">', `<div class="wrap hv-in">
+    <div class="sv" aria-live="polite">
+      <p class="sv-k">Tolik můžete ušetřit</p>
+      <p class="sv-n"><b data-sv="total">0</b><i>Kč</i></p>
+      <p class="sv-s"><span data-sv="term">za 20 let</span> proti nejdražší bance</p>
+      <p class="sv-cmp"><span>S FérSazby <b data-sv="our">0 Kč</b> měsíčně</span><span>U nejdražší banky <s data-sv="worst">0 Kč</s></span></p>
+    </div>`)
+  .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
+  .replace(NOTE_RE, '')
+  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>')
+  .replace('</body>', `<script src="/hero-v5.js?v=${V}" defer></script>\n</body>`);
+writeFileSync(new URL('navrh-hero-3.html', OUT), homeV5());
+
 
 
 for (const c of ACTIVE) writeFileSync(new URL(c.slug + '.html', OUT), catPage(c));

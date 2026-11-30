@@ -1,0 +1,78 @@
+/* =========================================================
+   NÁVRH 3 hera „bankovka“ (Vojta 30. 11. 2026), jen stránka /navrh-hero-3.
+   Tmavě modré pozadí s ochrannou rozetou jako na bankovce (počítané křivky v build.mjs),
+   hlavní motiv obří živé číslo úspory. Texty a kalkulačka stejné jako ostrý úvod.
+   ========================================================= */
+.hv5 .hv, .hv5 .hv-bg { background: var(--navy); }
+.hv5 .hv-bg::after { display: none; }
+/* měkké prosvětlení za číslem (široký přechod bez hrany) */
+.hv5 .hv-bg::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(46% 60% at 74% 42%, #1f3d66 0%, #1a355a 26%, #142c4d 54%, #102443 78%, rgba(13, 31, 58, 0) 100%); }
+
+/* rozeta */
+.g-wrap { position: absolute; top: 54%; left: 74%; width: min(106vh, 960px); aspect-ratio: 1; transform: translate(-50%, -54%); pointer-events: none; }
+.g-svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
+/* střed rozety ztlumený, ať číslo leží na klidné ploše */
+.g-wrap { -webkit-mask-image: radial-gradient(closest-side, rgba(0,0,0,.18) 0%, rgba(0,0,0,.22) 38%, rgba(0,0,0,.75) 62%, #000 76%, #000 100%); mask-image: radial-gradient(closest-side, rgba(0,0,0,.18) 0%, rgba(0,0,0,.22) 38%, rgba(0,0,0,.75) 62%, #000 76%, #000 100%); }
+.g-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-svg { position: absolute; inset: 0; }
+.g-t { fill: rgba(153, 198, 195, .34); font: 700 13px/1 var(--f); letter-spacing: .32em; }
+@media (prefers-reduced-motion: no-preference) {
+  .g-img, .g-svg { animation: gspin 240s linear infinite; }
+  @keyframes gspin { to { transform: rotate(360deg); } }
+  .g-wrap { animation: gin 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes gin { from { opacity: 0; transform: translate(-50%, -54%) scale(.92); } }
+}
+
+/* obří číslo úspory */
+.sv { position: absolute; z-index: 1; right: var(--gut); text-align: right; color: #fff; pointer-events: none; }
+.sv-k { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--teal); }
+.sv-n { display: flex; justify-content: flex-end; align-items: baseline; gap: .14em; margin-top: 10px; font: 900 clamp(76px, 9.6vw, 168px)/.86 var(--f-num); letter-spacing: -.055em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sv-n b { font-weight: 900; text-shadow: 0 10px 60px rgba(13, 31, 58, .6); }
+.sv-n i { font-style: normal; font-size: .3em; letter-spacing: -.02em; color: var(--teal); }
+.sv-s { margin-top: 14px; font-size: clamp(15px, 1.15vw, 18px); font-weight: 600; color: rgba(255, 255, 255, .8); }
+.sv-cmp { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 13.5px; color: rgba(255, 255, 255, .6); }
+.sv-cmp b { color: var(--teal); font-weight: 800; }
+.sv-cmp s { color: rgba(255, 255, 255, .85); font-weight: 700; text-decoration-color: #e07a6f; text-decoration-thickness: 2px; }
+
+.hv5 .hv h1 { text-shadow: none; }
+.hv5 .hv-perks li { text-shadow: none; }
+.hv5 .hv-team { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13.5px; color: #fff; }
+.hv5 .hv-team-mark { width: 17px; height: 17px; flex: none; }
+.hv5 .hv-tabs button:not([aria-selected="true"]) { background: var(--navy-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hv5 .hv-tabs button:not([aria-selected="true"]):hover { background: var(--navy-3); }
+.hv5 .hv-main { justify-content: center; }
+.hv-res-note { margin-top: 8px; text-align: center; font-size: 11.5px; line-height: 1.3; color: rgba(255, 255, 255, .5); }
+
+@media (min-width: 1200px) {
+  .hv5 .hv { --col: min(560px, calc(100vw - var(--left) * 2 - 600px)); --col1: var(--col); }
+  .sv { right: 0; top: calc(var(--hh) + 10px); bottom: calc(var(--m) + var(--C) + 34px); display: flex; flex-direction: column; justify-content: center; }
+}
+@media (min-width: 861px) and (max-width: 1199.98px) {
+  .hv5 .hv { --tw: min(480px, 46vw); }
+  .sv { top: 90px; height: calc(var(--Y) - 110px); right: var(--gut); display: flex; flex-direction: column; justify-content: center; }
+  .sv-n { font-size: 8.6vw; }
+}
+/* ----- mobil: nadpis, pod ním číslo úspory na rozetě, pak kalkulačka ----- */
+@media (max-width: 860px) {
+  .hv5 .hv-bg { position: absolute; inset: 0; height: auto; z-index: -1; }
+  .hv5 .hv-bg::before { background: radial-gradient(90% 40% at 50% 46%, #1d3a60 0%, #152e50 50%, rgba(13, 31, 58, 0) 100%); }
+  .g-wrap { top: 440px; left: 60%; width: 660px; transform: translate(-50%, -50%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 24%, rgba(0,0,0,.8) 44%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.8) 80%);
+    mask-image: linear-gradient(180deg, transparent 0%, transparent 24%, rgba(0,0,0,.8) 44%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.8) 80%); }
+  @keyframes gin { from { opacity: 0; transform: translate(-50%, -50%) scale(.92); } }
+  .hv5 .hv-in { margin-top: 0; padding-top: 96px; display: flex; flex-direction: column; }
+  .hv5 .hv-txt { order: 1; }
+  .sv { order: 2; position: relative; right: auto; text-align: left; margin: 22px 0 24px; }
+  .sv-k { font-size: 11px; }
+  .sv-s { margin-top: 10px; font-size: 15px; }
+  .sv-cmp { margin-top: 8px; gap: 2px 14px; font-size: 12.5px; }
+  .hv5 .hv-team { margin-top: 10px; }
+  .sv-n { justify-content: flex-start; font-size: 17vw; margin-top: 6px; }
+  .sv-cmp { justify-content: flex-start; }
+  .hv5 .hv-card { order: 3; }
+  .hv5 .hv-perks ul { flex-direction: row; flex-wrap: wrap; gap: 8px 16px; }
+  .hv5 .hv-perks { margin-top: 14px; }
+  .hv5 .hv-perks li { font-size: 15px; }
+  .hv5 .hv-perks .ic { width: 20px; height: 20px; }
+}
