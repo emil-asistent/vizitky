@@ -393,7 +393,6 @@ const FAQ = [
   ['Co všechno můžu sloučit?', 'Spotřebitelské úvěry, kreditní karty, kontokorenty i půjčky od nebankovních společností. Výsledkem je jedna splátka u jedné banky.'],
   ['Co když mi v bance zamítli úvěr, půjde to u vás řešit?', 'Ano, u nás již zamítnutý úvěr v bance není žádným problémem.'],
   ['Co když vím, že nemám dostatečný příjem?', 'I s tímto si poradíme – známe metodiky jednotlivých bank, které příjmy i výdaje započítávají různě, a prověříme, kde to lze nastavit tak, aby žádost dávala smysl.'],
-  ['Je možná delší splatnost u spotřebitelského úvěru více než 10 let?', 'Ano, ve většině případů to je možné, ale posoudíme možnosti podle vaší situace.'],
 ];
 
 const faq = (key) => `
