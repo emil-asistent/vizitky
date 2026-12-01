@@ -117,3 +117,11 @@ Zpráva + 14 screenů v `podklady/denisa-2026-11-27-whatsapp/`. Hotovo: sazby ú
 ### 1. 12. večer: kontrola všech Denisiných požadavků proti živému webu (Vojta)
 Zdroje: maily 19., 20., 22. a 27. 11. (Gmail, přeposlané Vojtou), Poznámky.pdf 27. 11. (13 stran), WhatsApp přes iMessage 27. 11. (text + 14 screenů), 29. 11., 30. 11. a 1. 12. Na živém webu Playwrightem na 1440 px i 390 px ověřeno 34 textů (tlačítka, patička, karty konsolidace a hypotéky přední i zadní strana, FAQ v jejím pořadí, banky, čísla), žádná zmínka o Denise mimo GDPR, žádné MONETA, ESSOX ani pojištění, sazby spotřebitelských úvěrů a hypoték po fixacích přesně podle ní, splatnost 240 a ruční zápis, podržení +/−, mapa, loga (14), formuláře. Telefon jen v mobilním menu a ve strukturovaných datech.
 Nejistota: u screenů z 27. 11. se při přeposlání ztratily její texty (20:49 zakroužkovaných 155 měs., 21:15 červený rámeček kolem výhod v mobilním heru, 21:21, 21:54, 21:58, 22:03, 22:07). Všechny zakroužkované věci jsou opravené podle toho, co je z obrázku vidět, ale přesné zadání bez jejích textů ověřit nejde. Vojta má poslat screeny WhatsAppu 27.–30. 11. stejně jako 1. 12.
+
+### 1. 12. pozdě večer: celý WhatsApp s Denisou (34 screenů, podklady/denisa-whatsapp-cela)
+Z kompletní konverzace vyplynuly 4 věci, které chyběly (texty se dřív ztratily při přeposílání fotek), všechny hotové a nasazené:
+- „Přehodit loga pod nabídky“: blok log je pod srovnáním bank (za poznámkou o orientačních sazbách), ne pod herem.
+- Loga bank přímo ve srovnání sazeb (`OFFER_LOGOS` v build.mjs, `window.FS_LOGOS`), u hypoték ČSOB Hypoteční banka místo ČSOB (data.mjs). RSS a Buřinka bez sazeb, jen v logách.
+- Menu podle ní: Úvěr, Konsolidace, Hypotéka, Jak to funguje, Kdo za tím stojí, Časté dotazy, Kontakt; v mobilním menu bez telefonu, jen e-mail. 861–1090 px jen služby (jinak se lišta nevejde).
+- Na úvodu jen jedna služba podle volby v menu nebo v kalkulačce (`.svc-sw`, app.js `showSvc`), bez čísel 01–03, pak Proč přes FérSazby, Jak to funguje, Recenze, Kdo za tím stojí, Časté dotazy, Kontakt.
+Mimo web: ptá se, jestli Vojta mluvil s kolegou na Google Ads (19:38). Vojta jí 15:03 slíbil SEO a GEO.
