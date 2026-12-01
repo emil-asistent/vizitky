@@ -229,7 +229,9 @@
     // Pruh: tyrkysová část = splátka s fér sazbou, šrafovaná = kolik byste u banky platili navíc.
     list.innerHTML = rows.map((r, i) => {
       const base = worst ? (s.pay / worst) * 100 : 0, over = worst ? ((r.pay - s.pay) / worst) * 100 : 0;
-      return `<li><span class="ol-bank">${r.bank}</span><span class="ol-bar" role="img" aria-label="Navíc ${kc(r.pay - s.pay)} měsíčně"><i class="b0" style="width:${base.toFixed(1)}%"></i><i class="b1" style="width:${over.toFixed(1)}%;animation-delay:${i * 50}ms"></i></span><span class="ol-rate">${pct(r.rate)}</span><span class="ol-pay"><b>${kc(r.pay)}</b><small>+${kc(r.pay - s.pay)}</small></span></li>`;
+      const lg = (window.FS_LOGOS || {})[r.bank];
+      const name = lg ? `<img class="ol-logo" src="/assets/banky/${lg[0]}" alt="" style="height:${lg[1]}px" decoding="async"><span class="sr">${r.bank}</span>` : r.bank;
+      return `<li><span class="ol-bank" title="${r.bank}">${name}</span><span class="ol-bar" role="img" aria-label="Navíc ${kc(r.pay - s.pay)} měsíčně"><i class="b0" style="width:${base.toFixed(1)}%"></i><i class="b1" style="width:${over.toFixed(1)}%;animation-delay:${i * 50}ms"></i></span><span class="ol-rate">${pct(r.rate)}</span><span class="ol-pay"><b>${kc(r.pay)}</b><small>+${kc(r.pay - s.pay)}</small></span></li>`;
     }).join('');
     const more = $('[data-o="more"]');
     if (more && !list.dataset.all) { list.classList.add('short'); more.hidden = rows.length <= 5; more.textContent = `Ukázat všech ${rows.length} bank`; }
@@ -556,6 +558,26 @@
         if (window.dataLayer) window.dataLayer.push({ event: 'kontakt_odeslan', tema: data.tema });
       } catch (ex) { err(ex.message); } finally { btn.disabled = false; btn.style.opacity = ''; }
     });
+  }
+
+  /* ---------- úvod: vždy jen jedna služba (Denisa 27. 11.: po kliknutí na Úvěr ne pod sebou i Konsolidace a Hypotéka) ---------- */
+  const svcSw = $('.svc-sw');
+  const svcs = svcSw ? $$('.svc', svcSw) : [];
+  const ANCHOR = Object.fromEntries(svcs.map((x) => [x.id, x.dataset.cat]));
+  const showSvc = (cat) => { if (svcs.length) svcs.forEach((x) => { x.hidden = x.dataset.cat !== cat; }); };
+  if (svcs.length) {
+    const fromHash = ANCHOR[location.hash.slice(1)];
+    const startCat = fromHash || $('.tabs [role=tab][aria-selected="true"]')?.dataset.tab || svcs[0].dataset.cat;
+    showSvc(startCat);
+    if (fromHash && tabFor(fromHash)) selectTab(tabFor(fromHash));
+    // Odkaz na #uver / #konsolidace / #hypoteka (menu, patička): nejdřív ukázat tu službu, pak teprve rolovat.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href*="#"]'); if (!a) return;
+      const cat = ANCHOR[a.hash.slice(1)]; if (!cat || a.pathname !== location.pathname) return;
+      showSvc(cat); const t = tabFor(cat); if (t && t.getAttribute('aria-selected') !== 'true') selectTab(t);
+    }, true);
+    // Přepnutí záložky v kalkulačce přepne i službu níž.
+    tabs.forEach((t) => t.addEventListener('click', () => showSvc(t.dataset.tab)));
   }
 
   /* ---------- tlačítka u služeb: přepnou kalkulačku nahoře a dojedou k ní ---------- */

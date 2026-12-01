@@ -25,12 +25,13 @@ const SPOTREBITELSKE = [
       ['Komerční banka', 5.19], ['Česká spořitelna', 5.29], ['UniCredit Bank', 5.49], ['ČSOB', 5.90],
       ['Cofidis', 8.99],
     ];
+// U hypoték ČSOB Hypoteční banka, ne ČSOB (Denisa 27. 11.: „samostatná ČSOB dělá pouze úvěry“).
 // Hypotéka: sazby podle fixace (3, 5, 7, 10 let). Výchozí je 3letá fixace, ta má nejnižší naši sazbu.
 const HYPO_FIX = {
-  3: { our: 5.19, banks: [['UniCredit Bank', 5.39], ['Česká spořitelna', 5.69], ['Raiffeisenbank', 5.69], ['ČSOB', 5.74], ['mBank', 5.89], ['Komerční banka', 6.14]] },
-  5: { our: 5.39, banks: [['Česká spořitelna', 5.59], ['UniCredit Bank', 5.79], ['Raiffeisenbank', 5.89], ['mBank', 5.99], ['ČSOB', 6.14], ['Komerční banka', 6.49]] },
-  7: { our: 5.49, banks: [['Česká spořitelna', 5.69], ['UniCredit Bank', 5.79], ['Raiffeisenbank', 5.89], ['mBank', 5.99], ['ČSOB', 6.14], ['Komerční banka', 6.49]] },
-  10: { our: 5.59, banks: [['Česká spořitelna', 5.79], ['UniCredit Bank', 5.89], ['Raiffeisenbank', 5.99], ['mBank', 6.09], ['ČSOB', 6.24], ['Komerční banka', 6.59]] },
+  3: { our: 5.19, banks: [['UniCredit Bank', 5.39], ['Česká spořitelna', 5.69], ['Raiffeisenbank', 5.69], ['ČSOB Hypoteční banka', 5.74], ['mBank', 5.89], ['Komerční banka', 6.14]] },
+  5: { our: 5.39, banks: [['Česká spořitelna', 5.59], ['UniCredit Bank', 5.79], ['Raiffeisenbank', 5.89], ['mBank', 5.99], ['ČSOB Hypoteční banka', 6.14], ['Komerční banka', 6.49]] },
+  7: { our: 5.49, banks: [['Česká spořitelna', 5.69], ['UniCredit Bank', 5.79], ['Raiffeisenbank', 5.89], ['mBank', 5.99], ['ČSOB Hypoteční banka', 6.14], ['Komerční banka', 6.49]] },
+  10: { our: 5.59, banks: [['Česká spořitelna', 5.79], ['UniCredit Bank', 5.89], ['Raiffeisenbank', 5.99], ['mBank', 6.09], ['ČSOB Hypoteční banka', 6.24], ['Komerční banka', 6.59]] },
 };
 export const HYPO_FIX_DEFAULT = 3;
 

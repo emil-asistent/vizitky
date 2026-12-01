@@ -86,6 +86,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${extraHead}
 </head>`;
 
+// Menu podle Denisy (WhatsApp 27. 11. 22:33): Úvěr na cokoliv, Konsolidace, Hypotéka, Jak to funguje, Kdo za tím stojí,
+// Časté dotazy, Kontakt. V mobilním menu bez telefonu, jen e-mail.
+const MENU_EXTRA = [['jak-to-funguje', 'Jak to funguje', 'gauge'], ['kdo-za-tim-stoji', 'Kdo za tím stojí', 'handshake'], ['caste-dotazy', 'Časté dotazy', 'chat']];
 // Jednostránkový web (Denisa 27. 11. 2026): menu na úvodu sjíždí na sekce, z podstránek vede na úvod s kotvou.
 // home = true → odkazy jen „#kotva“ (Lenis je odroluje plynule), jinak „/#kotva“.
 const header = (active = '', solid = false, home = false) => {
@@ -98,7 +101,7 @@ ${logoSprite()}
     ${logo()}
     <nav class="head-nav" aria-label="Hlavní nabídka">
       ${ACTIVE.map((c) => `<a href="${b}#${c.anchor}" data-spy="${c.anchor}"${active === c.key ? ' aria-current="page"' : ''}>${c.short}</a>`).join('')}
-      <a href="${b}#recenze" data-spy="recenze">Recenze</a>
+      ${MENU_EXTRA.map(([id, l]) => `<a class="nav-x" href="${b}#${id}" data-spy="${id}">${l}</a>`).join('')}
     </nav>
     <div class="head-act">
       <a class="head-cta" href="${b}#kontakt" data-spy="kontakt">${icon('chat')}<span>Kontakt</span></a>
@@ -107,9 +110,8 @@ ${logoSprite()}
   </div>
   <div class="mobmenu" id="mobmenu" hidden>
     ${ACTIVE.map((c) => `<a href="${b}#${c.anchor}">${icon(c.icon)}<span>${c.name}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
-    <a href="${b}#recenze">${icon('chat')}<span>Recenze klientů</span>${icon('arrow', 'ic-go')}</a>
+    ${MENU_EXTRA.map(([id, l, ic]) => `<a href="${b}#${id}">${icon(ic)}<span>${l}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
     <a class="mobmenu-cta" href="${b}#kontakt">${icon('send')} Napsat přes Kontakt</a>
-    <a class="mobmenu-tel" href="${SITE.phoneHref}">${icon('phone')} Zavolat ${SITE.phone}</a>
     <a class="mobmenu-mail" href="mailto:${SITE.email}">${SITE.email}</a>
   </div>
 </header>`;
@@ -140,8 +142,15 @@ const footer = (home = false) => {
 </footer>`;
 };
 
+// Loga bank ve srovnání sazeb (Denisa 27. 11.: „k těm, co ukazujeme úroky, přidat logo banky“). [soubor, výška v px]
+const OFFER_LOGOS = {
+  'mBank': ['mbank.svg', 20], 'Raiffeisenbank': ['raiffeisenbank.webp', 22], 'Trinity Bank': ['trinity-bank.svg', 10],
+  'Zonky': ['zonky.svg', 19], 'Komerční banka': ['kb.webp', 20], 'Česká spořitelna': ['ceska-sporitelna.webp', 26],
+  'UniCredit Bank': ['unicredit-bank.webp', 16], 'ČSOB': ['csob.svg', 26], 'Cofidis': ['cofidis.svg', 18],
+  'ČSOB Hypoteční banka': ['csob-hypotecni-banka.svg', 28],
+};
 const scripts = () => `
-<script>window.FS_RATES=${JSON.stringify(RATES)};</script>
+<script>window.FS_RATES=${JSON.stringify(RATES)};window.FS_LOGOS=${JSON.stringify(OFFER_LOGOS)};</script>
 <script src="/lenis.min.js?v=1.1.20" defer></script>
 <script src="/app.js?v=${V}" defer></script>
 </body>
@@ -683,19 +692,21 @@ const ld = () => `<script type="application/ld+json">${JSON.stringify({
   ],
 })}</script>`;
 
-// Jedna stránka (Denisa 27. 11.): kalkulačka → srovnání bank → poptávka, pak služby, recenze, tým, dotazy a kontakt.
+// Jedna stránka (Denisa 27. 11.): kalkulačka → srovnání bank → loga bank („přehodit loga pod nabídky“) → poptávka,
+// pak JEN jedna služba podle výběru v menu nebo v kalkulačce (ne všechny tři pod sebou), Proč přes FérSazby, Jak to funguje,
+// recenze, Kdo za tím stojí, časté dotazy a kontakt (pořadí podle Denisy, WhatsApp 27. 11. 22:03).
 const home = () => typo(`${head({ title: 'FérSazby.cz | Úvěr, konsolidace a hypotéka za fér sazbu', desc: `Spočítejte si úvěr, konsolidaci nebo hypotéku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld() + '\n<link rel="preload" as="image" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
 <body class="pg-home">
 ${header('', false, true)}
 <main id="obsah">
   ${heroV2()}
-  ${bankLogos()}
   ${offers({ ...ACTIVE[0], home: true })}
+  ${bankLogos()}
   ${leadForm(null)}
-  ${ACTIVE.map(catSection).join('')}
+  <div class="svc-sw">${ACTIVE.map(catSection).join('')}</div>
   ${versus({ key: 'home', home: true })}
-  ${reviews()}
   ${steps()}
+  ${reviews()}
   ${mapSection()}
   ${faq('home')}
   ${contactSection(true)}

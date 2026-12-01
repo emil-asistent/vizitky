@@ -1312,3 +1312,17 @@ html.lenis { scroll-behavior: auto; }
   :root { --Z: 1.6; }
   .hv { --fmax: 140px; }
 }
+
+/* ===== Denisa 27. 11. (WhatsApp): loga bank ve srovnání, jedna služba na úvodu ===== */
+.ol-bank { display: flex; align-items: center; min-height: 28px; }
+.ol-logo { display: block; width: auto; max-width: 140px; object-fit: contain; object-position: left center; }
+.svc-sw .svc-n { display: none; }
+.svc-sw .svc[hidden] { display: none; }
+@media (max-width: 860px) { .ol-logo { max-width: 120px; } }
+/* menu se 6 položkami (Denisa 27. 11.) se musí vejít i na menší notebook */
+@media (min-width: 861px) and (max-width: 1260px) {
+  .head-nav { gap: 2px; }
+  .head-nav a { font-size: 14px; padding: 10px 7px; }
+}
+/* menší notebook a tablet na šířku: v horní liště jen služby, zbytek menu je dole na stránce */
+@media (min-width: 861px) and (max-width: 1090px) { .head-nav .nav-x { display: none; } }
