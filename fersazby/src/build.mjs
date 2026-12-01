@@ -135,7 +135,7 @@ const footer = (home = false) => {
   </div>
   <div class="foot-sig">
     <div class="wrap foot-sig-in">
-      <span>© ${new Date().getFullYear()}<span class="foot-nm"> FérSazby.cz</span><i>·</i><a class="foot-gdpr" href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a></span>
+      <span>© ${new Date().getFullYear()}<span class="foot-nm"> FérSazby.cz</span><i>·</i><a class="foot-gdpr" href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a><i>·</i><a class="foot-gdpr" href="/ochrana-osobnich-udaju#zprostredkovatel">Vázaný zástupce ${SITE.represented}</a></span>
       <a href="https://gomatela.cz" target="_blank" rel="noopener">Web od <b>Gomatela</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z"/></svg></a>
     </div>
   </div>
@@ -515,7 +515,7 @@ const leadForm = (c) => {
         ${extra}
         ${pick('bydleni', 'Současné bydlení', ['Vlastní', 'Nájem', 'Jiné'])}
         <input type="text" name="firma" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" name="souhlas" required><span>Souhlasím se <a href="/ochrana-osobnich-udaju" target="_blank">zpracováním osobních údajů</a> za účelem nezávazné nabídky.</span></label>
+        <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Beru na vědomí, <a href="/ochrana-osobnich-udaju" target="_blank">jak nakládáte s osobními údaji</a>.</span></label>
         <p class="form-err" role="alert" hidden></p>
         <button class="btn btn-go btn-wide" type="submit"><span>Chci nejlepší sazbu</span>${icon('arrow')}</button>
         <p class="form-fine">Na mobil vám pošleme ověřovací kód. Poptávka odejde až po jeho zadání.</p>
@@ -807,19 +807,26 @@ const privacy = () => typo(`${head({ title: 'Ochrana osobních údajů | FérSaz
 ${header('', true)}
 <main id="obsah" class="sec text-page"><div class="wrap narrow">
 <h1 class="h2">Ochrana osobních údajů</h1>
-<p>Správcem osobních údajů je ${SITE.person}, IČ ${SITE.ico}, provozovatelka webu FérSazby.cz, e-mail <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
+<p>Tady najdete, jaké osobní údaje na webu FérSazby.cz zpracováváme, proč, jak dlouho a jaká máte práva.</p>
+<h2>Kdo údaje zpracovává</h2>
+<p>Správcem osobních údajů je ${SITE.person}, IČ ${SITE.ico}, se sídlem ${SITE.address}, provozovatelka webu FérSazby.cz. Napsat nám můžete na <a href="mailto:${SITE.email}">${SITE.email}</a>.</p>
 <h2>Jaké údaje a proč</h2>
-<p>Z formulářů na tomto webu zpracováváme jméno, příjmení, e-mail, telefon a údaje, které sami vyplníte (výše úvěru, příjem, informace o bydlení nebo text zprávy). Používáme je jen k tomu, abychom vás kontaktovali a připravili nezávaznou nabídku. Právním základem je opatření před uzavřením smlouvy na vaši žádost a váš souhlas.</p>
-<h2>Ověření telefonu</h2>
-<p>U poptávky z kalkulačky odešleme na zadané číslo jednorázový kód v SMS. Kód slouží jen k ověření, že poptávku posíláte vy.</p>
-<h2>Jak dlouho</h2>
-<p>Pokud spolupráce nevznikne, údaje smažeme nejpozději do 12 měsíců. Pokud vznikne, řídí se uchování zákonnými lhůtami pro finanční zprostředkování.</p>
-<h2>Komu je předáváme</h2>
-<p>Vaši poptávku vyřizuje finanční poradce z našeho týmu. Údaje dále předáváme jen bance, u které o nabídku požádáte, a společnosti ${SITE.represented}, jejímž jménem zprostředkování probíhá. Technicky je zpracovává poskytovatel hostingu, e-mailu a SMS brány.</p>
+<p>Z poptávky u kalkulačky zpracováváme jméno, příjmení, e-mail, telefon a údaje, které sami vyplníte: výši a druh úvěru, čistý příjem a jeho zdroj, bydlení a odpovědi na otázky o exekucích, záznamech v registru dlužníků a prodlení se splácením. Z kontaktního formuláře zpracováváme jméno, e-mail, telefon, téma a text zprávy.</p>
+<p>Údaje používáme jen k tomu, abychom vás kontaktovali, posoudili vaši situaci, porovnali nabídky bank a připravili nezávaznou nabídku. Právním základem je provedení opatření před uzavřením smlouvy na vaši žádost (čl. 6 odst. 1 písm. b) GDPR). Bez těchto údajů vám nabídku připravit nemůžeme. Vyplnění je dobrovolné a nikdo vás k němu nenutí.</p>
+<h2>Ověření telefonu a ochrana proti zneužití</h2>
+<p>U poptávky z kalkulačky odešleme na zadané číslo jednorázový kód v SMS. Kód ověří, že poptávku posíláte vy a že nikdo nepoužil cizí číslo. Abychom web ochránili před roboty a hromadným odesíláním, krátce si pamatujeme IP adresu, ze které formulář přišel (nejdéle hodinu). Děláme to z oprávněného zájmu na bezpečnosti webu (čl. 6 odst. 1 písm. f) GDPR).</p>
+<h2>Jak dlouho údaje uchováváme</h2>
+<p>Pokud spolupráce nevznikne, údaje smažeme nejpozději do 12 měsíců od poslední komunikace. Pokud vznikne, uchováváme je po dobu, kterou nám ukládají předpisy o zprostředkování úvěrů a o opatřeních proti legalizaci výnosů z trestné činnosti.</p>
+<h2>Komu údaje předáváme</h2>
+<p>Vaši poptávku vyřizuje finanční poradce z týmu FérSazby. Pokud si to přejete, předáme údaje bance nebo stavební spořitelně, u které o úvěr žádáte, a společnosti ${SITE.represented}, jejímž jménem úvěry zprostředkováváme.</p>
+<p>Technicky nám pomáhají zpracovatelé, kteří s údaji smějí nakládat jen podle našich pokynů: provozovatel webu a e-mailu (Gomatela), poskytovatel SMS brány BulkGate (TOPefekt s.r.o.) a Cloudflare, přes který web běží a který chrání jeho bezpečnost. Cloudflare může údaje zpracovávat i mimo EU, a to na základě rámce EU–USA pro ochranu osobních údajů a standardních smluvních doložek.</p>
+<h2>Cookies a měření</h2>
+<p>Web nepoužívá žádné cookies ani nástroje na měření návštěvnosti nebo reklamu. Pokud je v budoucnu přidáme, zeptáme se vás nejdřív na souhlas.</p>
 <h2>Vaše práva</h2>
-<p>Máte právo na přístup k údajům, opravu, výmaz, omezení zpracování, přenositelnost a odvolání souhlasu. Stačí napsat na <a href="mailto:${SITE.email}">${SITE.email}</a>. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (uoou.gov.cz).</p>
+<p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování a přenositelnost. Proti zpracování z oprávněného zájmu můžete vznést námitku. Automatizované rozhodování ani profilování nepoužíváme. Stačí napsat na <a href="mailto:${SITE.email}">${SITE.email}</a>, odpovíme nejpozději do měsíce. Stížnost můžete podat u Úřadu pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, <a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>.</p>
 <h2 id="zprostredkovatel">Informace o zprostředkovateli</h2>
-<p>${SITE.person}, IČ ${SITE.ico}, vázaná zástupkyně společnosti ${SITE.represented} (IČ ${SITE.representedIco}), zapsaná v registru České národní banky. Uvedené sazby a splátky jsou orientační, konečné podmínky stanoví banka podle vaší situace.</p>
+<p>${SITE.person}, IČ ${SITE.ico}, se sídlem ${SITE.address}, je vázanou zástupkyní společnosti ${SITE.represented}, IČ ${SITE.representedIco}, se sídlem ${SITE.representedAddress}, a je zapsaná v registru zprostředkovatelů České národní banky (<a href="https://jerrs.cnb.cz/apljerrsdad/JERRS.WEB07.INTRO_PAGE?p_lang=cz" rel="noopener">ověření v registru ČNB</a>). Uvedené sazby a splátky jsou orientační, konečné podmínky stanoví banka podle vaší situace.</p>
+<p class="form-fine">Platí od 1. 12. 2026.</p>
 </div></main>
 ${footer()}
 ${scripts()}`);

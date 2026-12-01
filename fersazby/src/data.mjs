@@ -11,6 +11,8 @@ export const SITE = {
   person: 'Denisa Holazová',
   personRole: 'finanční poradkyně',
   ico: '02207257',
+  address: 'U Nemocnice 2388, 738 01 Frýdek-Místek',
+  representedAddress: 'Příční 339, 664 63 Žabčice',
   // TODO potvrdit s klientkou: koho zastupuje + odkaz do registru ČNB
   represented: 'money2u s.r.o.',
   representedIco: '29357365',

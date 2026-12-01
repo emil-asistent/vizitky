@@ -1326,3 +1326,10 @@ html.lenis { scroll-behavior: auto; }
 }
 /* menší notebook a tablet na šířku: v horní liště jen služby, zbytek menu je dole na stránce */
 @media (min-width: 861px) and (max-width: 1090px) { .head-nav .nav-x { display: none; } }
+/* patička na mobilu: údaje pod sebou, ať se nemačkají do sloupců */
+@media (max-width: 860px) {
+  .foot-sig-in { flex-wrap: wrap !important; justify-content: center; }
+  .foot-sig-in > span { display: flex; flex: 1 1 100%; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 14px; text-align: center; }
+  .foot-sig-in > span i { display: none; }
+  .foot-sig-in > span > a { white-space: nowrap; }
+}

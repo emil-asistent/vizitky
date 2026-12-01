@@ -149,7 +149,7 @@ app.post('/api/poptavka', async (req, res) => {
   const phone = normPhone(d.telefon);
   if (!phone) return fail(res, 400, 'Zadejte prosím české mobilní číslo.');
   if (!d.jmeno || !d.prijmeni || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim())) return fail(res, 400, 'Vyplňte prosím jméno, příjmení a e-mail.');
-  if (!d.souhlas) return fail(res, 400, 'Potvrďte prosím souhlas se zpracováním údajů.');
+  if (!d.souhlas) return fail(res, 400, 'Zaškrtněte prosím, že vás můžeme kontaktovat.');
   if (limited('ip:' + ip, 6, 3600e3) || limited('tel:' + phone, 3, 3600e3)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
 
   const clean = {};
