@@ -125,3 +125,7 @@ Z kompletní konverzace vyplynuly 4 věci, které chyběly (texty se dřív ztra
 - Menu podle ní: Úvěr, Konsolidace, Hypotéka, Jak to funguje, Kdo za tím stojí, Časté dotazy, Kontakt; v mobilním menu bez telefonu, jen e-mail. 861–1090 px jen služby (jinak se lišta nevejde).
 - Na úvodu jen jedna služba podle volby v menu nebo v kalkulačce (`.svc-sw`, app.js `showSvc`), bez čísel 01–03, pak Proč přes FérSazby, Jak to funguje, Recenze, Kdo za tím stojí, Časté dotazy, Kontakt.
 Mimo web: ptá se, jestli Vojta mluvil s kolegou na Google Ads (19:38). Vojta jí 15:03 slíbil SEO a GEO.
+
+### 1. 12. noc: GDPR a právní kontrola webu (Vojta)
+Web nepoužívá cookies, měření ani cizí skripty (písma vlastní), formuláře jdou jen přes náš server do mailu, SMS přes BulkGate, IP jen v paměti na hodinu. Stránka ochrany údajů doplněná podle čl. 13 GDPR (sídlo, právní základ b) a f), povinnost/následky, příjemci vč. Gomatela, BulkGate, Cloudflare a předání mimo EU, cookies, námitka, žádné profilování, ÚOOÚ), v patičce odkaz „Vázaný zástupce money2u s.r.o.“ (§ 76 a § 93 zákona 257/2016), zaškrtávátko poptávky už není „souhlas“, ale žádost o kontakt.
+Chybí a závisí na Denise: reprezentativní příklad s RPSN u úvěru, konsolidace a hypotéky (§ 91 zákona 257/2016, web ukazuje sazby a splátky), registrační číslo v registru ČNB (§ 93), zpracovatelská smlouva Denisa–Gomatela (čl. 28 GDPR). Před Google Ads měřením nutná cookie lišta se souhlasem (§ 89 odst. 3 zákona 127/2005).
