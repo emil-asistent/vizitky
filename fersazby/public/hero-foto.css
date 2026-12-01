@@ -1,0 +1,11 @@
+/* NÁVRHY 4 a 5 hera (Denisa 1. 12. 2026): fotky s domečkem v dlani. Základ je hero-v3.css. */
+/* 4: muž v obleku drží dům, tmavě modré pozadí samo nese nadpis vlevo */
+.hv-ruka .hv-pic img { object-position: 78% 40%; }
+/* 5: předání domu u stolu, světlá fotka: celá ztlumená do modré webu, vlevo o něco víc, bez viditelné hrany */
+.hv-predani .hv-pic::after { background: linear-gradient(90deg, rgba(13, 31, 58, .86) 0%, rgba(13, 31, 58, .72) 38%, rgba(13, 31, 58, .38) 70%, rgba(13, 31, 58, .3) 100%); }
+.hv-predani .hv-pic img { object-position: 72% 50%; }
+@media (max-width: 860px) {
+  .hv-ruka .hv-pic img { object-position: 70% 50%; }
+  .hv-predani .hv-pic img { object-position: 60% 50%; }
+  .hv-predani .hv-pic::after { background: linear-gradient(180deg, rgba(13, 31, 58, .35) 0%, rgba(13, 31, 58, .35) 55%, var(--navy) 100%); }
+}

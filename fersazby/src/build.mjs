@@ -328,19 +328,19 @@ const steps = () => `
   </div>
 </section>`;
 
-// Loga bank a spořitelen, se kterými tým spolupracuje (Denisa 27. 11., obrázek + Trinity, Zonky, Cofidis, RSTS, Buřinka).
+// Loga bank a spořitelen, se kterými tým spolupracuje (Denisa 27. 11., obrázek + Trinity, Zonky, Cofidis, RSTS, Buřinka; 1. 12. Modrá pyramida, logo z kb.cz/cs/modra-pyramida).
 // [soubor, název, výška v px]: výšky vyrovnávají vizuální váhu log, ne jejich rámeček.
 const BANK_LOGOS = [
   ['kb.webp', 'Komerční banka', 36], ['csob.svg', 'ČSOB', 42], ['raiffeisenbank.webp', 'Raiffeisenbank', 40],
   ['ceska-sporitelna.webp', 'Česká spořitelna', 46], ['mbank.svg', 'mBank', 34], ['oberbank.svg', 'Oberbank', 30],
   ['unicredit-bank.webp', 'UniCredit Bank', 26], ['csob-hypotecni-banka.svg', 'ČSOB Hypoteční banka', 46],
   ['trinity-bank.svg', 'Trinity Bank', 14], ['zonky.svg', 'Zonky', 28], ['cofidis.svg', 'Cofidis', 28],
-  ['raiffeisen-stavebni-sporitelna.svg', 'Raiffeisen stavební spořitelna', 34], ['burinka.svg', 'Stavební spořitelna České spořitelny – Buřinka', 46],
+  ['raiffeisen-stavebni-sporitelna.svg', 'Raiffeisen stavební spořitelna', 34], ['burinka.svg', 'Stavební spořitelna České spořitelny – Buřinka', 46], ['modra-pyramida.svg', 'Modrá pyramida stavební spořitelna', 54],
 ];
 const bankLogos = () => `
 <section class="banky" aria-labelledby="banky-h">
   <div class="wrap banky-in">
-    <h2 class="banky-h" id="banky-h">Spolupracujeme s&nbsp;${BANK_LOGOS.length} bankami a&nbsp;spořitelnami</h2>
+    <h2 class="banky-h" id="banky-h">Spolupracujeme s&nbsp;prověřenými bankami, stavebními spořitelnami a&nbsp;poskytovateli úvěrů</h2>
     <ul class="banky-list">${BANK_LOGOS.map(([f, n, h]) => `<li><img src="/assets/banky/${f}" alt="${n}" title="${n}" style="height:${h}px" loading="lazy" decoding="async"></li>`).join('')}</ul>
   </div>
 </section>`;
@@ -358,6 +358,7 @@ const mapSection = () => `
         <div><dt>${SITE.clients.replace('+', '<small>+</small>')}</dt><dd>spokojených klientů</dd></div>
         <div><dt>${SITE.volume.replace('+', '<small>+</small>')}</dt><dd>Kč v&nbsp;úvěrech, konsolidacích a&nbsp;hypotékách</dd></div>
         <div><dt>${BANK_LOGOS.length}</dt><dd>bank a&nbsp;spořitelen</dd></div>
+        <div><dt>15<small>+</small></dt><dd>let praxe</dd></div>
       </dl>
     </div>
     <figure class="tm-map">
@@ -900,6 +901,20 @@ const homeV5 = () => home()
   .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>')
   .replace('</body>', `<script src="/hero-v5.js?v=${V}" defer></script>\n</body>`);
 writeFileSync(new URL('navrh-hero-3.html', OUT), homeV5());
+// ---------- NÁVRHY 4 a 5 hera (Denisa 1. 12. 2026: „můžeme na pozadí zkusit tento typ?“, poslala dvě fotky s domečkem v dlani) ----------
+// Stavba jako /navrh-hero (fotka přes celé hero, stejné texty a kalkulačka), jen jiná fotka.
+// Fotky jsou vlastní (GPT podle jejích předloh), ne stažené fotobanky: foto-src/hero-ruka-dum.webp, hero-predani-dum.webp.
+const homeFoto = (k, cls) => homeV3()
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '')
+  .replace('</head>', `<link rel="preload" as="image" href="/assets/hero-${k}-1672.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-${k}-m-1000.webp" media="(max-width: 860px)">\n<link rel="stylesheet" href="/hero-foto.css?v=${V}">\n</head>`)
+  .replace('<body class="pg-home hv3">', `<body class="pg-home hv3 ${cls}">`)
+  .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<picture class="hv-pic">
+      <source media="(max-width: 860px)" srcset="/assets/hero-${k}-m-1000.webp">
+      <source media="(max-width: 1300px)" srcset="/assets/hero-${k}-1200.webp">
+      <img src="/assets/hero-${k}-1672.webp" alt="" width="1672" height="941" fetchpriority="high">
+    </picture>`);
+writeFileSync(new URL('navrh-hero-4.html', OUT), homeFoto('ruka', 'hv-ruka'));
+writeFileSync(new URL('navrh-hero-5.html', OUT), homeFoto('predani', 'hv-predani'));
 
 
 
