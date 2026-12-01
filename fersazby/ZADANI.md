@@ -107,3 +107,9 @@ Denisa poslala obrázek log (KB, ČSOB, RB, ČS, mBank, Oberbank, ČSOB HB, UniC
 Zpráva + 14 screenů v `podklady/denisa-2026-11-27-whatsapp/`. Hotovo: sazby úvěru a konsolidace jen bankami z jejího seznamu (MONETA, ESSOX pryč, přibyly Trinity a Zonky), hypotéka podle fixace 3/5/7/10 let (naše 5,19/5,39/5,49/5,59 
 ### 28. 11.: úpravy z WhatsAppu (Denisa 27. 11. večer)
 Zpráva + 14 screenů v `podklady/denisa-2026-11-27-whatsapp/`. Hotovo: sazby úvěru a konsolidace jen bankami z jejího seznamu (MONETA, ESSOX pryč, přibyly Trinity a Zonky), hypotéka podle fixace 3/5/7/10 let (naše 5,19/5,39/5,49/5,59 %, výchozí 3 roky), FAQ přesně v jejím pořadí, hero se třemi výhodami (Bez poplatků, Nezávazně, Rychlá odezva) místo citátu, na mobilu logo v hlavičce místo velkého v hero, menší mezera mezi srovnáním a formulářem. Nejasné bez textu: zakroužkovaná splatnost „155 měs.“ a screeny hypotečních karet.
+
+## 1. 12. 2026: úpravy z WhatsAppu (Denisa, přeposlal Vojta přes iMessage, podklady/denisa-2026-12-01)
+- Nadpis log: „Spolupracujeme s prověřenými bankami, stavebními spořitelnami a poskytovateli úvěrů“, přibyla Modrá pyramida (logo z kb.cz/cs/modra-pyramida, web pyramidy už běží pod KB). Statistika v týmu je teď 14 bank.
+- Kdo za tím stojí: čtvrté číslo „15+ let praxe“, čísla ve dvou sloupcích (2×2).
+- Karty hypotéky (zadní strana): Koupě + „A pokud máte jinou zástavu, umíme hypotéku i na 100 %.“, Stavba a Rekonstrukce přesně podle jejích textů. Tyhle tři poznámky posílala už 27. 11., k nám ale došly jen screeny bez textu, proto chyběly.
+- Návrhy hera s fotkou domečku v dlani (její předlohy jsou z fotobank, proto vlastní fotky z GPT podle nich): /navrh-hero-4 (muž v obleku, tmavě modré pozadí), /navrh-hero-5 (předání domu u stolu, ztlumené do modré). Kód `homeFoto()` v build.mjs + public/hero-foto.css, zdroje foto-src/hero-ruka-dum.webp a hero-predani-dum.webp. Fotky mají 1672 px, webp 30–57 kB.
