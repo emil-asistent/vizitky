@@ -38,6 +38,10 @@ app.use((req, res, next) => {
   next();
 });
 
+// Pracovní stránky (návrhy hera, zálohy, původní verze) jen na náhledu; na ostré doméně je nikdo neuvidí (příprava spuštění 2. 12.).
+const PRACOVNI = /^\/(navrh-hero(-\d+)?|puvodni|zaloha-2026-11-27)(\.html)?$|^\/(puvodni-soubory|zaloha-2026-11-27-soubory)\/|^\/hero-v[45]\.(css|js)$|^\/hero-v5\.js$/;
+app.use((req, res, next) => (!IS_PREVIEW(req.hostname) && PRACOVNI.test(req.path) ? res.redirect(301, '/') : next()));
+
 const GONE = { '/pojisteni-auta': '/', '/navrhy-loga': '/' };
 app.get(Object.keys(GONE), (req, res) => res.redirect(301, GONE[req.path]));
 
