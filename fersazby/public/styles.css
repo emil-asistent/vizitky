@@ -1477,3 +1477,6 @@ main { background: var(--white); }
 /* modré body jen u patičky (třída z app.js), jinak světlé jako hlavička */
 body { background: var(--white); }
 html.at-foot body { background: #07142A; }
+/* pruh s copyrightem ve stejné modré jako patička, jen jemná linka nad ním (Vojta 2. 12.) */
+.ff-sig { background: transparent; }
+.ff-sig-in { border-top: 1px solid rgba(255, 255, 255, .08); }
