@@ -1337,3 +1337,60 @@ html.lenis { scroll-behavior: auto; }
 /* Turnstile (2. 12.): běžně neviditelný, při podezření ukáže políčko */
 .ts-box:empty { display: none; }
 .ts-box iframe { max-width: 100%; }
+
+/* ---------- Patička v2 (Vojta 2. 12.): sloupce se všemi částmi webu, právní řádek, podpis ---------- */
+footer.ff { padding: 0; font-size: 15px; color: rgba(255, 255, 255, .62); background: var(--navy); }
+.ff-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px 56px; padding-top: 60px; padding-bottom: 44px; }
+.ff-brand .logo-svg { height: 32px; }
+.ff-claim { margin-top: 16px; max-width: 34ch; line-height: 1.55; }
+.ff-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 24px; }
+.ff .ff-btn { background: var(--teal); color: var(--navy); padding: 12px 20px; font-size: 15px; white-space: nowrap; }
+.ff .ff-btn:hover { background: #fff; }
+.ff .ff-btn .ic { width: 17px; height: 17px; }
+.ff-mail { color: #fff; font-weight: 600; text-decoration: none; background: linear-gradient(var(--teal), var(--teal)) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
+.ff-mail:hover { background-size: 100% 1px; }
+.ff-col { display: flex; flex-direction: column; align-items: flex-start; }
+.ff-col h2 { font-size: 11.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--teal); margin: 6px 0 14px; }
+.ff-col a { display: inline-flex; align-items: baseline; gap: 10px; padding: 5px 0; color: rgba(255, 255, 255, .8); text-decoration: none; transition: color .2s; }
+.ff-col a span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
+.ff-col a:hover { color: #fff; }
+.ff-col a:hover span { background-size: 100% 1px; }
+.ff-col small { font-family: var(--f-num); font-size: 12px; font-weight: 600; color: var(--teal); opacity: .75; white-space: nowrap; }
+.ff-legal { border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 20px; padding-bottom: 22px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .45); }
+.ff-legal p { max-width: 118ch; }
+.ff-sig { background: rgba(0, 0, 0, .18); }
+.ff-sig-in { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; font-size: 12.5px; color: rgba(255, 255, 255, .45); }
+.ff-sig a { color: inherit; text-decoration: none; transition: color .2s; }
+.ff-sig a b { font-weight: 700; color: rgba(255, 255, 255, .75); transition: color .2s; }
+.ff-sig a:hover, .ff-sig a:hover b { color: var(--teal); }
+@media (max-width: 1100px) {
+  .ff-top { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
+  .ff-brand { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 40px; }
+  .ff-brand .ff-claim { margin-top: 0; }
+  .ff-brand .ff-act { grid-column: 1 / -1; margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  footer.ff { font-size: 15px; }
+  .ff-top { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-top: 44px; padding-bottom: 32px; }
+  .ff-brand { display: block; }
+  .ff-brand .ff-claim { margin-top: 14px; }
+  .ff-brand .ff-act { margin-top: 20px; }
+  .ff-col:last-child { grid-column: 1 / -1; }
+  .ff-col a { padding: 7px 0; }
+  .ff-legal { font-size: 12px; }
+  .ff-sig-in { font-size: 12px; padding-top: 10px; padding-bottom: 12px; }
+}
+@media (max-width: 380px) { .ff-col small { display: none; } }
+/* patička v2: nižší na počítači (max. ~třetina obrazovky), na mobilu sazba za názvem, ne odsazená */
+.ff-top { padding-top: 48px; padding-bottom: 32px; }
+.ff-act { margin-top: 20px; }
+.ff-col h2 { margin-bottom: 10px; }
+.ff-col a { padding: 4px 0; }
+.ff-legal { padding-top: 16px; padding-bottom: 18px; }
+.ff-sig-in { min-height: 42px; }
+@media (max-width: 760px) {
+  .ff-top { padding-top: 40px; padding-bottom: 28px; }
+  .ff-col a { display: block; padding: 6px 0; }
+  .ff-col small { margin-left: 8px; }
+}
+@media (max-width: 760px) { .ff-col small { display: block; margin: 1px 0 0; } }

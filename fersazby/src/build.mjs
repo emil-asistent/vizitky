@@ -119,24 +119,45 @@ ${logoSprite()}
 
 // Patička podle Denisy 27. 11.: vlevo jen značka a jedna věta, vpravo tři služby a tlačítko na Kontakt.
 // Údaje o zprostředkovateli jsou na stránce Ochrana osobních údajů (odkaz dole).
+// Patička (Vojta 2. 12.: „ta patička je příšerná“): všechny části webu, služby se sazbou od, kontakt, právní informace
+// o vázaném zástupci, GDPR, copyright a Gomatela. Max. zhruba třetina obrazovky na počítači.
 const footer = (home = false) => {
   const b = home ? '' : '/';
+  const yr = new Date().getFullYear();
   return `
-<footer class="site-foot">
-  <div class="wrap foot-top">
-    <div class="foot-brand">
+<footer class="site-foot ff">
+  <div class="wrap ff-top">
+    <div class="ff-brand">
       ${logo('logo-light')}
-      <p>Srovnání nových úvěrů, konsolidací a&nbsp;hypoték.</p>
+      <p class="ff-claim">Srovnání nových úvěrů, konsolidací a&nbsp;hypoték. Sazbu vám vyjednáme nezávazně a&nbsp;zdarma.</p>
+      <div class="ff-act">
+        <a class="btn ff-btn" href="${b}#kontakt">${icon('send')}<span>Napsat nám</span></a>
+        <a class="ff-mail" href="mailto:${SITE.email}">${SITE.email}</a>
+      </div>
     </div>
-    <nav class="foot-nav" aria-label="Služby">
-      ${ACTIVE.map((c) => `<a href="${b}#${c.anchor}">${c.name}</a>`).join('')}
+    <nav class="ff-col" aria-label="Služby">
+      <h2>Služby</h2>
+      ${ACTIVE.map((c) => `<a href="${b}#${c.anchor}"><span>${c.name}</span><small>od ${pct(RATES[c.key].our)}</small></a>`).join('')}
     </nav>
-    <a class="btn foot-btn" href="${b}#kontakt">${icon('send')}<span>Napsat přes Kontakt</span></a>
+    <nav class="ff-col" aria-label="FérSazby">
+      <h2>FérSazby</h2>
+      ${MENU_EXTRA.map(([id, l]) => `<a href="${b}#${id}"><span>${l}</span></a>`).join('')}
+      <a href="${b}#kontakt"><span>Kontakt</span></a>
+    </nav>
+    <nav class="ff-col" aria-label="Právní informace">
+      <h2>Právní informace</h2>
+      <a href="/ochrana-osobnich-udaju"><span>Ochrana osobních údajů</span></a>
+      <a href="/ochrana-osobnich-udaju#zprostredkovatel"><span>Informace o&nbsp;zprostředkovateli</span></a>
+      <a href="https://jerrs.cnb.cz/apljerrsdad/JERRS.WEB07.INTRO_PAGE?p_lang=cz" target="_blank" rel="noopener"><span>Registr ČNB</span></a>
+    </nav>
   </div>
-  <div class="foot-sig">
-    <div class="wrap foot-sig-in">
-      <span>© ${new Date().getFullYear()}<span class="foot-nm"> FérSazby.cz</span><i>·</i><a class="foot-gdpr" href="/ochrana-osobnich-udaju">Ochrana osobních údajů</a><i>·</i><a class="foot-gdpr" href="/ochrana-osobnich-udaju#zprostredkovatel">Vázaný zástupce ${SITE.represented}</a></span>
-      <a href="https://gomatela.cz" target="_blank" rel="noopener">Web od <b>Gomatela</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 10.2 3.6v4.8L6 10.8 1.8 8.4V3.6z"/></svg></a>
+  <div class="wrap ff-legal">
+    <p>Úvěry zprostředkováváme jako vázaný zástupce společnosti ${SITE.represented}, IČO ${SITE.representedIco}. Vázaného zástupce i&nbsp;zastoupeného najdete v&nbsp;registru České národní banky. Sazby a&nbsp;splátky na webu jsou orientační, konečnou nabídku vždy určuje banka po posouzení žádosti.</p>
+  </div>
+  <div class="ff-sig">
+    <div class="wrap ff-sig-in">
+      <span>© ${yr} FérSazby.cz</span>
+      <a href="https://gomatela.cz" target="_blank" rel="noopener">Web od <b>Gomatela.cz</b></a>
     </div>
   </div>
 </footer>`;
