@@ -651,4 +651,10 @@
     const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el); });
   }
+
+  /* Safari barví lišty podle pozadí body: u patičky modré, ať pod ní není bílý pruh (Vojta 2. 12.). */
+  const foot = $('footer.ff');
+  if (foot && 'IntersectionObserver' in window) {
+    new IntersectionObserver((en) => document.documentElement.classList.toggle('at-foot', en[0].isIntersecting)).observe(foot);
+  }
 })();

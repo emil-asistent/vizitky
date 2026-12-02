@@ -1467,3 +1467,13 @@ a, button, input, label, select, textarea, .money-btn { touch-action: manipulati
   .ff-col:nth-of-type(2) a:last-of-type { display: none; } /* Kontakt: na mobilu stačí tlačítko Napsat nám */
 }
 @media (max-width: 860px) { .site-head.menu-open { background: var(--navy) !important; } } /* Safari barví stavový řádek podle hlavičky */
+
+/* Safari: pod patičkou a pod spodní lištou prohlížeče stejná modrá jako patička, ne bílá (Vojta 2. 12.) */
+html { background: #07142A; }
+body { background: var(--white); }
+/* Safari 26 barví lišty podle pozadí body: body modré, bílá jen pod obsahem */
+body { background: #07142A; }
+main { background: var(--white); }
+/* modré body jen u patičky (třída z app.js), jinak světlé jako hlavička */
+body { background: var(--white); }
+html.at-foot body { background: #07142A; }
