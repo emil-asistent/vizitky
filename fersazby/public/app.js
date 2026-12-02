@@ -10,6 +10,33 @@
   const fmt = (x) => Math.round(x).toLocaleString('cs-CZ');
   const kc = (x) => fmt(x) + ' Kč';
   const pct = (x) => x.toFixed(2).replace('.', ',') + ' %';
+
+  // Cloudflare Turnstile pro formulář (poptávka i kontakt): bez platného tokenu server nic nepošle.
+  // Načte se, až si člověk formulář prohlíží; běžně neviditelný, políčko ukáže jen při podezření.
+  const tsQueue = [];
+  const tsScript = () => {
+    if (tsScript.on) return; tsScript.on = true;
+    window.fsTs = () => { tsScript.ready = true; tsQueue.splice(0).forEach((f) => f()); };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=fsTs'; s.async = true;
+    document.head.appendChild(s);
+  };
+  const turnstileFor = (form) => {
+    const box = $('[data-ts]', form);
+    let id = null, tok = '', on = false;
+    const wait = [];
+    const done = (t) => { tok = t; wait.splice(0).forEach((f) => f(t)); };
+    const render = () => { id = window.turnstile.render(box, { sitekey: box.dataset.sitekey, appearance: 'interaction-only', language: 'cs',
+      callback: done, 'expired-callback': () => { tok = ''; }, 'error-callback': () => { tok = ''; } }); };
+    const load = () => { if (!box || on) return; on = true; tsScript(); if (tsScript.ready) render(); else tsQueue.push(render); };
+    if ('IntersectionObserver' in window) new IntersectionObserver((en, o) => { if (en.some((x) => x.isIntersecting)) { load(); o.disconnect(); } }, { rootMargin: '600px' }).observe(form);
+    else load();
+    form.addEventListener('focusin', load);
+    return {
+      token: () => { load(); return tok ? Promise.resolve(tok) : new Promise((res) => { wait.push(res); setTimeout(() => res(tok), 4000); }); },
+      reset: () => { tok = ''; try { if (id !== null) window.turnstile.reset(id); } catch {} },
+    };
+  };
   const pmt = (P, rate, n) => { const r = rate / 100 / 12; if (!P || !n) return 0; return r ? P * r / (1 - (1 + r) ** -n) : P / n; };
   const let_ = (y) => `${y} ${+y >= 2 && +y <= 4 ? 'roky' : 'let'}`;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -362,22 +389,7 @@
 
     // Cloudflare Turnstile: bez něj server SMS nepošle (ochrana kreditu před roboty, 2. 12.).
     // Načte se, až si člověk formulář prohlíží; běžně je neviditelný, políčko ukáže jen při podezření.
-    const tsBox = $('[data-ts]', lead);
-    let tsId = null, tsTok = '', tsWait = [];
-    const tsDone = (t) => { tsTok = t; tsWait.splice(0).forEach((f) => f(t)); };
-    const tsLoad = () => {
-      if (!tsBox || tsLoad.on) return; tsLoad.on = true;
-      window.fsTs = () => { tsId = window.turnstile.render(tsBox, { sitekey: tsBox.dataset.sitekey, appearance: 'interaction-only', language: 'cs',
-        callback: tsDone, 'expired-callback': () => { tsTok = ''; }, 'error-callback': () => { tsTok = ''; } }); };
-      const s = document.createElement('script');
-      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=fsTs'; s.async = true;
-      document.head.appendChild(s);
-    };
-    if ('IntersectionObserver' in window) new IntersectionObserver((en, o) => { if (en.some((x) => x.isIntersecting)) { tsLoad(); o.disconnect(); } }, { rootMargin: '600px' }).observe(lead);
-    else tsLoad();
-    lead.addEventListener('focusin', tsLoad);
-    const tsToken = () => { tsLoad(); return tsTok ? Promise.resolve(tsTok) : new Promise((res) => { tsWait.push(res); setTimeout(() => res(tsTok), 4000); }); };
-    const tsReset = () => { tsTok = ''; try { if (tsId !== null) window.turnstile.reset(tsId); } catch {} };
+    const { token: tsToken, reset: tsReset } = turnstileFor(lead);
 
     lead.addEventListener('submit', async (e) => {
       e.preventDefault(); err(lead);
@@ -571,6 +583,7 @@
   const kt = $('.kt-form');
   if (kt) {
     const t0 = Date.now();
+    const ts = turnstileFor(kt);
     const q = new URLSearchParams(location.search).get('tema');
     const pre = q && $$('input[name="tema"]', kt).find((r) => r.value === q);
     if (pre) pre.checked = true;
@@ -592,6 +605,8 @@
       data.ms = Date.now() - t0;
       const btn = $('button[type=submit]', kt); btn.disabled = true; btn.style.opacity = .6;
       try {
+        data.ts = await ts.token();
+        if (!data.ts) throw new Error('Potvrďte prosím políčko „Potvrďte, že jste člověk“ nad tlačítkem. Pokud se nezobrazuje, napište na info@fersazby.cz.');
         const r = await fetch('/api/kontakt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.message || 'Odeslání se nepovedlo. Zkuste to prosím znovu nebo napište na info@fersazby.cz.');
@@ -600,7 +615,7 @@
         kt.hidden = true; done.hidden = false; done.focus();
         done.scrollIntoView({ block: 'center', behavior: 'smooth' });
         if (window.dataLayer) window.dataLayer.push({ event: 'kontakt_odeslan', tema: data.tema });
-      } catch (ex) { err(ex.message); } finally { btn.disabled = false; btn.style.opacity = ''; }
+      } catch (ex) { err(ex.message); } finally { btn.disabled = false; btn.style.opacity = ''; ts.reset(); }
     });
   }
 

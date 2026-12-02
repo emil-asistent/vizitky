@@ -8,6 +8,8 @@ const nodemailer = require('nodemailer');
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', true);
+// Host bereme jen z hlavičky Host (Cloudflare tunel předá původní); X-Forwarded-Host jde podvrhnout (audit 2. 12.).
+const hostOf = (req) => String(req.headers.host || '').split(':')[0].toLowerCase();
 app.use(express.json({ limit: '64kb' }));
 
 const PORT = Number(process.env.PORT || 80);
@@ -18,12 +20,13 @@ const SMS_PROVIDER = process.env.SMS_PROVIDER || 'log';         // log | bulkgat
 const IS_PREVIEW = (h) => h !== CANONICAL_HOST && h !== 'www.' + CANONICAL_HOST;
 
 app.use((req, res, next) => {
-  if (req.hostname === 'www.' + CANONICAL_HOST) return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`);
-  if (IS_PREVIEW(req.hostname)) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  if (hostOf(req) === 'www.' + CANONICAL_HOST) return res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`);
+  if (IS_PREVIEW(hostOf(req))) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
   next();
 });
 
@@ -40,19 +43,20 @@ app.use((req, res, next) => {
 
 // Pracovní stránky (návrhy hera, zálohy, původní verze) jen na náhledu; na ostré doméně je nikdo neuvidí (příprava spuštění 2. 12.).
 const PRACOVNI = /^\/(navrh-hero(-\d+)?|puvodni|zaloha-2026-11-27)(\.html)?$|^\/(puvodni-soubory|zaloha-2026-11-27-soubory)\/|^\/hero-v[45]\.(css|js)$|^\/hero-v5\.js$/;
-app.use((req, res, next) => (!IS_PREVIEW(req.hostname) && PRACOVNI.test(req.path) ? res.redirect(301, '/') : next()));
+app.use((req, res, next) => (!IS_PREVIEW(hostOf(req)) && PRACOVNI.test(req.path) ? res.redirect(301, '/') : next()));
 
 const GONE = { '/pojisteni-auta': '/', '/navrhy-loga': '/' };
 app.get(Object.keys(GONE), (req, res) => res.redirect(301, GONE[req.path]));
 
 app.get('/robots.txt', (req, res) => {
-  res.type('text/plain').send(IS_PREVIEW(req.hostname)
+  res.type('text/plain').send(IS_PREVIEW(hostOf(req))
     ? 'User-agent: *\nDisallow: /\n'
     : `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${CANONICAL_HOST}/sitemap.xml\n`);
 });
 
 app.use(express.static(path.join(__dirname, 'public'), {
   extensions: ['html'],
+  redirect: false,
   setHeaders: (res, file) => {
     if (/\.(woff2|webp|jpg|png|svg)$/.test(file)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     else if (/\.(css|js)$/.test(file)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
@@ -60,7 +64,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
   },
 }));
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, sms: SMS_PROVIDER, mail: !!process.env.SMTP_USER }));
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
 // ---------- ochrana ----------
 const ALLOWED = new Set([CANONICAL_HOST, 'www.' + CANONICAL_HOST, 'localhost', '127.0.0.1', ...(process.env.EXTRA_HOSTS || '').split(',').filter(Boolean)]);
@@ -106,6 +110,8 @@ async function humanOk(token, ip) {
       signal: AbortSignal.timeout(8000),
     });
     const j = await r.json();
+    // Token musí být vydaný pro naši doménu (testovací klíč 1x000… vrací example.com).
+    if (j.success === true && j.hostname && !ALLOWED.has(j.hostname) && !TS_SECRET.startsWith('1x0000')) { console.warn('turnstile: cizí hostname', j.hostname); return false; }
     return j.success === true;
   } catch (e) { console.error('turnstile', e); return false; }
 }
@@ -197,16 +203,17 @@ app.post('/api/poptavka', async (req, res) => {
   if (!d.souhlas) return fail(res, 400, 'Zaškrtněte prosím, že vás můžeme kontaktovat.');
   // Limity (2. 12.): IP 6/h a 10/den, číslo 3/h a 4/den, celá síť (IPv4 /24, IPv6 /64) 10/h – proti robotům, co střídají adresy z jednoho rozsahu.
   const net = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip.split('.').slice(0, 3).join('.');
-  if (limited('ip:' + ip, 6, 3600e3) || limited('ipd:' + ip, 10, 864e5) || limited('net:' + net, 10, 3600e3)
-    || limited('tel:' + phone, 3, 3600e3) || limited('teld:' + phone, 4, 864e5)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
+  if (limited('ip:' + ip, 6, 3600e3) || limited('ipd:' + ip, 10, 864e5) || limited('net:' + net, 10, 3600e3)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
   if (!(await humanOk(d.ts, ip))) return fail(res, 403, 'Nepodařilo se ověřit, že nejste robot. Zkuste to prosím znovu, nebo zavolejte na +420 737 202 797.');
+  // limit na číslo až po ověření člověka, aby robot nemohl zablokovat cizí číslo (audit 2. 12.)
+  if (limited('tel:' + phone, 3, 3600e3) || limited('teld:' + phone, 4, 864e5)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
   delete d.ts;
 
   const clean = {};
   for (const [k, v] of Object.entries(d)) clean[k] = typeof v === 'string' ? v.trim().slice(0, 500) : v;
   const id = crypto.randomBytes(16).toString('hex');
   const code = code4();
-  const preview = IS_PREVIEW(req.hostname);
+  const preview = IS_PREVIEW(hostOf(req));
   pending.set(id, { data: clean, phone, code, tries: 0, sends: 1, lastSend: Date.now(), created: Date.now(), preview });
   try {
     await sendSms(phone, `FerSazby: vas overovaci kod je ${code}. Platí 15 minut.`.normalize('NFD').replace(/[̀-ͯ]/g, ''));
@@ -225,7 +232,9 @@ app.post('/api/poptavka/overit', async (req, res) => {
   if (!lead) return fail(res, 410, 'Platnost kódu vypršela. Odešlete prosím formulář znovu.');
   if (++lead.tries > 5) { pending.delete(id); return fail(res, 429, 'Příliš mnoho pokusů. Odešlete prosím formulář znovu.'); }
   if (String(kod) !== lead.code) return fail(res, 400, `Kód nesedí. Zbývá pokusů: ${5 - lead.tries}.`);
-  try { await sendLead(lead); } catch (e) { console.error(e); return fail(res, 502, 'Poptávku se nepodařilo doručit. Zavolejte prosím na +420 737 202 797.'); }
+  if (lead.sending) return res.json({ ok: true });                // souběžné ověření stejným kódem = poslat jen jednou
+  lead.sending = true;
+  try { await sendLead(lead); } catch (e) { console.error(e); lead.sending = false; return fail(res, 502, 'Poptávku se nepodařilo doručit. Zavolejte prosím na +420 737 202 797.'); }
   pending.delete(id);
   res.json({ ok: true });
 });
@@ -256,9 +265,10 @@ app.post('/api/kontakt', async (req, res) => {
   const zprava = String(d.zprava || '').trim().slice(0, 2000);
   if (jmeno.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !telOk || !tema) return fail(res, 400, 'Vyplňte prosím jméno, e-mail, telefon a s čím potřebujete pomoct.');
   if (limited('kt:' + ip, 5, 3600e3)) return fail(res, 429, 'Zpráv je teď moc. Zkuste to prosím později nebo napište na info@fersazby.cz.');
+  if (!(await humanOk(d.ts, ip))) return fail(res, 403, 'Nepodařilo se ověřit, že nejste robot. Zkuste to prosím znovu, nebo napište na info@fersazby.cz.');
   const phone = /^\+/.test(tel) ? tel : '+420' + tel.slice(-9);
   const phoneTxt = phone.replace(/^\+420(\d{3})(\d{3})(\d{3})$/, '+420 $1 $2 $3');
-  const preview = IS_PREVIEW(req.hostname);
+  const preview = IS_PREVIEW(hostOf(req));
   const rows = [['Jméno', jmeno], ['E-mail', email], ['Telefon', phoneTxt], ['S čím pomoct', tema], ['Zpráva', zprava || '—']];
   const subject = `${preview ? '[NÁHLED] ' : ''}Kontakt: ${tema} – ${jmeno}`;
   const text = `Nová zpráva z kontaktního formuláře fersazby.cz\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n`;

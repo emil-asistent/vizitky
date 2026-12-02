@@ -805,6 +805,7 @@ const contactSection = (home) => `
           </fieldset>
           <div class="fld"><label class="fld-l" for="k-zprava">Chcete něco dodat? <small>(nepovinné)</small></label><textarea class="txt" id="k-zprava" name="zprava" rows="3" maxlength="2000" placeholder="Třeba kolik potřebujete nebo kdy se vám hodí zavolat"></textarea></div>
           <input type="text" name="firma" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
           <p class="form-err" role="alert" hidden></p>
           <button class="btn btn-go btn-wide" type="submit"><span>Odeslat</span>${icon('send')}</button>
           <p class="form-fine">Odesláním souhlasíte, že vás kvůli zprávě kontaktujeme. <a href="/ochrana-osobnich-udaju">Jak nakládáme s osobními údaji</a></p>
