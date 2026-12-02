@@ -516,6 +516,7 @@ const leadForm = (c) => {
         ${pick('bydleni', 'Současné bydlení', ['Vlastní', 'Nájem', 'Jiné'])}
         <input type="text" name="firma" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Beru na vědomí, <a href="/ochrana-osobnich-udaju" target="_blank">jak nakládáte s osobními údaji</a>.</span></label>
+        <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
         <p class="form-err" role="alert" hidden></p>
         <button class="btn btn-go btn-wide" type="submit"><span>Chci nejlepší sazbu</span>${icon('arrow')}</button>
         <p class="form-fine">Na mobil vám pošleme ověřovací kód. Poptávka odejde až po jeho zadání.</p>
@@ -819,7 +820,7 @@ ${header('', true)}
 <p>Pokud spolupráce nevznikne, údaje smažeme nejpozději do 12 měsíců od poslední komunikace. Pokud vznikne, uchováváme je po dobu, kterou nám ukládají předpisy o zprostředkování úvěrů a o opatřeních proti legalizaci výnosů z trestné činnosti.</p>
 <h2>Komu údaje předáváme</h2>
 <p>Vaši poptávku vyřizuje finanční poradce z týmu FérSazby. Pokud si to přejete, předáme údaje bance nebo stavební spořitelně, u které o úvěr žádáte, a společnosti ${SITE.represented}, jejímž jménem úvěry zprostředkováváme.</p>
-<p>Technicky nám pomáhají zpracovatelé, kteří s údaji smějí nakládat jen podle našich pokynů: provozovatel webu a e-mailu (Gomatela), poskytovatel SMS brány BulkGate (TOPefekt s.r.o.) a Cloudflare, přes který web běží a který chrání jeho bezpečnost. Cloudflare může údaje zpracovávat i mimo EU, a to na základě rámce EU–USA pro ochranu osobních údajů a standardních smluvních doložek.</p>
+<p>Technicky nám pomáhají zpracovatelé, kteří s údaji smějí nakládat jen podle našich pokynů: provozovatel webu a e-mailu (Gomatela), poskytovatel SMS brány BulkGate (TOPefekt s.r.o.) a Cloudflare, přes který web běží, který chrání jeho bezpečnost a u poptávkového formuláře ověřuje, že ho neposílá robot. Cloudflare může údaje zpracovávat i mimo EU, a to na základě rámce EU–USA pro ochranu osobních údajů a standardních smluvních doložek.</p>
 <h2>Cookies a měření</h2>
 <p>Web nepoužívá žádné cookies ani nástroje na měření návštěvnosti nebo reklamu. Pokud je v budoucnu přidáme, zeptáme se vás nejdřív na souhlas.</p>
 <h2>Vaše práva</h2>

@@ -1333,3 +1333,7 @@ html.lenis { scroll-behavior: auto; }
   .foot-sig-in > span i { display: none; }
   .foot-sig-in > span > a { white-space: nowrap; }
 }
+
+/* Turnstile (2. 12.): běžně neviditelný, při podezření ukáže políčko */
+.ts-box:empty { display: none; }
+.ts-box iframe { max-width: 100%; }

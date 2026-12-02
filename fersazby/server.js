@@ -88,7 +88,48 @@ const normPhone = (v) => {
 };
 const code4 = () => String(crypto.randomInt(0, 10000)).padStart(4, '0');
 
+// ---------- pojistky kreditu SMS (Vojta 2. 12.: robot nesmí vyčerpat kredit) ----------
+// 1) Cloudflare Turnstile: bez platného tokenu SMS NEodejde (fail-closed; na Glampingu fail-open boty nezastavil).
+// 2) Strop na celý web: max SMS_HOUR_MAX za hodinu a SMS_DAY_MAX za den, pak stop a jednou za den mail.
+const TS_SECRET = process.env.TURNSTILE_SECRET || '';
+async function humanOk(token, ip) {
+  if (!TS_SECRET) return SMS_PROVIDER === 'log';           // ostrý provoz bez klíče = nic neposílat
+  if (!token || typeof token !== 'string' || token.length > 2048) return false;
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ secret: TS_SECRET, response: token, remoteip: ip }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const j = await r.json();
+    return j.success === true;
+  } catch (e) { console.error('turnstile', e); return false; }
+}
+const SMS_DAY_MAX = Number(process.env.SMS_DAY_MAX || 40);
+const SMS_HOUR_MAX = Number(process.env.SMS_HOUR_MAX || 12);
+const smsLog = [];                                          // časy odeslaných SMS (posledních 24 h)
+let alertDay = '';
+const smsBudgetOk = () => {
+  const now = Date.now();
+  while (smsLog.length && now - smsLog[0] > 864e5) smsLog.shift();
+  const hour = smsLog.filter((t) => now - t < 3600e3).length;
+  return hour < SMS_HOUR_MAX && smsLog.length < SMS_DAY_MAX;
+};
+async function smsAlert() {
+  const day = new Date().toISOString().slice(0, 10);
+  if (alertDay === day) return;
+  alertDay = day;
+  try {
+    await transport().sendMail({ from: MAIL_FROM, to: process.env.ALERT_MAIL_TO || MAIL_TO, subject: 'FérSazby: zastaveno posílání SMS (strop)',
+      text: `Web dosáhl stropu ověřovacích SMS (${SMS_HOUR_MAX} za hodinu / ${SMS_DAY_MAX} za den), další SMS se teď neposílají. Pokud to nejsou skuteční zájemci, nejspíš to zkouší robot. Kredit je v bezpečí, zájemcům web nabízí telefon.` });
+  } catch (e) { console.error('alert', e); }
+}
+class SmsCapError extends Error {}
+const CAP_MSG = 'Ověřovací SMS teď nejde poslat. Zavolejte nám prosím na +420 737 202 797, nebo to zkuste později.';
+
 async function sendSms(phone, text) {
+  if (!smsBudgetOk()) { smsAlert(); throw new SmsCapError('cap'); }
+  smsLog.push(Date.now());
   if (SMS_PROVIDER === 'bulkgate') {
     const r = await fetch('https://portal.bulkgate.com/api/1.0/simple/transactional', {
       method: 'POST', headers: { 'content-type': 'application/json' },
@@ -151,6 +192,8 @@ app.post('/api/poptavka', async (req, res) => {
   if (!d.jmeno || !d.prijmeni || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim())) return fail(res, 400, 'Vyplňte prosím jméno, příjmení a e-mail.');
   if (!d.souhlas) return fail(res, 400, 'Zaškrtněte prosím, že vás můžeme kontaktovat.');
   if (limited('ip:' + ip, 6, 3600e3) || limited('tel:' + phone, 3, 3600e3)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
+  if (!(await humanOk(d.ts, ip))) return fail(res, 403, 'Nepodařilo se ověřit, že nejste robot. Zkuste to prosím znovu, nebo zavolejte na +420 737 202 797.');
+  delete d.ts;
 
   const clean = {};
   for (const [k, v] of Object.entries(d)) clean[k] = typeof v === 'string' ? v.trim().slice(0, 500) : v;
@@ -162,6 +205,7 @@ app.post('/api/poptavka', async (req, res) => {
     await sendSms(phone, `FerSazby: vas overovaci kod je ${code}. Platí 15 minut.`.normalize('NFD').replace(/[̀-ͯ]/g, ''));
   } catch (e) {
     console.error(e); pending.delete(id);
+    if (e instanceof SmsCapError) return fail(res, 503, CAP_MSG);
     return fail(res, 502, 'SMS se nepodařilo odeslat. Zkontrolujte číslo nebo zavolejte.');
   }
   res.json({ ok: true, id, ...(SMS_PROVIDER === 'log' && preview ? { devCode: code } : {}) });
@@ -186,7 +230,7 @@ app.post('/api/poptavka/znovu', async (req, res) => {
   if (lead.sends >= 3) return fail(res, 429, 'Kód už jsme poslali třikrát. Zavolejte nám prosím.');
   if (Date.now() - lead.lastSend < 40e3) return fail(res, 429, 'Chvilku počkejte, než pošleme další kód.');
   lead.code = code4(); lead.sends++; lead.lastSend = Date.now(); lead.tries = 0;
-  try { await sendSms(lead.phone, `FerSazby: vas overovaci kod je ${lead.code}. Plati 15 minut.`); } catch (e) { console.error(e); return fail(res, 502, 'SMS se nepodařilo odeslat.'); }
+  try { await sendSms(lead.phone, `FerSazby: vas overovaci kod je ${lead.code}. Plati 15 minut.`); } catch (e) { console.error(e); return fail(res, e instanceof SmsCapError ? 503 : 502, e instanceof SmsCapError ? CAP_MSG : 'SMS se nepodařilo odeslat.'); }
   res.json({ ok: true, ...(SMS_PROVIDER === 'log' && lead.preview ? { devCode: lead.code } : {}) });
 });
 

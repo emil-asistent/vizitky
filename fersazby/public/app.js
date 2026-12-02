@@ -358,6 +358,25 @@
     };
     const showDev = (code) => { const d = $('.sms-dev'); d.hidden = !code; if (code) d.textContent = `Náhled webu: SMS se zatím neposílá, kód je ${code}.`; };
 
+    // Cloudflare Turnstile: bez něj server SMS nepošle (ochrana kreditu před roboty, 2. 12.).
+    // Načte se, až si člověk formulář prohlíží; běžně je neviditelný, políčko ukáže jen při podezření.
+    const tsBox = $('[data-ts]', lead);
+    let tsId = null, tsTok = '', tsWait = [];
+    const tsDone = (t) => { tsTok = t; tsWait.splice(0).forEach((f) => f(t)); };
+    const tsLoad = () => {
+      if (!tsBox || tsLoad.on) return; tsLoad.on = true;
+      window.fsTs = () => { tsId = window.turnstile.render(tsBox, { sitekey: tsBox.dataset.sitekey, appearance: 'interaction-only', language: 'cs',
+        callback: tsDone, 'expired-callback': () => { tsTok = ''; }, 'error-callback': () => { tsTok = ''; } }); };
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=fsTs'; s.async = true;
+      document.head.appendChild(s);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver((en, o) => { if (en.some((x) => x.isIntersecting)) { tsLoad(); o.disconnect(); } }, { rootMargin: '600px' }).observe(lead);
+    else tsLoad();
+    lead.addEventListener('focusin', tsLoad);
+    const tsToken = () => { tsLoad(); return tsTok ? Promise.resolve(tsTok) : new Promise((res) => { tsWait.push(res); setTimeout(() => res(tsTok), 4000); }); };
+    const tsReset = () => { tsTok = ''; try { if (tsId !== null) window.turnstile.reset(tsId); } catch {} };
+
     lead.addEventListener('submit', async (e) => {
       e.preventDefault(); err(lead);
       if (!validate()) { err(lead, 'Zkontrolujte prosím zvýrazněná pole.'); return; }
@@ -370,6 +389,8 @@
       data.stranka = location.pathname;
       busy(lead, true);
       try {
+        data.ts = await tsToken();
+        if (!data.ts) throw new Error('Potvrďte prosím políčko „Potvrďte, že jste člověk“ nad tlačítkem. Pokud se nezobrazuje, zavolejte nám na +420 737 202 797.');
         const r = await fetch('/api/poptavka', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.message || 'Odeslání se nepovedlo, zkuste to prosím znovu nebo zavolejte.');
@@ -379,7 +400,7 @@
         sms.elements.kod.value = ''; sms.elements.kod.focus({ preventScroll: true });
         sms.scrollIntoView({ block: 'center', behavior: 'smooth' });
         startResend();
-      } catch (ex) { err(lead, ex.message); } finally { busy(lead, false); }
+      } catch (ex) { err(lead, ex.message); } finally { busy(lead, false); tsReset(); }
     });
 
     sms.elements.kod.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); if (e.target.value.length === 4) sms.requestSubmit(); });
