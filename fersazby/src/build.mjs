@@ -831,7 +831,7 @@ ${header('', true)}
 ${footer()}
 ${scripts()}`);
 
-writeFileSync(new URL('index.html', OUT), home());
+// index.html se zapisuje až níž: úvod má hero 5 (předání domečku s perem), vybrala Denisa 2. 12.
 // ---------- NÁVRH pozadí hera (Vojta 30. 11. 2026), jen /navrh-hero, ostrý úvod beze změny ----------
 // Stejné texty a kalkulačka jako ostrý úvod. Jiná fotka: dům za modré hodinky, nebe je tmavé samo,
 // takže nadpis i menu leží na něm bez přechodu přes fotku. Výhody v jednom řádku, poznámky pod tlačítkem.
@@ -932,6 +932,9 @@ const homeFoto = (k, cls) => homeV3()
     </picture>`);
 writeFileSync(new URL('navrh-hero-4.html', OUT), homeFoto('ruka', 'hv-ruka'));
 writeFileSync(new URL('navrh-hero-5.html', OUT), homeFoto('predani', 'hv-predani'));
+// Úvodní stránka = hero 5 (Denisa 2. 12. 2026 poslala screenshot hera 5: „pro tohle pozadí se rozhodla“). Na rozdíl od návrhu je indexovaná.
+const HOME_CANON = home().match(/<link rel="canonical"[^>]*>/)[0];
+writeFileSync(new URL('index.html', OUT), homeFoto('predani', 'hv-predani').replace('<meta name="robots" content="noindex">', HOME_CANON));
 
 
 
