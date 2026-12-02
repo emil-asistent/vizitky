@@ -78,7 +78,7 @@ const TTL = 15 * 60 * 1000;
 setInterval(() => {
   const t = Date.now() - TTL;
   for (const [k, v] of pending) if (v.created < t) pending.delete(k);
-  for (const [k, v] of buckets) if (!v.some((x) => x > Date.now() - 3600e3)) buckets.delete(k);
+  for (const [k, v] of buckets) if (!v.some((x) => x > Date.now() - 864e5)) buckets.delete(k); // denní limity drží 24 h
 }, 60e3).unref();
 
 const normPhone = (v) => {
@@ -191,7 +191,10 @@ app.post('/api/poptavka', async (req, res) => {
   if (!phone) return fail(res, 400, 'Zadejte prosím české mobilní číslo.');
   if (!d.jmeno || !d.prijmeni || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim())) return fail(res, 400, 'Vyplňte prosím jméno, příjmení a e-mail.');
   if (!d.souhlas) return fail(res, 400, 'Zaškrtněte prosím, že vás můžeme kontaktovat.');
-  if (limited('ip:' + ip, 6, 3600e3) || limited('tel:' + phone, 3, 3600e3)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
+  // Limity (2. 12.): IP 6/h a 10/den, číslo 3/h a 4/den, celá síť (IPv4 /24, IPv6 /64) 10/h – proti robotům, co střídají adresy z jednoho rozsahu.
+  const net = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip.split('.').slice(0, 3).join('.');
+  if (limited('ip:' + ip, 6, 3600e3) || limited('ipd:' + ip, 10, 864e5) || limited('net:' + net, 10, 3600e3)
+    || limited('tel:' + phone, 3, 3600e3) || limited('teld:' + phone, 4, 864e5)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
   if (!(await humanOk(d.ts, ip))) return fail(res, 403, 'Nepodařilo se ověřit, že nejste robot. Zkuste to prosím znovu, nebo zavolejte na +420 737 202 797.');
   delete d.ts;
 
