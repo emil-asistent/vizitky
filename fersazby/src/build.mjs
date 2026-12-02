@@ -691,7 +691,7 @@ const ld = () => `<script type="application/ld+json">${JSON.stringify({
   ],
 })}</script>`;
 
-// Jedna stránka (Denisa 27. 11.): kalkulačka → srovnání bank → loga bank („přehodit loga pod nabídky“) → poptávka,
+// Jedna stránka (Denisa 27. 11.): kalkulačka → loga bank (Denisa 2. 12.: „přehoďte banky zpátky, jak to bylo“) → srovnání bank → poptávka,
 // pak JEN jedna služba podle výběru v menu nebo v kalkulačce (ne všechny tři pod sebou), Proč přes FérSazby, Jak to funguje,
 // recenze, Kdo za tím stojí, časté dotazy a kontakt (pořadí podle Denisy, WhatsApp 27. 11. 22:03).
 const home = () => typo(`${head({ title: 'FérSazby.cz | Úvěr, konsolidace a hypotéka za fér sazbu', desc: `Spočítejte si úvěr, konsolidaci nebo hypotéku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld() + '\n<link rel="preload" as="image" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
@@ -699,8 +699,8 @@ const home = () => typo(`${head({ title: 'FérSazby.cz | Úvěr, konsolidace a h
 ${header('', false, true)}
 <main id="obsah">
   ${heroV2()}
-  ${offers({ ...ACTIVE[0], home: true })}
   ${bankLogos()}
+  ${offers({ ...ACTIVE[0], home: true })}
   ${leadForm(null)}
   <div class="svc-sw">${ACTIVE.map(catSection).join('')}</div>
   ${versus({ key: 'home', home: true })}

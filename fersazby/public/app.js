@@ -125,6 +125,26 @@
   const paintRange = (r) => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min)) * 100 + '%');
   const rangeFor = (form, name) => $(`.range[data-for="${name}"]`, form);
 
+  // Částka se musí vejít celá i se širším písmem na Windows (Denisa 2. 12.: „500 00“ místo 500 000), jinak se zmenší písmo.
+  const fitCtx = document.createElement('canvas').getContext('2d');
+  const fitMoney = (inp) => {
+    if (!inp || !inp.classList || !inp.classList.contains('money-in')) return;
+    inp.style.fontSize = '';
+    const w = inp.clientWidth; if (!w || !inp.value) return;
+    const cs = getComputedStyle(inp);
+    const room = w - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 3;
+    const base = parseFloat(cs.fontSize), ls = (parseFloat(cs.letterSpacing) || 0) / base;
+    const need = (size) => { fitCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`; return fitCtx.measureText(inp.value).width + ls * size * inp.value.length; };
+    let fs = base;
+    while (fs > 12 && need(fs) > room) fs -= 1;
+    if (fs < base) inp.style.fontSize = fs + 'px';
+  };
+  const fitAll = () => $$('.money-in').forEach(fitMoney);
+  addEventListener('resize', fitAll);
+  document.fonts?.ready.then(fitAll);
+  document.addEventListener('click', () => requestAnimationFrame(fitAll));
+  document.addEventListener('input', (e) => fitMoney(e.target));
+
   const setVal = (form, name, v, fromRange) => {
     const inp = form.elements[name]; if (!inp) return;
     const r = rangeFor(form, name);
@@ -137,6 +157,7 @@
     }
     if (r && !fromRange) r.value = clamp(v, +r.min, +r.max);
     if (r) paintRange(r);
+    fitMoney(inp);
   };
 
   $$('form.calc').forEach((form) => {
