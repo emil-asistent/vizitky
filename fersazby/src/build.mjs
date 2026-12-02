@@ -109,10 +109,15 @@ ${logoSprite()}
     <button class="head-burger" type="button" aria-expanded="false" aria-controls="mobmenu" aria-label="Menu"><span></span><span></span></button>
   </div>
   <div class="mobmenu" id="mobmenu" hidden>
-    ${ACTIVE.map((c) => `<a href="${b}#${c.anchor}">${icon(c.icon)}<span>${c.name}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
-    ${MENU_EXTRA.map(([id, l, ic]) => `<a href="${b}#${id}">${icon(ic)}<span>${l}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
-    <a class="mobmenu-cta" href="${b}#kontakt">${icon('send')} Napsat přes Kontakt</a>
-    <a class="mobmenu-mail" href="mailto:${SITE.email}">${SITE.email}</a>
+    <nav class="mm-list" aria-label="Menu">
+      ${[...ACTIVE.map((c) => [c.anchor, c.name, `sazba od ${pct(RATES[c.key].our)}`]), ...MENU_EXTRA.map(([id, l]) => [id, l, ''])]
+        .map(([id, l, sub], i) => `<a href="${b}#${id}"><span class="mm-n">${String(i + 1).padStart(2, '0')}</span><span class="mm-t"><b>${l}</b>${sub ? `<small>${sub}</small>` : ''}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
+    </nav>
+    <div class="mm-foot">
+      <p class="mm-k">Kontakt</p>
+      <a class="btn mm-cta" href="${b}#kontakt">${icon('send')}<span>Napsat nám</span></a>
+      <a class="mm-mail" href="mailto:${SITE.email}">${SITE.email}</a>
+    </div>
   </div>
 </header>`;
 };
@@ -152,7 +157,7 @@ const footer = (home = false) => {
     </nav>
   </div>
   <div class="wrap ff-legal">
-    <p>Úvěry zprostředkováváme jako vázaný zástupce společnosti ${SITE.represented}, IČO ${SITE.representedIco}. Vázaného zástupce i&nbsp;zastoupeného najdete v&nbsp;registru České národní banky. Sazby a&nbsp;splátky na webu jsou orientační, konečnou nabídku vždy určuje banka po posouzení žádosti.</p>
+    <p><span class="l-long">Úvěry zprostředkováváme jako vázaný zástupce společnosti ${SITE.represented}, IČO ${SITE.representedIco}. Vázaného zástupce i&nbsp;zastoupeného najdete v&nbsp;registru České národní banky. Sazby a&nbsp;splátky na webu jsou orientační, konečnou nabídku vždy určuje banka po posouzení žádosti.</span><span class="l-short">Vázaný zástupce ${SITE.represented}, IČO ${SITE.representedIco}. Sazby na webu jsou orientační, konečnou nabídku určuje banka.</span></p>
   </div>
   <div class="ff-sig">
     <div class="wrap ff-sig-in">

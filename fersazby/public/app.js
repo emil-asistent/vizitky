@@ -79,16 +79,17 @@
     const onScroll = () => head.classList.toggle('scrolled', scrollY > 24);
     onScroll(); addEventListener('scroll', onScroll, { passive: true });
     const burger = $('.head-burger', head), menu = $('#mobmenu');
-    burger?.addEventListener('click', () => {
-      const open = burger.getAttribute('aria-expanded') !== 'true';
-      burger.setAttribute('aria-expanded', open);
+    // Menu přes celou obrazovku (Vojta 2. 12.): stránka pod ním se nehýbe, Esc a odkaz ho zavřou.
+    const setMenu = (open) => {
+      burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Zavřít menu' : 'Menu');
       menu.hidden = !open; head.classList.toggle('menu-open', open);
-    });
-    // Odkaz v menu (i kotva na stejné stránce) menu zavře.
-    menu?.addEventListener('click', (e) => {
-      if (!e.target.closest('a')) return;
-      burger.setAttribute('aria-expanded', 'false'); menu.hidden = true; head.classList.remove('menu-open');
-    });
+      document.documentElement.classList.toggle('menu-lock', open);
+      if (open) requestAnimationFrame(() => menu.classList.add('in')); else menu.classList.remove('in');
+    };
+    burger?.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+    menu?.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); burger.focus(); } });
+    addEventListener('resize', () => { if (!menu.hidden && innerWidth > 860) setMenu(false); });
   }
 
   /* ---------- hero úvodu: fotka se při rolování posouvá o něco pomaleji než zbytek ---------- */
@@ -136,7 +137,8 @@
     const base = parseFloat(cs.fontSize), ls = (parseFloat(cs.letterSpacing) || 0) / base;
     const need = (size) => { fitCtx.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`; return fitCtx.measureText(inp.value).width + ls * size * inp.value.length; };
     let fs = base;
-    while (fs > 12 && need(fs) > room) fs -= 1;
+    const minFs = matchMedia("(pointer: coarse)").matches ? 16 : 12; // pod 16 px by iPhone při psaní přibližoval
+    while (fs > minFs && need(fs) > room) fs -= 1;
     if (fs < base) inp.style.fontSize = fs + 'px';
   };
   const fitAll = () => $$('.money-in').forEach(fitMoney);

@@ -129,3 +129,9 @@ Mimo web: ptá se, jestli Vojta mluvil s kolegou na Google Ads (19:38). Vojta j�
 ### 1. 12. noc: GDPR a právní kontrola webu (Vojta)
 Web nepoužívá cookies, měření ani cizí skripty (písma vlastní), formuláře jdou jen přes náš server do mailu, SMS přes BulkGate, IP jen v paměti na hodinu. Stránka ochrany údajů doplněná podle čl. 13 GDPR (sídlo, právní základ b) a f), povinnost/následky, příjemci vč. Gomatela, BulkGate, Cloudflare a předání mimo EU, cookies, námitka, žádné profilování, ÚOOÚ), v patičce odkaz „Vázaný zástupce money2u s.r.o.“ (§ 76 a § 93 zákona 257/2016), zaškrtávátko poptávky už není „souhlas“, ale žádost o kontakt.
 Chybí a závisí na Denise: reprezentativní příklad s RPSN u úvěru, konsolidace a hypotéky (§ 91 zákona 257/2016, web ukazuje sazby a splátky), registrační číslo v registru ČNB (§ 93), zpracovatelská smlouva Denisa–Gomatela (čl. 28 GDPR). Před Google Ads měřením nutná cookie lišta se souhlasem (§ 89 odst. 3 zákona 127/2005).
+
+## 2. 12. 2026: Denisa (WhatsApp přes Vojtu, podklady/denisa-2026-12-02)
+- „Přehoďte ty banky zpátky, jak to bylo“: pás log bank zase hned pod kalkulačkou, před srovnáním.
+- Vybrala pozadí hera 5 (předání domečku s perem): úvodní stránka teď staví z `homeFoto('predani')`, indexovaná, s canonical.
+- Na jejím počítači (Windows) se v poli částky uřízla nula („500 00“): `fitMoney` v app.js zmenší písmo, když se číslo nevejde.
+- SMS ověření chce určitě, e-mail ne. Fakturace: BulkGate účet na její firmu, předplacený kredit.
