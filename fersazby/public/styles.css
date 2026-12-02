@@ -1394,3 +1394,7 @@ footer.ff { padding: 0; font-size: 15px; color: rgba(255, 255, 255, .62); backgr
   .ff-col small { margin-left: 8px; }
 }
 @media (max-width: 760px) { .ff-col small { display: block; margin: 1px 0 0; } }
+
+/* patička tmavší než sekce Kontakt nad ní, ať jde poznat, kde končí (Vojta 2. 12.) */
+footer.ff { background: #07142A; border-top: 1px solid rgba(153, 198, 195, .14); }
+.ff-sig { background: rgba(0, 0, 0, .28); }
