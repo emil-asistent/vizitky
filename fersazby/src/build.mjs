@@ -157,7 +157,7 @@ const footer = (home = false) => {
     </nav>
   </div>
   <div class="wrap ff-legal">
-    <p><span class="l-long">Úvěry zprostředkováváme jako vázaný zástupce společnosti ${SITE.represented}, IČO ${SITE.representedIco}. Vázaného zástupce i&nbsp;zastoupeného najdete v&nbsp;registru České národní banky. Sazby a&nbsp;splátky na webu jsou orientační, konečnou nabídku vždy určuje banka po posouzení žádosti.</span><span class="l-short">Vázaný zástupce ${SITE.represented}, IČO ${SITE.representedIco}. Sazby na webu jsou orientační, konečnou nabídku určuje banka.</span></p>
+    <p><span class="l-long">Sazby a&nbsp;splátky na webu jsou orientační, konečnou nabídku vždy určuje banka po posouzení žádosti.</span><span class="l-short">Sazby na webu jsou orientační, konečnou nabídku určuje banka.</span></p>
   </div>
   <div class="ff-sig">
     <div class="wrap ff-sig-in">
