@@ -87,7 +87,7 @@ setInterval(() => {
   const t = Date.now() - TTL;
   for (const [k, v] of pending) if (v.created < t) pending.delete(k);
   // IP adresy a rozsahy jen 1 hodinu (obchodní podmínky Denisy 3. 12. 2026), čísla kvůli denním limitům 24 h.
-  for (const [k, v] of buckets) { const keep = /^(ip|net):/.test(k) ? 3600e3 : 864e5; if (!v.some((x) => x > Date.now() - keep)) buckets.delete(k); }
+  for (const [k, v] of buckets) { const keep = /^(ip|net|kt):/.test(k) ? 3600e3 : 864e5; if (!v.some((x) => x > Date.now() - keep)) buckets.delete(k); }
 }, 60e3).unref();
 
 const normPhone = (v) => {
