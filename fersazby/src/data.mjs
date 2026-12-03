@@ -72,7 +72,7 @@ export const CATS = [
     title: 'Hypoteční kalkulačka | FérSazby',
     desc: 'Spočítejte si hypotéku na koupi, stavbu, rekonstrukci i refinancování. Srovnáme banky a vyjednáme sazbu od 5,19 %.',
     h1: 'Hypotéka<br><em>s fér sazbou</em>',
-    lead: 'Koupě, stavba, rekonstrukce nebo refinancování. Srovnáme nabídky všech bank a vyjednáme sazbu, kterou sami na pobočce nedostanete.',
+    lead: 'Koupě, stavba, rekonstrukce nebo refinancování. Srovnáme nabídky bank a vyjednáme sazbu, kterou sami na pobočce nedostanete.',
     photo: 'hypo', anchor: 'hypoteka',
   },
   {

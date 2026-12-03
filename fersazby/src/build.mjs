@@ -544,7 +544,7 @@ const leadForm = (c) => {
         ${extra}
         ${pick('bydleni', 'Současné bydlení', ['Vlastní', 'Nájem', 'Jiné'])}
         <input type="text" name="firma" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Beru na vědomí, <a href="/ochrana-osobnich-udaju" target="_blank">jak nakládáte s osobními údaji</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Souhlasím s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a beru na vědomí, <a href="/ochrana-osobnich-udaju" target="_blank">jak nakládáte s osobními údaji</a>.</span></label>
         <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
         <p class="form-err" role="alert" hidden></p>
         <button class="btn btn-go btn-wide" type="submit"><span>Chci nejlepší sazbu</span>${icon('arrow')}</button>
@@ -811,7 +811,7 @@ const contactSection = (home) => `
           <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
           <p class="form-err" role="alert" hidden></p>
           <button class="btn btn-go btn-wide" type="submit"><span>Odeslat</span>${icon('send')}</button>
-          <p class="form-fine">Odesláním souhlasíte, že vás kvůli zprávě kontaktujeme. <a href="/ochrana-osobnich-udaju">Jak nakládáme s osobními údaji</a></p>
+          <p class="form-fine">Odesláním souhlasíte s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a s tím, že vás kvůli zprávě kontaktujeme. <a href="/ochrana-osobnich-udaju">Jak nakládáme s osobními údaji</a></p>
         </form>
         <div class="done kt-done" hidden tabindex="-1">
           <div class="done-ic">${icon('check')}</div>
