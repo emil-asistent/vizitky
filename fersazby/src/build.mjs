@@ -89,6 +89,8 @@ ${extraHead}
 // Menu podle Denisy (WhatsApp 27. 11. 22:33): Úvěr na cokoliv, Konsolidace, Hypotéka, Jak to funguje, Kdo za tím stojí,
 // Časté dotazy, Kontakt. V mobilním menu bez telefonu, jen e-mail.
 const MENU_EXTRA = [['jak-to-funguje', 'Jak to funguje', 'gauge'], ['kdo-za-tim-stoji', 'Kdo za tím stojí', 'handshake'], ['caste-dotazy', 'Časté dotazy', 'chat']];
+// Denisa 3. 12. 2026: v mobilním menu chybí Recenze (pořadí podle sekcí na stránce). Horní lišta na počítači beze změny.
+const MENU_MOBILE = [MENU_EXTRA[0], ['recenze', 'Recenze klientů', 'chat'], MENU_EXTRA[1], MENU_EXTRA[2]];
 // Jednostránkový web (Denisa 27. 11. 2026): menu na úvodu sjíždí na sekce, z podstránek vede na úvod s kotvou.
 // home = true → odkazy jen „#kotva“ (Lenis je odroluje plynule), jinak „/#kotva“.
 const header = (active = '', solid = false, home = false) => {
@@ -110,7 +112,7 @@ ${logoSprite()}
   </div>
   <div class="mobmenu" id="mobmenu" hidden>
     <nav class="mm-list" aria-label="Menu">
-      ${[...ACTIVE.map((c) => [c.anchor, c.name, `sazba od ${pct(RATES[c.key].our)}`]), ...MENU_EXTRA.map(([id, l]) => [id, l, ''])]
+      ${[...ACTIVE.map((c) => [c.anchor, c.name, `sazba od ${pct(RATES[c.key].our)}`]), ...MENU_MOBILE.map(([id, l]) => [id, l, ''])]
         .map(([id, l, sub], i) => `<a href="${b}#${id}"><span class="mm-n">${String(i + 1).padStart(2, '0')}</span><span class="mm-t"><b>${l}</b>${sub ? `<small>${sub}</small>` : ''}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
     </nav>
     <div class="mm-foot">
@@ -146,11 +148,12 @@ const footer = (home = false) => {
     </nav>
     <nav class="ff-col" aria-label="FérSazby">
       <h2>FérSazby</h2>
-      ${MENU_EXTRA.map(([id, l]) => `<a href="${b}#${id}"><span>${l}</span></a>`).join('')}
+      ${MENU_MOBILE.map(([id, l]) => `<a href="${b}#${id}"><span>${l}</span></a>`).join('')}
       <a href="${b}#kontakt"><span>Kontakt</span></a>
     </nav>
     <nav class="ff-col" aria-label="Právní informace">
       <h2>Právní informace</h2>
+      <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener"><span>Obchodní podmínky (PDF)</span></a>
       <a href="/ochrana-osobnich-udaju"><span>Ochrana osobních údajů</span></a>
       <a href="/ochrana-osobnich-udaju#zprostredkovatel"><span>Informace o&nbsp;zprostředkovateli</span></a>
       <a href="https://jerrs.cnb.cz/apljerrsdad/JERRS.WEB07.INTRO_PAGE?p_lang=cz" target="_blank" rel="noopener"><span>Registr ČNB</span></a>

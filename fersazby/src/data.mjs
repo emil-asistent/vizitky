@@ -12,10 +12,10 @@ export const SITE = {
   personRole: 'finanční poradkyně',
   ico: '02207257',
   address: 'U Nemocnice 2388, 738 01 Frýdek-Místek',
-  representedAddress: 'Příční 339, 664 63 Žabčice',
-  // TODO potvrdit s klientkou: koho zastupuje + odkaz do registru ČNB
-  represented: 'money2u s.r.o.',
-  representedIco: '29357365',
+  // Denisa 3. 12. 2026 (obchodní podmínky v1): vázaná zástupkyně SAB servis s.r.o.
+  representedAddress: 'Jungmannova 748/30, Nové Město, 110 00 Praha 1',
+  represented: 'SAB servis s.r.o.',
+  representedIco: '24704008',
   // Denisa 27. 11. 2026: web za tým, ne za ni; čísla celé sítě.
   clients: '1000+',
   volume: '1 mld.+',
