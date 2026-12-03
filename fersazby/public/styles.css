@@ -1480,3 +1480,15 @@ html.at-foot body { background: #07142A; }
 /* pruh s copyrightem ve stejné modré jako patička, jen jemná linka nad ním (Vojta 2. 12.) */
 .ff-sig { background: transparent; }
 .ff-sig-in { border-top: 1px solid rgba(255, 255, 255, .08); }
+
+/* ===== Vojta 3. 12.: hlavička na počítači = logo vlevo, menu a Kontakt vpravo, služby oddělené od informací ===== */
+@media (min-width: 1101px) {
+  .head-in { grid-template-columns: auto 1fr auto; column-gap: clamp(24px, 3vw, 44px); }
+  .head-nav { --g: clamp(4px, 1.3vw, 22px); --m: clamp(14px, 1.6vw, 26px); justify-self: end; gap: var(--g); }
+  .head-nav a:not(.nav-x) + .nav-x { margin-left: var(--m); }
+  .head-nav a:not(.nav-x) + .nav-x::before { content: ''; position: absolute; left: calc((var(--g) + var(--m)) / -2); top: 50%; width: 1px; height: 16px; margin-top: -8px; background: currentColor; opacity: .3; }
+}
+/* Vojta 3. 12.: na velkém monitoru byl obsah pořád „sražený uprostřed“ (na 2560 px jen ~63 % šířky) → k zoomu i širší obsah */
+@media (min-width: 1760px) { :root { --wrap: 1300px; } }
+@media (min-width: 2200px) { :root { --wrap: 1420px; } }
+@media (min-width: 3000px) { :root { --wrap: 1520px; } }
