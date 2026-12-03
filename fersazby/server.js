@@ -45,7 +45,7 @@ app.use((req, res, next) => {
 const PRACOVNI = /^\/(navrh-hero(-\d+)?|puvodni|zaloha-2026-11-27)(\.html)?$|^\/(puvodni-soubory|zaloha-2026-11-27-soubory)\/|^\/hero-v[45]\.(css|js)$|^\/hero-v5\.js$/;
 app.use((req, res, next) => (!IS_PREVIEW(hostOf(req)) && PRACOVNI.test(req.path) ? res.redirect(301, '/') : next()));
 
-const GONE = { '/pojisteni-auta': '/', '/navrhy-loga': '/' };
+const GONE = { '/pojisteni-auta': '/', '/navrhy-loga': '/', '/ochrana-osobnich-udaju': '/obchodni-podminky.pdf' }; // GDPR stránka → PDF (Denisa 3. 12.)
 app.get(Object.keys(GONE), (req, res) => res.redirect(301, GONE[req.path]));
 
 app.get('/robots.txt', (req, res) => {

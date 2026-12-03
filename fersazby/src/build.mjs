@@ -89,7 +89,7 @@ ${extraHead}
 // Menu podle Denisy (WhatsApp 27. 11. 22:33): Úvěr na cokoliv, Konsolidace, Hypotéka, Jak to funguje, Kdo za tím stojí,
 // Časté dotazy, Kontakt. V mobilním menu bez telefonu, jen e-mail.
 const MENU_EXTRA = [['jak-to-funguje', 'Jak to funguje', 'gauge'], ['kdo-za-tim-stoji', 'Kdo za tím stojí', 'handshake'], ['caste-dotazy', 'Časté dotazy', 'chat']];
-// Denisa 3. 12. 2026: v mobilním menu chybí Recenze (pořadí podle sekcí na stránce). Horní lišta na počítači beze změny.
+// Denisa 3. 12. 2026 (2. kolo): mobilní menu zpátky na původní rozbalovací (4 položky s ikonami, Napsat, Zavolat, e-mail). MENU_MOBILE = pořadí s Recenzemi pro sloupec v patičce.
 const MENU_MOBILE = [MENU_EXTRA[0], ['recenze', 'Recenze klientů', 'chat'], MENU_EXTRA[1], MENU_EXTRA[2]];
 // Jednostránkový web (Denisa 27. 11. 2026): menu na úvodu sjíždí na sekce, z podstránek vede na úvod s kotvou.
 // home = true → odkazy jen „#kotva“ (Lenis je odroluje plynule), jinak „/#kotva“.
@@ -111,15 +111,11 @@ ${logoSprite()}
     <button class="head-burger" type="button" aria-expanded="false" aria-controls="mobmenu" aria-label="Menu"><span></span><span></span></button>
   </div>
   <div class="mobmenu" id="mobmenu" hidden>
-    <nav class="mm-list" aria-label="Menu">
-      ${[...ACTIVE.map((c) => [c.anchor, c.name, `sazba od ${pct(RATES[c.key].our)}`]), ...MENU_MOBILE.map(([id, l]) => [id, l, ''])]
-        .map(([id, l, sub], i) => `<a href="${b}#${id}"><span class="mm-n">${String(i + 1).padStart(2, '0')}</span><span class="mm-t"><b>${l}</b>${sub ? `<small>${sub}</small>` : ''}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
-    </nav>
-    <div class="mm-foot">
-      <p class="mm-k">Kontakt</p>
-      <a class="btn mm-cta" href="${b}#kontakt">${icon('send')}<span>Napsat nám</span></a>
-      <a class="mm-mail" href="mailto:${SITE.email}">${SITE.email}</a>
-    </div>
+    ${ACTIVE.map((c) => `<a href="${b}#${c.anchor}">${icon(c.icon)}<span>${c.name}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
+    <a href="${b}#recenze">${icon('chat')}<span>Recenze klientů</span>${icon('arrow', 'ic-go')}</a>
+    <a class="mobmenu-cta" href="${b}#kontakt">${icon('send')} Napsat přes Kontakt</a>
+    <a class="mobmenu-tel" href="${SITE.phoneHref}">${icon('phone')} Zavolat ${SITE.phone}</a>
+    <a class="mobmenu-mail" href="mailto:${SITE.email}">${SITE.email}</a>
   </div>
 </header>`;
 };
@@ -153,10 +149,8 @@ const footer = (home = false) => {
     </nav>
     <nav class="ff-col" aria-label="Právní informace">
       <h2>Právní informace</h2>
-      <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener"><span>Obchodní podmínky (PDF)</span></a>
-      <a href="/ochrana-osobnich-udaju"><span>Ochrana osobních údajů</span></a>
-      <a href="/ochrana-osobnich-udaju#zprostredkovatel"><span>Informace o&nbsp;zprostředkovateli</span></a>
-      <a href="https://jerrs.cnb.cz/apljerrsdad/JERRS.WEB07.INTRO_PAGE?p_lang=cz" target="_blank" rel="noopener"><span>Registr ČNB</span></a>
+      <!-- Denisa 3. 12. 2026: v patičce jen obchodní podmínky (PDF obsahuje i GDPR, údaje o zprostředkovateli a reklamační řád) -->
+      <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener"><span>Obchodní podmínky, zásady ochrany osobních údajů a&nbsp;reklamační řád</span></a>
     </nav>
   </div>
   <div class="wrap ff-legal">
@@ -544,7 +538,7 @@ const leadForm = (c) => {
         ${extra}
         ${pick('bydleni', 'Současné bydlení', ['Vlastní', 'Nájem', 'Jiné'])}
         <input type="text" name="firma" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Souhlasím s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a beru na vědomí, <a href="/ochrana-osobnich-udaju" target="_blank">jak nakládáte s osobními údaji</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Souhlasím s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a beru na vědomí, <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">jak nakládáte s osobními údaji</a>.</span></label>
         <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
         <p class="form-err" role="alert" hidden></p>
         <button class="btn btn-go btn-wide" type="submit"><span>Chci nejlepší sazbu</span>${icon('arrow')}</button>
@@ -811,7 +805,7 @@ const contactSection = (home) => `
           <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
           <p class="form-err" role="alert" hidden></p>
           <button class="btn btn-go btn-wide" type="submit"><span>Odeslat</span>${icon('send')}</button>
-          <p class="form-fine">Odesláním souhlasíte s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a s tím, že vás kvůli zprávě kontaktujeme. <a href="/ochrana-osobnich-udaju">Jak nakládáme s osobními údaji</a></p>
+          <p class="form-fine">Odesláním souhlasíte s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a s tím, že vás kvůli zprávě kontaktujeme. <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">Jak nakládáme s osobními údaji</a></p>
         </form>
         <div class="done kt-done" hidden tabindex="-1">
           <div class="done-ic">${icon('check')}</div>
@@ -972,7 +966,7 @@ writeFileSync(new URL('index.html', OUT), homeFoto('predani', 'hv-predani').repl
 for (const c of ACTIVE) writeFileSync(new URL(c.slug + '.html', OUT), catPage(c));
 for (const c of CATS.filter((x) => x.active === false)) { const f = new URL(c.slug + '.html', OUT); if (existsSync(f)) unlinkSync(f); }
 writeFileSync(new URL('kontakt.html', OUT), contactPage());
-writeFileSync(new URL('ochrana-osobnich-udaju.html', OUT), privacy());
+// Stránka ochrany osobních údajů zrušena 3. 12. 2026 (vše v PDF obchodních podmínek, /ochrana-osobnich-udaju → 301 na PDF v server.js).
 writeFileSync(new URL('404.html', OUT), typo(`${head({ title: 'Stránka nenalezena | FérSazby.cz', desc: 'Tahle stránka neexistuje.', path: '/404', noindex: true })}
 <body class="pg-text">
 ${header('', true)}
@@ -981,7 +975,7 @@ ${footer()}
 ${scripts()}`));
 writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...ACTIVE.map((c) => c.slug), 'kontakt', 'ochrana-osobnich-udaju'].map((p) => `  <url><loc>${SITE.url}/${p}</loc></url>`).join('\n')}
+${['', ...ACTIVE.map((c) => c.slug), 'kontakt'].map((p) => `  <url><loc>${SITE.url}/${p}</loc></url>`).join('\n')}
 </urlset>
 `);
 console.log('hotovo', V);
