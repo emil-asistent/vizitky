@@ -401,6 +401,7 @@
       data.kalkulace = $('[data-summary]')?.textContent || '';
       data.parametry = calcState;
       data.stranka = location.pathname;
+      data.ms = Math.round(performance.now());
       busy(lead, true);
       try {
         data.ts = await tsToken();
@@ -408,6 +409,12 @@
         const r = await fetch('/api/poptavka', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.message || 'Odeslání se nepovedlo, zkuste to prosím znovu nebo zavolejte.');
+        if (j.unverified) {                                   // strop SMS: poptávka odešla bez ověření
+          lead.hidden = true; done.hidden = false;
+          $('[data-done-phone]').textContent = data.telefon;
+          done.focus(); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          return;
+        }
         leadId = j.id;
         $('[data-sms-phone]').textContent = data.telefon;
         lead.hidden = true; sms.hidden = false; showDev(j.devCode);

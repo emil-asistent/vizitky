@@ -181,10 +181,10 @@ async function sendLead(lead) {
   const d = lead.data;
   if (d.parametry && d.kategorie === 'Pojištění vozidla') Object.assign(d, { typ: d.parametry.typ, vuz: d.parametry.vuz, rok: d.parametry.rok, konec: d.parametry.konec });
   const rows = Object.keys(LABELS).filter((k) => d[k]).map((k) => [LABELS[k], k === 'prijem' ? d[k] + ' Kč' : k === 'telefon' ? lead.phone : d[k]]);
-  const subject = `Poptávka: ${d.kategorie} – ${d.jmeno} ${d.prijmeni}`;
-  const text = `Nová ověřená poptávka z fersazby.cz\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n`;
+  const subject = `${lead.unverified ? 'NEOVĚŘENÁ ' : ''}Poptávka: ${d.kategorie} – ${d.jmeno} ${d.prijmeni}`;
+  const text = `${lead.unverified ? 'Nová poptávka z fersazby.cz, TELEFON NEOVĚŘEN SMS (byl naplněn strop SMS, může jít i o robota)' : 'Nová ověřená poptávka z fersazby.cz'}\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n`;
   const html = `<div style="font-family:Arial,sans-serif;color:#0D1F3A;line-height:1.5;font-size:15px">
-<p style="margin:0 0 4px;color:#2D7A76;font-weight:bold;letter-spacing:.1em;font-size:12px;text-transform:uppercase">fersazby.cz · telefon ověřen SMS</p>
+<p style="margin:0 0 4px;color:#2D7A76;font-weight:bold;letter-spacing:.1em;font-size:12px;text-transform:uppercase">fersazby.cz · ${lead.unverified ? 'telefon NEOVĚŘEN SMS (naplněný strop SMS)' : 'telefon ověřen SMS'}</p>
 <h2 style="margin:0 0 16px">${esc(d.kategorie)}: ${esc(d.jmeno)} ${esc(d.prijmeni)}</h2>
 <table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:5px 16px 5px 0;color:#5b6b80;vertical-align:top">${esc(k)}</td><td style="padding:5px 0"><b>${esc(v)}</b></td></tr>`).join('')}</table>
 <p style="margin-top:20px"><a href="tel:${esc(lead.phone)}" style="background:#0D1F3A;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">Zavolat ${esc(lead.phone)}</a></p></div>`;
@@ -197,7 +197,9 @@ app.post('/api/poptavka', async (req, res) => {
   if (!originOk(req)) return fail(res, 403, 'Odeslání se nepovedlo.');
   const ip = req.get('cf-connecting-ip') || req.ip;
   const d = req.body || {};
-  if (d.firma) return res.json({ ok: true, id: 'x' });
+  // robot: vyplnil skryté pole, nebo odeslal do 4 s od načtení stránky (člověk kalkulačku tak rychle nevyplní) → tváříme se, že prošlo (Vojta 4. 12.)
+  if (d.firma || Number(d.ms) < 4000) return res.json({ ok: true, id: 'x' });
+  delete d.ms;
   const phone = normPhone(d.telefon);
   if (!phone) return fail(res, 400, 'Zadejte prosím české mobilní číslo.');
   if (!d.jmeno || !d.prijmeni || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim())) return fail(res, 400, 'Vyplňte prosím jméno, příjmení a e-mail.');
@@ -220,7 +222,11 @@ app.post('/api/poptavka', async (req, res) => {
     await sendSms(phone, `FerSazby: vas overovaci kod je ${code}. Platí 15 minut.`.normalize('NFD').replace(/[̀-ͯ]/g, ''));
   } catch (e) {
     console.error(e); pending.delete(id);
-    if (e instanceof SmsCapError) return fail(res, 503, CAP_MSG);
+    if (e instanceof SmsCapError) {
+      // Strop SMS naplněný: poptávku nezahodit, poslat Denise bez ověření telefonu (Vojta 4. 12.)
+      try { await sendLead({ data: clean, phone, preview, unverified: true }); } catch (e2) { console.error(e2); return fail(res, 502, 'Poptávku se nepodařilo doručit. Zavolejte prosím na +420 737 202 797.'); }
+      return res.json({ ok: true, unverified: true });
+    }
     return fail(res, 502, 'SMS se nepodařilo odeslat. Zkontrolujte číslo nebo zavolejte.');
   }
   res.json({ ok: true, id, ...(SMS_PROVIDER === 'log' && preview ? { devCode: code } : {}) });

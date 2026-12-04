@@ -139,3 +139,5 @@ Chybí a závisí na Denise: reprezentativní příklad s RPSN u úvěru, konsol
 ## 3. 12. 2026 (Denisa přes Vojtu, podklady/denisa-2026-12-03)
 Nasazeno na ostrou (commit f5f5967): mobilní menu zpátky na bílém pozadí (rozložení beze změny), v mobilním menu a v patičce přibyly Recenze klientů, v patičce odkaz Obchodní podmínky (PDF) = /obchodni-podminky.pdf (její Verze 1), zprostředkovatel na /ochrana-osobnich-udaju přepsán z money2u na SAB servis s.r.o., IČO 24704008, Jungmannova 748/30, Praha 1.
 Otevřené: v PDF stojí „IP adresa nejdéle 1 hodinu“, server ji kvůli limitům drží až 24 h (opravit v PDF). Přeposílání info@ → fersazby@gmail.com čeká na Vojtovo ano. BulkGate čeká na schválení. Klíčová slova = export Ads z nejsazby.cz, na první kampaň.
+
+Otevřené 4. 12.: Vojta se zeptá Denisy, jestli mají do mobilního menu přibýt Jak to funguje, Kdo za tím stojí a Časté dotazy.
