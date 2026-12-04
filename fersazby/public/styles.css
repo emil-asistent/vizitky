@@ -1462,3 +1462,24 @@ html.at-foot body { background: #07142A; }
 @media (min-width: 2200px) { :root { --Z: 1.28; } }
 @media (min-width: 2500px) { :root { --Z: 1.36; } }
 @media (min-width: 3000px) { :root { --Z: 1.5; } }
+
+/* Krok s kódem ze SMS a tlačítka formulářů (Vojta 4. 12.) */
+.btn-go.is-wait { background: #C3CAD4; color: #fff; }
+.btn-go.is-wait:hover { background: #B3BBC7; }
+.btn-go.is-wait .ic { transform: none !important; }
+.sms-form { gap: 16px; }
+.sms-step { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-dark) !important; }
+.sms-form h3 { margin-top: 2px; }
+.sms-lead { max-width: 34ch; line-height: 1.5; }
+.sms-lead b { color: var(--navy); white-space: nowrap; }
+.otp { position: relative; width: 100%; max-width: 288px; margin: 6px 0 4px; }
+.otp input { position: absolute; inset: 0; z-index: 2; width: 100% !important; max-width: none !important; height: 100%; padding: 0 !important; border: 0 !important; box-shadow: none !important; background: transparent; color: transparent; caret-color: transparent; font-size: 16px !important; letter-spacing: 0 !important; opacity: .01; cursor: text; }
+.otp-cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.otp-cells span { height: 72px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 16px; background: #fff; font-family: var(--f-num); font-weight: 900; font-size: 36px; color: var(--navy); transition: border-color .15s, box-shadow .15s; }
+.otp-cells span.is-filled { border-color: var(--navy); }
+.otp-cells span.is-active { border-color: var(--teal-dark); box-shadow: 0 0 0 4px rgba(153, 198, 195, .4); }
+.otp-cells span.is-active:empty::after { content: ''; width: 2px; height: 30px; background: var(--teal-dark); animation: otp-caret 1s steps(1) infinite; }
+@keyframes otp-caret { 50% { opacity: 0; } }
+.sms-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: 14.5px; color: var(--muted); }
+.sms-links .link { font-size: inherit; }
+@media (max-width: 860px) { .otp-cells span { height: 64px; font-size: 32px; } .otp-cells { gap: 10px; } }

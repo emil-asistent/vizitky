@@ -411,20 +411,27 @@
         if (!r.ok || !j.ok) throw new Error(j.message || 'Odeslání se nepovedlo, zkuste to prosím znovu nebo zavolejte.');
         if (j.unverified) {                                   // strop SMS: poptávka odešla bez ověření
           lead.hidden = true; done.hidden = false;
-          $('[data-done-phone]').textContent = data.telefon;
           done.focus(); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
           return;
         }
         leadId = j.id;
         $('[data-sms-phone]').textContent = data.telefon;
         lead.hidden = true; sms.hidden = false; showDev(j.devCode);
-        sms.elements.kod.value = ''; sms.elements.kod.focus({ preventScroll: true });
+        sms.elements.kod.value = ''; paintOtp(); sms.elements.kod.focus({ preventScroll: true });
         sms.scrollIntoView({ block: 'center', behavior: 'smooth' });
         startResend();
       } catch (ex) { err(lead, ex.message); } finally { busy(lead, false); tsReset(); }
     });
 
-    sms.elements.kod.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); if (e.target.value.length === 4) sms.requestSubmit(); });
+    // kód ze SMS: jedno skutečné pole (kvůli automatickému vyplnění z SMS), přes něj 4 políčka na číslice (Vojta 4. 12.)
+    const otpCells = [...sms.querySelectorAll('.otp-cells span')];
+    const paintOtp = () => {
+      const v = sms.elements.kod.value, f = document.activeElement === sms.elements.kod;
+      otpCells.forEach((c, i) => { c.textContent = v[i] || ''; c.classList.toggle('is-filled', !!v[i]); c.classList.toggle('is-active', f && i === Math.min(v.length, 3)); });
+      readyBtn(sms);
+    };
+    ['focus', 'blur'].forEach((ev) => sms.elements.kod.addEventListener(ev, paintOtp));
+    sms.elements.kod.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); paintOtp(); if (e.target.value.length === 4) sms.requestSubmit(); });
 
     sms.addEventListener('submit', async (e) => {
       e.preventDefault(); err(sms);
@@ -436,7 +443,6 @@
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.message || 'Kód nesedí, zkuste to prosím znovu.');
         sms.hidden = true; done.hidden = false;
-        $('[data-done-phone]').textContent = lead.elements.telefon.value;
         done.focus(); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
         window.dataLayer?.push({ event: 'poptavka_overena', kategorie: lead.dataset.cat });
       } catch (ex) { err(sms, ex.message); sms.elements.kod.select(); } finally { busy(sms, false); }
@@ -680,3 +686,16 @@
     new IntersectionObserver((en) => document.documentElement.classList.toggle('at-foot', en[0].isIntersecting)).observe(foot);
   }
 })();
+
+/* Tlačítko Odeslat je světlejší, dokud nejsou vyplněná povinná pole; klikat jde pořád (ukáže, co chybí). Vojta 4. 12. */
+function readyBtn(form) {
+  const btn = form.querySelector('button[type=submit]');
+  if (!btn) return;
+  const ok = [...form.querySelectorAll('[required]')].filter((el) => !el.disabled && !el.closest('[hidden], fieldset[disabled]')).every((el) => el.validity.valid);
+  btn.classList.toggle('is-wait', !ok);
+}
+document.querySelectorAll('.lead-form, .kt-form, .sms-form').forEach((f) => {
+  ['input', 'change'].forEach((ev) => f.addEventListener(ev, () => readyBtn(f)));
+  readyBtn(f);
+  new MutationObserver(() => readyBtn(f)).observe(f, { subtree: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
+});

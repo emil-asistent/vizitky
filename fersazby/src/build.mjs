@@ -546,22 +546,24 @@ const leadForm = (c) => {
       </form>
 
       <form class="sms-form" hidden novalidate>
+        <p class="sms-step">Krok 2 ze 2 · ověření telefonu</p>
         <div class="sms-ic">${icon('lock')}</div>
         <h3>Opište kód z SMS</h3>
-        <p>Poslali jsme ho na číslo <b data-sms-phone></b>. <button type="button" class="link" data-sms-back>Změnit číslo</button></p>
+        <p class="sms-lead">Čtyřmístný kód jsme poslali na číslo <b data-sms-phone></b>. Platí 15 minut.</p>
         <div class="otp">
           <input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" aria-label="Kód z SMS" required>
+          <div class="otp-cells" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         </div>
         <p class="sms-dev" hidden></p>
         <p class="form-err" role="alert" hidden></p>
         <button class="btn btn-go btn-wide" type="submit"><span>Ověřit a odeslat</span>${icon('arrow')}</button>
-        <p class="form-fine"><button type="button" class="link" data-sms-resend disabled>Poslat kód znovu</button></p>
+        <p class="sms-links"><button type="button" class="link" data-sms-resend disabled>Poslat kód znovu</button><span aria-hidden="true">·</span><button type="button" class="link" data-sms-back>Změnit číslo</button></p>
       </form>
 
       <div class="done" hidden tabindex="-1">
         <div class="done-ic">${icon('check')}</div>
         <h3>Hotovo, děkujeme!</h3>
-        <p>Poptávka je ověřená a máme ji u sebe. Ozveme se vám co nejdříve.</p>
+        <p>Poptávku máme u sebe a ozveme se vám co nejdříve.</p>
         <p class="done-sign">Tým FérSazby</p>
       </div>
     </div>

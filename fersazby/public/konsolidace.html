@@ -20,7 +20,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/poppins-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=mx8vjtlj">
+<link rel="stylesheet" href="/styles.css?v=mx8w4xm8">
 
 </head>
 <body class="pg-cat pg-konsolidace">
@@ -303,22 +303,24 @@
       </form>
 
       <form class="sms-form" hidden novalidate>
+        <p class="sms-step">Krok 2 ze 2 · ověření telefonu</p>
         <div class="sms-ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
         <h3>Opište kód z SMS</h3>
-        <p>Poslali jsme ho na číslo <b data-sms-phone></b>. <button type="button" class="link" data-sms-back>Změnit číslo</button></p>
+        <p class="sms-lead">Čtyřmístný kód jsme poslali na číslo <b data-sms-phone></b>. Platí 15 minut.</p>
         <div class="otp">
           <input name="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" aria-label="Kód z SMS" required>
+          <div class="otp-cells" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         </div>
         <p class="sms-dev" hidden></p>
         <p class="form-err" role="alert" hidden></p>
         <button class="btn btn-go btn-wide" type="submit"><span>Ověřit a odeslat</span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
-        <p class="form-fine"><button type="button" class="link" data-sms-resend disabled>Poslat kód znovu</button></p>
+        <p class="sms-links"><button type="button" class="link" data-sms-resend disabled>Poslat kód znovu</button><span aria-hidden="true">·</span><button type="button" class="link" data-sms-back>Změnit číslo</button></p>
       </form>
 
       <div class="done" hidden tabindex="-1">
         <div class="done-ic"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h3>Hotovo, děkujeme!</h3>
-        <p>Poptávka je ověřená a máme ji u sebe. Ozveme se vám co nejdříve.</p>
+        <p>Poptávku máme u sebe a ozveme se vám co nejdříve.</p>
         <p class="done-sign">Tým FérSazby</p>
       </div>
     </div>
@@ -504,6 +506,6 @@
 
 <script>window.FS_RATES={"uver":{"our":3.97,"banks":[["mBank",4.49],["Raiffeisenbank",4.9],["Trinity Bank",4.97],["Zonky",4.99],["Komerční banka",5.19],["Česká spořitelna",5.29],["UniCredit Bank",5.49],["ČSOB",5.9],["Cofidis",8.99]]},"konsolidace":{"our":3.97,"banks":[["mBank",4.49],["Raiffeisenbank",4.9],["Trinity Bank",4.97],["Zonky",4.99],["Komerční banka",5.19],["Česká spořitelna",5.29],["UniCredit Bank",5.49],["ČSOB",5.9],["Cofidis",8.99]]},"hypoteka":{"our":5.19,"banks":[["UniCredit Bank",5.39],["Česká spořitelna",5.69],["Raiffeisenbank",5.69],["ČSOB Hypoteční banka",5.74],["mBank",5.89],["Komerční banka",6.14]],"fix":{"3":{"our":5.19,"banks":[["UniCredit Bank",5.39],["Česká spořitelna",5.69],["Raiffeisenbank",5.69],["ČSOB Hypoteční banka",5.74],["mBank",5.89],["Komerční banka",6.14]]},"5":{"our":5.39,"banks":[["Česká spořitelna",5.59],["UniCredit Bank",5.79],["Raiffeisenbank",5.89],["mBank",5.99],["ČSOB Hypoteční banka",6.14],["Komerční banka",6.49]]},"7":{"our":5.49,"banks":[["Česká spořitelna",5.69],["UniCredit Bank",5.79],["Raiffeisenbank",5.89],["mBank",5.99],["ČSOB Hypoteční banka",6.14],["Komerční banka",6.49]]},"10":{"our":5.59,"banks":[["Česká spořitelna",5.79],["UniCredit Bank",5.89],["Raiffeisenbank",5.99],["mBank",6.09],["ČSOB Hypoteční banka",6.24],["Komerční banka",6.59]]}}}};window.FS_LOGOS={"mBank":["mbank.svg",20],"Raiffeisenbank":["raiffeisenbank.webp",22],"Trinity Bank":["trinity-bank.svg",10],"Zonky":["zonky.svg",19],"Komerční banka":["kb.webp",20],"Česká spořitelna":["ceska-sporitelna.webp",26],"UniCredit Bank":["unicredit-bank.webp",16],"ČSOB":["csob.svg",26],"Cofidis":["cofidis.svg",18],"ČSOB Hypoteční banka":["csob-hypotecni-banka.svg",28]};</script>
 <script src="/lenis.min.js?v=1.1.20" defer></script>
-<script src="/app.js?v=mx8vjtlj" defer></script>
+<script src="/app.js?v=mx8w4xm8" defer></script>
 </body>
 </html>
