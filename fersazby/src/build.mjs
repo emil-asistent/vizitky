@@ -444,7 +444,7 @@ const contactBand = (tema = '') => `
 </section>`;
 
 // ---------- recenze ----------
-const CAT_LABEL = { uver: 'Úvěr', konsolidace: 'Konsolidace', hypoteka: 'Hypotéka' };
+const CAT_LABEL = { konsolidace: 'Konsolidace', uver: 'Úvěr', hypoteka: 'Hypotéka' };   // konsolidace první (Denisa 6. 12.)
 const reviewCard = (r) => `
 <article class="rv-card" data-cat="${r.cat}">
   <p class="rv-tag">${CAT_LABEL[r.cat]}</p>
@@ -783,7 +783,7 @@ ${footer()}
 ${scripts()}`);
 
 // ---------- kontakt (sekce na úvodu, stejná i na /kontakt) ----------
-const TEMATA = [['uver', 'Nový úvěr', 'wallet'], ['konsolidace', 'Konsolidace', 'layers'], ['hypoteka', 'Hypotéka', 'home'], ['jine', 'Něco jiného', 'chat']];
+const TEMATA = [['konsolidace', 'Konsolidace', 'layers'], ['uver', 'Nový úvěr', 'wallet'], ['hypoteka', 'Hypotéka', 'home'], ['jine', 'Něco jiného', 'chat']];
 const contactSection = (home) => `
   <section class="kt" id="kontakt">
     <div class="wrap kt-grid">
