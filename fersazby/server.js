@@ -4,6 +4,7 @@ const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
 const nodemailer = require('nodemailer');
+const { clientMail } = require('./mail-klient');
 
 const app = express();
 app.disable('x-powered-by');
@@ -198,25 +199,7 @@ async function sendClientConfirm(lead) {
   const to = String(d.email || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return;
   const phoneTxt = lead.phone.replace(/^\+420(\d{3})(\d{3})(\d{3})$/, '+420 $1 $2 $3');
-  const sum = String(d.kalkulace || '').replace(/\s+/g, ' ').trim();
-  const text = `Dobrý den${d.jmeno ? ', ' + d.jmeno : ''},
-
-děkujeme za poptávku na FérSazby.cz. Máme ji u sebe a ozveme se vám co nejdříve na číslo ${phoneTxt}.
-
-Co jste poptali: ${d.kategorie}${sum ? '\n' + sum : ''}
-
-Kdybyste chtěli něco doplnit, odpovězte na tento e-mail nebo zavolejte na +420 737 202 797.
-
-Tým FérSazby
-https://fersazby.cz
-`;
-  const html = `<div style="font-family:Arial,sans-serif;color:#0D1F3A;line-height:1.55;font-size:15px;max-width:560px">
-<p style="margin:0 0 18px;font-weight:bold;font-size:20px">Fér<span style="color:#2D7A76">Sazby</span><span style="color:#5b6b80">.cz</span></p>
-<p>Dobrý den${d.jmeno ? ', ' + esc(d.jmeno) : ''},</p>
-<p>děkujeme za poptávku. Máme ji u sebe a ozveme se vám co nejdříve na číslo <b>${esc(phoneTxt)}</b>.</p>
-<table style="border-collapse:collapse;margin:18px 0;background:#F5F3EE;border-radius:12px"><tr><td style="padding:14px 18px"><span style="color:#5b6b80;font-size:13px">Co jste poptali</span><br><b>${esc(d.kategorie)}</b>${sum ? `<br><span style="color:#3d4c60">${esc(sum)}</span>` : ''}</td></tr></table>
-<p>Kdybyste chtěli něco doplnit, odpovězte na tento e-mail nebo zavolejte na <a href="tel:+420737202797" style="color:#2D7A76">+420 737 202 797</a>.</p>
-<p style="margin-top:22px">Tým FérSazby<br><a href="https://fersazby.cz" style="color:#2D7A76">fersazby.cz</a></p></div>`;
+  const { text, html } = clientMail({ jmeno: d.jmeno, kategorie: d.kategorie, kalkulace: d.kalkulace, phoneTxt });
   await transport().sendMail({ from: MAIL_FROM, to: lead.preview ? (process.env.PREVIEW_MAIL_TO || MAIL_TO) : to, replyTo: MAIL_TO, subject: (lead.preview ? '[NÁHLED] ' : '') + 'Vaše poptávka na FérSazby.cz', text, html });
 }
 
