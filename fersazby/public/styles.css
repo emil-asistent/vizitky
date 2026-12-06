@@ -1514,3 +1514,7 @@ html.at-foot body { background: #07142A; }
 .lead-stop p { margin: 0; font-size: 15px; line-height: 1.5; color: #7A3A30; }
 
 .lead-form button[hidden] { display: none !important; }
+/* modelový příklad RPSN nad upozorněním (Denisa 5. 12.) */
+.offers .fine-ex{margin-bottom:.35rem}
+.offers .fine-ex[hidden]{display:none}
+.offers .fine-ex + .fine{margin-top:0}

@@ -272,6 +272,7 @@
     $('[data-o="our-pay"]').textContent = kc(s.pay);
     const rateEl = $('[data-o="our-rate"]'); if (rateEl) rateEl.textContent = pct(s.rate);
     const tag = $('.offers-home [data-o="tag"]'); if (tag) tag.textContent = CAT_NAME[s.cat];
+    if ($('.offers-home')) document.querySelectorAll('[data-ex]').forEach((p) => { p.hidden = p.dataset.ex !== (s.cat === 'hypoteka' ? 'hypoteka' : 'spotreb'); });
     if (list.dataset.cat !== s.cat) { list.dataset.cat = s.cat; delete list.dataset.all; }
     const rows = s.rates.banks.map(([bank, rate]) => ({ bank, rate, pay: pmt(s.castka, rate, s.n) }));
     const worst = rows.reduce((m, r) => Math.max(m, r.pay), 0);

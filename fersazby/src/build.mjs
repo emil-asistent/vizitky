@@ -601,6 +601,9 @@ const offers = (c) => `
         <button type="button" class="offer-more" data-o="more" hidden>Ukázat všechny banky</button>
       </div>
     </div>
+    ${[['spotreb', c.key !== 'hypoteka', 'Orientační modelový příklad spotřebitelského úvěru: Úroková sazba 3,97&nbsp;% p.&nbsp;a., RPSN 4,04&nbsp;% a&nbsp;měsíční splátka 3&nbsp;653&nbsp;Kč (při úvěru 300&nbsp;000&nbsp;Kč na 96&nbsp;měsíců s&nbsp;pevnou úrokovou sazbou, bez dalších poplatků a&nbsp;pojištění), celkem zaplatíte 350&nbsp;688&nbsp;Kč. Výpočet je pouze orientační a&nbsp;nezávazný – přesné podmínky určuje poskytovatel.'],
+       ['hypoteka', c.key === 'hypoteka', 'Orientační modelový příklad hypotéky: Úroková sazba od 5,19&nbsp;% p.&nbsp;a., RPSN od 5,32&nbsp;% a&nbsp;měsíční splátka od 21&nbsp;940&nbsp;Kč (při úvěru 4&nbsp;000&nbsp;000&nbsp;Kč na 30&nbsp;let s&nbsp;3letou fixací a&nbsp;stejnou úrokovou sazbou po celé období, bez dalších poplatků a&nbsp;pojištění), celkem zaplatíte 7&nbsp;898&nbsp;258&nbsp;Kč. Výpočet je pouze orientační a&nbsp;nezávazný – přesné podmínky určuje poskytovatel.']]
+      .map(([k, on, t]) => `<p class="fine fine-ex" data-ex="${k}"${on ? '' : ' hidden'}>${t}</p>`).join('')}   <!-- texty doslova od Denisy 5. 12. -->
     <p class="fine">Uvedené informace jsou pouze orientační. Konečné parametry se mohou lišit v závislosti na vaší schopnosti splácet a dalších podmínkách.</p>
   </div>
 </section>`;
