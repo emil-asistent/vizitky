@@ -21,6 +21,7 @@ const typo = (html) => html.replace(/>([^<]+)</g, (m, t) =>
   '>' + t.replace(/(^|[\s(])([vkszouaiVKSZOUAI])\s+/g, '$1$2 ') + '<');
 
 const ICONS = {
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/>',
   wallet: '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3h-4a2 2 0 0 0 0 4h4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/>',
   layers: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -88,7 +89,7 @@ ${extraHead}
 
 // Menu podle Denisy (WhatsApp 27. 11. 22:33): Úvěr na cokoliv, Konsolidace, Hypotéka, Jak to funguje, Kdo za tím stojí,
 // Časté dotazy, Kontakt. V mobilním menu bez telefonu, jen e-mail.
-const MENU_EXTRA = [['jak-to-funguje', 'Jak to funguje', 'gauge'], ['kdo-za-tim-stoji', 'Kdo za tím stojí', 'handshake'], ['caste-dotazy', 'Časté dotazy', 'chat']];
+const MENU_EXTRA = [['jak-to-funguje', 'Jak to funguje', 'spark'], ['kdo-za-tim-stoji', 'Kdo za tím stojí', 'handshake'], ['caste-dotazy', 'Časté dotazy', 'help']];
 // Denisa 3. 12. 2026 (2. kolo): mobilní menu zpátky na původní rozbalovací (4 položky s ikonami, Napsat, Zavolat, e-mail). MENU_MOBILE = pořadí s Recenzemi pro sloupec v patičce.
 const MENU_MOBILE = [MENU_EXTRA[0], ['recenze', 'Recenze klientů', 'chat'], MENU_EXTRA[1], MENU_EXTRA[2]];
 // Jednostránkový web (Denisa 27. 11. 2026): menu na úvodu sjíždí na sekce, z podstránek vede na úvod s kotvou.
@@ -111,8 +112,9 @@ ${logoSprite()}
     <button class="head-burger" type="button" aria-expanded="false" aria-controls="mobmenu" aria-label="Menu"><span></span><span></span></button>
   </div>
   <div class="mobmenu" id="mobmenu" hidden>
-    ${ACTIVE.map((c) => `<a href="${b}#${c.anchor}">${icon(c.icon)}<span>${c.name}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
-    <a href="${b}#recenze">${icon('chat')}<span>Recenze klientů</span>${icon('arrow', 'ic-go')}</a>
+    <!-- Denisa 6. 12.: obsah jako dřív v modrém menu (služby se sazbou, Jak to funguje, Kdo za tím stojí, Časté dotazy) + Recenze, vzhled bílý -->
+    ${ACTIVE.map((c) => `<a class="mm-svc" href="${b}#${c.anchor}">${icon(c.icon)}<span>${c.name}<small>sazba od ${pct(RATES[c.key].our)}</small></span>${icon('arrow', 'ic-go')}</a>`).join('')}
+    ${MENU_MOBILE.map(([id, l, ic]) => `<a class="mm-x" href="${b}#${id}">${icon(ic)}<span>${l}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
     <a class="mobmenu-cta" href="${b}#kontakt">${icon('send')} Napsat přes Kontakt</a>
     <a class="mobmenu-tel" href="${SITE.phoneHref}">${icon('phone')} Zavolat ${SITE.phone}</a>
     <a class="mobmenu-mail" href="mailto:${SITE.email}">${SITE.email}</a>
@@ -165,6 +167,7 @@ const footer = (home = false) => {
 </footer>`;
 };
 
+// Denisa 6. 12.: podmínky SAB servis zakazují loga bank bez souhlasu bank → všude jen název banky textem. Mapa log zůstává jen pro případ souhlasu.
 // Loga bank ve srovnání sazeb (Denisa 27. 11.: „k těm, co ukazujeme úroky, přidat logo banky“). [soubor, výška v px]
 const OFFER_LOGOS = {
   'mBank': ['mbank.svg', 20], 'Raiffeisenbank': ['raiffeisenbank.webp', 22], 'Trinity Bank': ['trinity-bank.svg', 10],
@@ -173,7 +176,7 @@ const OFFER_LOGOS = {
   'ČSOB Hypoteční banka': ['csob-hypotecni-banka.svg', 28],
 };
 const scripts = () => `
-<script>window.FS_RATES=${JSON.stringify(RATES)};window.FS_LOGOS=${JSON.stringify(OFFER_LOGOS)};</script>
+<script>window.FS_RATES=${JSON.stringify(RATES)};window.FS_LOGOS={};</script>
 <script src="/lenis.min.js?v=1.1.20" defer></script>
 <script src="/app.js?v=${V}" defer></script>
 </body>
@@ -324,8 +327,8 @@ const heroV2 = () => `
       <p class="hv-brand">${logoSvg('logo-hero')}</p>
       <h1>Sazba, která<br class="hv-br"> je k&nbsp;vám<br class="hv-br"> <em>prostě&nbsp;fér.</em></h1>
       <div class="hv-perks">
-        <ul>${[['coins', 'Bez poplatků'], ['handshake', 'Nezávazně'], ['gauge', 'Rychlá odezva']].map(([i, t]) => `<li>${icon(i)}<span>${t}</span></li>`).join('')}</ul>
-        <p><b>Tým FérSazby</b></p>
+        <!-- Denisa 6. 12.: tři body Srovnání na míru, Nezávazně, Rychlá odezva; „Tým FérSazby“ pryč -->
+        <ul>${[['percent', 'Srovnání na míru'], ['handshake', 'Nezávazně'], ['gauge', 'Rychlá odezva']].map(([i, t]) => `<li>${icon(i)}<span>${t}</span></li>`).join('')}</ul>
       </div>
     </div>
     <div class="hv-card" id="spocitat">
@@ -373,7 +376,7 @@ const bankLogos = () => `
 <section class="banky" aria-labelledby="banky-h">
   <div class="wrap banky-in">
     <h2 class="banky-h" id="banky-h">Spolupracujeme s&nbsp;prověřenými bankami, stavebními spořitelnami a&nbsp;poskytovateli úvěrů</h2>
-    <ul class="banky-list">${BANK_LOGOS.map(([f, n, h]) => `<li><img src="/assets/banky/${f}" alt="${n}" title="${n}" style="height:${h}px" loading="lazy" decoding="async"></li>`).join('')}</ul>
+    <ul class="banky-list banky-txt">${BANK_LOGOS.map(([, n]) => `<li>${n.replace(' – Buřinka', '').replace(' stavební spořitelna', '<br>stavební spořitelna')}</li>`).join('')}</ul>
   </div>
 </section>`;
 
@@ -384,8 +387,9 @@ const mapSection = () => `
   <div class="wrap tm-grid">
     <div class="tm-txt">
       <p class="eyebrow eyebrow-light">Kdo za tím stojí</p>
-      <h2 class="h2">Tým poradců<br>po celé <em>republice</em></h2>
-      <p>Za FérSazby stojí tým finančních poradců, kteří srovnávají nabídky bank za vás. Je jedno, jestli bydlíte v&nbsp;Praze, nebo na malé vesnici. Ozveme se vám, probereme vaši situaci a celou žádost vyřídíme za vás.</p>
+      <!-- Denisa 6. 12.: nadpis „Působíme po celé České republice“ (popisek pod mapou pryč) a její text -->
+      <h2 class="h2">Působíme po celé <em>České republice</em></h2>
+      <p>Portál FérSazby srovnává nabídky bank a&nbsp;dalších poskytovatelů za vás. Je jedno, jestli bydlíte v&nbsp;Praze, nebo na malé vesnici. Ozveme se vám, probereme vaši situaci a celou žádost vyřídíme za vás.</p>
       <dl class="tm-stats">
         <div><dt>${SITE.clients.replace('+', '<small>+</small>')}</dt><dd>spokojených klientů</dd></div>
         <div><dt>${SITE.volume.replace('+', '<small>+</small>')}</dt><dd>Kč v&nbsp;úvěrech, konsolidacích a&nbsp;hypotékách</dd></div>
@@ -398,7 +402,6 @@ const mapSection = () => `
         <g class="tm-kraje">${MAPA.paths.map((p) => `<path d="${p.d}"/>`).join('')}</g>
         <g class="tm-pins">${MAPA.cities.map((c, i) => `<g class="tm-pin" style="--d:${(i * 0.21).toFixed(2)}s" transform="translate(${c.x} ${c.y})"><circle class="tm-pulse" r="22"/><circle class="tm-dot" r="22"/><use href="#logo-mark" x="-12" y="-12" width="24" height="24"/></g>`).join('')}</g>
       </svg>
-      <figcaption>Působíme po celé České republice</figcaption>
     </figure>
   </div>
 </section>`;
@@ -483,9 +486,10 @@ const reviews = (cat) => {
 };
 
 // ---------- formulář poptávky ----------
-const yesno = (name, q) => `
+// stop = odpověď Ano poptávku zastaví (Denisa 6. 12., jako na nejsazby: s exekucí nebo záznamem v registru úvěr nedostane)
+const yesno = (name, q, stop = false) => `
 <fieldset class="yn"><legend>${q}</legend>
-  <label><input type="radio" name="${name}" value="Ano" required><span>Ano</span></label>
+  <label><input type="radio" name="${name}" value="Ano" required${stop ? ' data-stop' : ''}><span>Ano</span></label>
   <label><input type="radio" name="${name}" value="Ne" required><span>Ne</span></label>
 </fieldset>`;
 const pick = (name, label, opts, req = true) => `
@@ -494,7 +498,7 @@ const pick = (name, label, opts, req = true) => `
 </fieldset>`;
 
 const leadExtra = {
-  uver: () => `${yesno('exekuce', 'Máte nebo měl/a jste někdy exekuci?')}${yesno('registr', 'Máte negativní záznam v registru dlužníků?')}${yesno('prodleni', 'Jste nebo byl/a jste v prodlení se splácením?')}`,
+  uver: () => `${yesno('exekuce', 'Máte nebo měl/a jste někdy exekuci?', true)}${yesno('registr', 'Máte negativní záznam v registru dlužníků?', true)}${yesno('prodleni', 'Jste nebo byl/a jste v prodlení se splácením?')}`,
   konsolidace: () => `${yesno('kratkodoby', 'Máte nebankovní půjčku se splatností v příštím měsíci?')}${yesno('exekuce', 'Měl/a jste v posledních 5 letech exekuci nebo insolvenci?')}${yesno('prodleni', 'Jste teď v prodlení se splácením?')}`,
   hypoteka: () => `${pick('nemovitost', 'Typ nemovitosti', ['Byt', 'Rodinný dům', 'Pozemek'])}${pick('ucel', 'Účel hypotéky', ['Koupě', 'Stavba', 'Rekonstrukce', 'Refinancování', 'Americká hypotéka', 'Vypořádání'])}${yesno('exekuce', 'Měl/a jste v posledních 5 letech exekuci nebo insolvenci?')}`,
 };
@@ -541,6 +545,7 @@ const leadForm = (c) => {
         <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Souhlasím s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a beru na vědomí, <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">jak nakládáte s osobními údaji</a>.</span></label>
         <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
         <p class="form-err" role="alert" hidden></p>
+        <div class="lead-stop" role="alert" hidden>${icon('shield')}<div><b>Tady vám bohužel nepomůžeme</b><p>S&nbsp;exekucí nebo negativním záznamem v&nbsp;registru dlužníků banky nový úvěr neposkytnou, proto poptávku nemůžeme přijmout. Pokud jste odpověď zadali omylem, změňte ji.</p></div></div>
         <button class="btn btn-go btn-wide" type="submit"><span>Chci nejlepší sazbu</span>${icon('arrow')}</button>
         <p class="form-fine">Na mobil vám pošleme ověřovací kód. Poptávka odejde až po jeho zadání.</p>
       </form>
@@ -596,7 +601,7 @@ const offers = (c) => `
         <button type="button" class="offer-more" data-o="more" hidden>Ukázat všechny banky</button>
       </div>
     </div>
-    <p class="fine">Uvedené informace jsou pouze orientační. Konečné parametry se mohou lišit v závislosti na vaší schopnosti splácet a dalších podmínkách. Sazby bank jsou převzaté z veřejných nabídek.</p>
+    <p class="fine">Uvedené informace jsou pouze orientační. Konečné parametry se mohou lišit v závislosti na vaší schopnosti splácet a dalších podmínkách.</p>
   </div>
 </section>`;
 

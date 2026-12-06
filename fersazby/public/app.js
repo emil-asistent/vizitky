@@ -390,9 +390,19 @@
     // Cloudflare Turnstile: bez něj server SMS nepošle (ochrana kreditu před roboty, 2. 12.).
     // Načte se, až si člověk formulář prohlíží; běžně je neviditelný, políčko ukáže jen při podezření.
     const { token: tsToken, reset: tsReset } = turnstileFor(lead);
+    // Ano u exekuce / registru dlužníků (nový úvěr) = poptávka nejde odeslat (Denisa 6. 12.)
+    const stopped = () => [...lead.querySelectorAll('input[data-stop]:checked')].some((i) => !i.disabled && !i.closest('[hidden]'));
+    const paintStop = () => {   // měnit jen při změně, jinak by MutationObserver běžel dokola
+      const on = stopped(), box = $('.lead-stop', lead), btn = $('button[type=submit]', lead);
+      if (box.hidden === on) box.hidden = !on;
+      if (btn.hidden !== on) btn.hidden = on;
+    };
+    lead.addEventListener('change', paintStop);
+    new MutationObserver(paintStop).observe(lead, { subtree: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
 
     lead.addEventListener('submit', async (e) => {
       e.preventDefault(); err(lead);
+      if (stopped()) { $('.lead-stop', lead).scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       if (!validate()) { err(lead, 'Zkontrolujte prosím zvýrazněná pole.'); return; }
       const data = Object.fromEntries(new FormData(lead));
       const ac = activeCalc();
@@ -641,12 +651,17 @@
     const fromHash = ANCHOR[location.hash.slice(1)];
     const startCat = fromHash || $('.tabs [role=tab][aria-selected="true"]')?.dataset.tab || svcs[0].dataset.cat;
     showSvc(startCat);
-    if (fromHash && tabFor(fromHash)) selectTab(tabFor(fromHash));
-    // Odkaz na #uver / #konsolidace / #hypoteka (menu, patička): nejdřív ukázat tu službu, pak teprve rolovat.
+    // Odkaz na #uver / #konsolidace / #hypoteka (menu, patička) přepne kalkulačku nahoře a dojede k ní (Denisa 6. 12.).
+    const calcTop = () => $('.hv-card [role=tablist]') || $('[role=tablist]') || $('.hv-card');
+    const pickCat = (cat, smooth) => {
+      showSvc(cat); const t = tabFor(cat); if (t && t.getAttribute('aria-selected') !== 'true') selectTab(t);
+      requestAnimationFrame(() => (smooth ? goTo(calcTop(), 'start') : calcTop()?.scrollIntoView({ block: 'start' })));
+    };
+    if (fromHash && tabFor(fromHash)) { history.replaceState(null, '', location.pathname + location.search); if (performance.getEntriesByType?.('navigation')?.[0]?.type !== 'reload') setTimeout(() => pickCat(fromHash, false), 0); }
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href*="#"]'); if (!a) return;
       const cat = ANCHOR[a.hash.slice(1)]; if (!cat || a.pathname !== location.pathname) return;
-      showSvc(cat); const t = tabFor(cat); if (t && t.getAttribute('aria-selected') !== 'true') selectTab(t);
+      e.preventDefault(); pickCat(cat, true);
     }, true);
     // Přepnutí záložky v kalkulačce přepne i službu níž.
     tabs.forEach((t) => t.addEventListener('click', () => showSvc(t.dataset.tab)));
@@ -684,6 +699,17 @@
   const foot = $('footer.ff');
   if (foot && 'IntersectionObserver' in window) {
     new IntersectionObserver((en) => document.documentElement.classList.toggle('at-foot', en[0].isIntersecting)).observe(foot);
+  }
+})();
+
+/* Obnovení stránky v telefonu = vždy nahoru, ne tam, kde člověk byl, ani na kotvu (Denisa 6. 12.). */
+(() => {
+  const nav = performance.getEntriesByType?.('navigation')?.[0];
+  if (nav && nav.type === 'reload') {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo(0, 0);
+    addEventListener('load', () => scrollTo(0, 0));
   }
 })();
 

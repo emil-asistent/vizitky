@@ -1483,3 +1483,34 @@ html.at-foot body { background: #07142A; }
 .sms-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: 14.5px; color: var(--muted); }
 .sms-links .link { font-size: inherit; }
 @media (max-width: 860px) { .otp-cells span { height: 64px; font-size: 32px; } .otp-cells { gap: 10px; } }
+
+/* Mobilní menu: obsah z dřívějšího modrého, vzhled bílý (Denisa 6. 12.) */
+@media (max-width: 860px) {
+  .mobmenu { gap: 6px; max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+  .mobmenu a { padding: 12px 16px; border-radius: 14px; }
+  .mobmenu .mm-svc span { display: grid; gap: 1px; line-height: 1.2; }
+  .mobmenu .mm-svc small { font-weight: 600; font-size: 13px; color: var(--teal-dark); }
+  .mobmenu .mm-x { font-size: 16px; font-weight: 600; padding-top: 11px; padding-bottom: 11px; background: transparent; border: 1.5px solid var(--line); }
+  .mobmenu .mm-svc + .mm-x { margin-top: 4px; }
+  .mobmenu .mobmenu-cta { margin-top: 6px; padding-top: 15px; padding-bottom: 15px; }
+  .mobmenu .mobmenu-tel { padding-top: 14px; padding-bottom: 14px; }
+}
+
+/* Banky jen textem, bez log (Denisa 6. 12., podmínky SAB servis): 14 bank = 7 × 2 na počítači, 2 sloupce jinde */
+.banky-txt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; max-width: 1180px; border-top: 1px solid var(--line); }
+.banky-txt li { height: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 15px; letter-spacing: -.01em; color: var(--navy); text-align: center; line-height: 1.25; }
+.banky-txt li:nth-child(odd) { border-right: 1px solid var(--line); }
+@media (min-width: 1101px) {
+  .banky-txt { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .banky-txt li { min-height: 76px; font-size: 15.5px; border-right: 1px solid var(--line); }
+  .banky-txt li:nth-child(7n) { border-right: 0; }
+}
+
+/* Zastavení poptávky (exekuce / registr dlužníků) */
+.lead-stop { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 16px; background: #FBEDEA; color: #6E2A20; }
+.lead-stop[hidden] { display: none; }
+.lead-stop > .ic { flex: none; width: 24px; height: 24px; margin-top: 1px; color: #B4442F; }
+.lead-stop b { display: block; font-size: 16.5px; color: #5A1F17; margin-bottom: 4px; }
+.lead-stop p { margin: 0; font-size: 15px; line-height: 1.5; color: #7A3A30; }
+
+.lead-form button[hidden] { display: none !important; }

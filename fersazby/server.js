@@ -189,6 +189,35 @@ async function sendLead(lead) {
 <table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:5px 16px 5px 0;color:#5b6b80;vertical-align:top">${esc(k)}</td><td style="padding:5px 0"><b>${esc(v)}</b></td></tr>`).join('')}</table>
 <p style="margin-top:20px"><a href="tel:${esc(lead.phone)}" style="background:#0D1F3A;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">Zavolat ${esc(lead.phone)}</a></p></div>`;
   await transport().sendMail({ from: MAIL_FROM, to: lead.preview ? (process.env.PREVIEW_MAIL_TO || MAIL_TO) : MAIL_TO, replyTo: d.email, subject: (lead.preview ? '[NÁHLED] ' : '') + subject, text, html });
+  if (!lead.unverified) sendClientConfirm(lead).catch((e) => console.error('potvrzení klientovi', e));
+}
+
+// Potvrzení klientovi po ověřené poptávce (Denisa 6. 12.). Jen ověřené SMS, ať nikdo nemůže posílat maily na cizí adresy.
+async function sendClientConfirm(lead) {
+  const d = lead.data;
+  const to = String(d.email || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return;
+  const phoneTxt = lead.phone.replace(/^\+420(\d{3})(\d{3})(\d{3})$/, '+420 $1 $2 $3');
+  const sum = String(d.kalkulace || '').replace(/\s+/g, ' ').trim();
+  const text = `Dobrý den${d.jmeno ? ', ' + d.jmeno : ''},
+
+děkujeme za poptávku na FérSazby.cz. Máme ji u sebe a ozveme se vám co nejdříve na číslo ${phoneTxt}.
+
+Co jste poptali: ${d.kategorie}${sum ? '\n' + sum : ''}
+
+Kdybyste chtěli něco doplnit, odpovězte na tento e-mail nebo zavolejte na +420 737 202 797.
+
+Tým FérSazby
+https://fersazby.cz
+`;
+  const html = `<div style="font-family:Arial,sans-serif;color:#0D1F3A;line-height:1.55;font-size:15px;max-width:560px">
+<p style="margin:0 0 18px;font-weight:bold;font-size:20px">Fér<span style="color:#2D7A76">Sazby</span><span style="color:#5b6b80">.cz</span></p>
+<p>Dobrý den${d.jmeno ? ', ' + esc(d.jmeno) : ''},</p>
+<p>děkujeme za poptávku. Máme ji u sebe a ozveme se vám co nejdříve na číslo <b>${esc(phoneTxt)}</b>.</p>
+<table style="border-collapse:collapse;margin:18px 0;background:#F5F3EE;border-radius:12px"><tr><td style="padding:14px 18px"><span style="color:#5b6b80;font-size:13px">Co jste poptali</span><br><b>${esc(d.kategorie)}</b>${sum ? `<br><span style="color:#3d4c60">${esc(sum)}</span>` : ''}</td></tr></table>
+<p>Kdybyste chtěli něco doplnit, odpovězte na tento e-mail nebo zavolejte na <a href="tel:+420737202797" style="color:#2D7A76">+420 737 202 797</a>.</p>
+<p style="margin-top:22px">Tým FérSazby<br><a href="https://fersazby.cz" style="color:#2D7A76">fersazby.cz</a></p></div>`;
+  await transport().sendMail({ from: MAIL_FROM, to: lead.preview ? (process.env.PREVIEW_MAIL_TO || MAIL_TO) : to, replyTo: MAIL_TO, subject: (lead.preview ? '[NÁHLED] ' : '') + 'Vaše poptávka na FérSazby.cz', text, html });
 }
 
 const fail = (res, code, message) => res.status(code).json({ ok: false, message });
@@ -204,6 +233,7 @@ app.post('/api/poptavka', async (req, res) => {
   if (!phone) return fail(res, 400, 'Zadejte prosím české mobilní číslo.');
   if (!d.jmeno || !d.prijmeni || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim())) return fail(res, 400, 'Vyplňte prosím jméno, příjmení a e-mail.');
   if (!d.souhlas) return fail(res, 400, 'Zaškrtněte prosím, že vás můžeme kontaktovat.');
+  if (/úvěr/i.test(String(d.kategorie || '')) && (d.exekuce === 'Ano' || d.registr === 'Ano')) return fail(res, 400, 'S exekucí nebo záznamem v registru dlužníků vám bohužel nový úvěr nezajistíme.'); // Denisa 6. 12.
   // Limity (2. 12., IP denní limit zrušen 3. 12. kvůli GDPR: IP jen 1 h): IP 6/h, číslo 3/h a 4/den, celá síť (IPv4 /24, IPv6 /64) 10/h – proti robotům, co střídají adresy z jednoho rozsahu.
   const net = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip.split('.').slice(0, 3).join('.');
   if (limited('ip:' + ip, 6, 3600e3) || limited('net:' + net, 10, 3600e3)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');

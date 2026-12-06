@@ -43,18 +43,8 @@ export const RATES = {
   hypoteka: { ...HYPO_FIX[HYPO_FIX_DEFAULT], fix: HYPO_FIX },
 };
 
-// Pořadí a texty CTA podle zadání klientky (mail 19. 11. 2026).
+// Pořadí a texty CTA podle zadání klientky (mail 19. 11. 2026). Od 6. 12. konsolidace první (Denisa: „budeme cílit hlavně na konsolidace“).
 export const CATS = [
-  {
-    key: 'uver', slug: 'uver-na-cokoliv', short: 'Úvěr', name: 'Úvěr na cokoliv',
-    cta: 'Chci nový úvěr s fér sazbou', icon: 'wallet',
-    tagline: 'Spotřebitelský úvěr na míru vám',
-    title: 'Úvěr na cokoliv | FérSazby',
-    desc: 'Spočítejte si úvěr na auto, rekonstrukci nebo cokoliv dalšího. Srovnáme nabídky bank a vyjednáme pro vás fér sazbu od 3,97 %.',
-    h1: 'Úvěr na cokoliv,<br><em>s fér sazbou</em>',
-    lead: 'Hledáte výhodný spotřebitelský úvěr? Nemusíte sami srovnávat banky. Řekněte, kolik potřebujete, a my vám ukážeme, kde je sazba opravdu fér.',
-    photo: 'uver', anchor: 'uver',
-  },
   {
     key: 'konsolidace', slug: 'konsolidace', short: 'Konsolidace', name: 'Konsolidace',
     cta: 'Chci ušetřit na splátkách díky fér konsolidaci', icon: 'layers',
@@ -64,6 +54,16 @@ export const CATS = [
     h1: 'Všechny půjčky<br>v jedné <em>nižší splátce</em>',
     lead: 'Přeplácíte zbytečně na úrocích? Sloučíme vaše půjčky, kreditní karty i kontokorenty do jedné splátky s fér sazbou.',
     photo: 'konso', anchor: 'konsolidace',
+  },
+  {
+    key: 'uver', slug: 'uver-na-cokoliv', short: 'Úvěr', name: 'Úvěr na cokoliv',
+    cta: 'Chci nový úvěr s fér sazbou', icon: 'wallet',
+    tagline: 'Spotřebitelský úvěr na míru vám',
+    title: 'Úvěr na cokoliv | FérSazby',
+    desc: 'Spočítejte si úvěr na auto, rekonstrukci nebo cokoliv dalšího. Srovnáme nabídky bank a vyjednáme pro vás fér sazbu od 3,97 %.',
+    h1: 'Úvěr na cokoliv,<br><em>s fér sazbou</em>',
+    lead: 'Hledáte výhodný spotřebitelský úvěr? Nemusíte sami srovnávat banky. Řekněte, kolik potřebujete, a my vám ukážeme, kde je sazba opravdu fér.',
+    photo: 'uver', anchor: 'uver',
   },
   {
     key: 'hypoteka', slug: 'hypoteka', short: 'Hypotéka', name: 'Hypotéka',
