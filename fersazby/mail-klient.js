@@ -13,6 +13,7 @@ function clientMail({ jmeno, kategorie, kalkulace, phoneTxt }) {
     ['01', 'Ozveme se vám', 'Probereme vaši situaci a co přesně potřebujete.'],
     ['02', 'Porovnáme nabídky bank', 'Vyjednáme pro vás tu nejlepší sazbu.'],
     ['03', 'Vyřídíme to za vás', 'Podklady, žádost i komunikaci s bankou.'],
+    ['04', 'Dlouhodobá péče', 'Průběžné hlídání výhodnějších podmínek.'],   // Denisa 7. 12.
   ];
 
   const text = `Dobrý den,
@@ -24,7 +25,7 @@ Co jste poptali: ${kategorie}${sum ? '\n' + sum : ''}
 Co bude dál:
 ${steps.map(([n, h, t]) => `${n} ${h}. ${t}`).join('\n')}
 
-Kdybyste chtěli něco doplnit, odpovězte na tento e-mail nebo zavolejte na +420 737 202 797.
+Kdybyste chtěli něco doplnit, stačí odpovědět na tento e-mail.
 
 Tým FérSazby
 ${SITE}
@@ -32,8 +33,11 @@ ${SITE}
 
   const html = `<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>Vaše poptávka na FérSazby.cz</title>
 <style>
-@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url(${SITE}/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2')}
-@font-face{font-family:'Poppins';font-weight:900;src:url(${SITE}/fonts/poppins-latin-ext.woff2) format('woff2')}
+/* latin i latin-ext s unicode-range: dřív jen latin-ext, takže „K“ bralo Arial a „č“ Poppins (Denisa 7. 12.) */
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url(${SITE}/fonts/plus-jakarta-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:200 800;src:url(${SITE}/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Poppins';font-weight:900;src:url(${SITE}/fonts/poppins-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poppins';font-weight:900;src:url(${SITE}/fonts/poppins-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @media (max-width:620px){.px{padding-left:24px!important;padding-right:24px!important}.h1{font-size:28px!important}.big{font-size:34px!important}}
 </style></head>
 <body style="margin:0;padding:0;background:${CREAM}">
@@ -62,17 +66,15 @@ ${SITE}
   <p style="margin:0 0 18px;font:800 20px/1.2 ${F};color:${NAVY}">Co bude dál</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
   ${steps.map(([n, h, t], i) => `<tr>
-    <td width="44" valign="top" style="padding:0 0 ${i < 2 ? 18 : 0}px"><div style="width:36px;height:36px;border-radius:50%;background:${NAVY};color:#fff;font:800 13px/36px ${F};text-align:center">${n}</div></td>
-    <td valign="top" style="padding:0 0 ${i < 2 ? 18 : 0}px 6px"><p style="margin:0;font:700 16px/1.3 ${F};color:${NAVY}">${h}</p><p style="margin:3px 0 0;font:400 14px/1.5 ${F};color:${MUTED}">${t}</p></td>
+    <td width="44" valign="top" style="padding:0 0 ${i < steps.length - 1 ? 18 : 0}px"><div style="width:36px;height:36px;border-radius:50%;background:${NAVY};color:#fff;font:800 13px/36px ${F};text-align:center">${n}</div></td>
+    <td valign="top" style="padding:0 0 ${i < steps.length - 1 ? 18 : 0}px 6px"><p style="margin:0;font:700 16px/1.3 ${F};color:${NAVY}">${h}</p><p style="margin:3px 0 0;font:400 14px/1.5 ${F};color:${MUTED}">${t}</p></td>
   </tr>`).join('')}
   </table>
 </td></tr>
 
 <tr><td class="px" style="background:#fff;border-radius:0 0 22px 22px;padding:30px 44px 38px">
-  <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:${TEAL};border-radius:999px">
-    <a href="tel:+420737202797" style="display:inline-block;padding:15px 28px;font:700 15px/1 ${F};color:${NAVY};text-decoration:none">Zavolat +420 737 202 797</a>
-  </td></tr></table>
-  <p style="margin:16px 0 0;font:400 14px/1.6 ${F};color:${MUTED}">Chcete něco doplnit? Stačí odpovědět na tento e-mail.</p>
+  <!-- Denisa 7. 12.: tlačítko s telefonem pryč -->
+  <p style="margin:0;font:400 14px/1.6 ${F};color:${MUTED}">Chcete něco doplnit? Stačí odpovědět na tento e-mail.</p>
   <p style="margin:26px 0 0;font:700 15px/1.4 ${F};color:${NAVY}">Tým FérSazby</p>
 </td></tr>
 

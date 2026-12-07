@@ -1496,14 +1496,16 @@ html.at-foot body { background: #07142A; }
   .mobmenu .mobmenu-tel { padding-top: 14px; padding-bottom: 14px; }
 }
 
-/* Banky jen textem, bez log (Denisa 6. 12., podmínky SAB servis): 14 bank = 7 × 2 na počítači, 2 sloupce jinde */
-.banky-txt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; max-width: 1180px; border-top: 1px solid var(--line); }
-.banky-txt li { height: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 10px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 15px; letter-spacing: -.01em; color: var(--navy); text-align: center; line-height: 1.25; }
-.banky-txt li:nth-child(odd) { border-right: 1px solid var(--line); }
+/* Banky jen textem, bez log (Denisa 6. 12., podmínky SAB servis). 7. 12.: ne tabulka pod sebou, ale volný tok na střed
+   jako dřív loga; na počítači 2 řádky po 7 */
+.banky-txt { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 12px 26px; max-width: 1180px; margin: 0 auto; }
+.banky-txt li { height: auto; display: block; font-weight: 700; font-size: 15px; letter-spacing: -.01em; color: var(--navy); line-height: 1.3; white-space: nowrap; text-align: center; }
+.banky-txt br { display: none; }
+@media (max-width: 560px) { .banky-txt { gap: 10px 20px; } .banky-txt li { font-size: 14px; } }
 @media (min-width: 1101px) {
-  .banky-txt { grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .banky-txt li { min-height: 76px; font-size: 15.5px; border-right: 1px solid var(--line); }
-  .banky-txt li:nth-child(7n) { border-right: 0; }
+  .banky-txt { display: grid; grid-template-columns: repeat(7, auto); justify-content: space-between; align-items: center; gap: 26px 30px; }
+  .banky-txt li { white-space: normal; font-size: 16px; }
+  .banky-txt br { display: inline; }
 }
 
 /* Zastavení poptávky (exekuce / registr dlužníků) */
@@ -1517,4 +1519,3 @@ html.at-foot body { background: #07142A; }
 /* modelový příklad RPSN nad upozorněním (Denisa 5. 12.) */
 .offers .fine-ex{margin-bottom:.35rem}
 .offers .fine-ex[hidden]{display:none}
-.offers .fine-ex + .fine{margin-top:0}

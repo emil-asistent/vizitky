@@ -116,7 +116,7 @@ ${logoSprite()}
     ${ACTIVE.map((c) => `<a class="mm-svc" href="${b}#${c.anchor}">${icon(c.icon)}<span>${c.name}<small>sazba od ${pct(RATES[c.key].our)}</small></span>${icon('arrow', 'ic-go')}</a>`).join('')}
     ${MENU_MOBILE.map(([id, l, ic]) => `<a class="mm-x" href="${b}#${id}">${icon(ic)}<span>${l}</span>${icon('arrow', 'ic-go')}</a>`).join('')}
     <a class="mobmenu-cta" href="${b}#kontakt">${icon('send')} Napsat přes Kontakt</a>
-    <a class="mobmenu-tel" href="${SITE.phoneHref}">${icon('phone')} Zavolat ${SITE.phone}</a>
+    <!-- Denisa 7. 12.: telefon z menu pryč -->
     <a class="mobmenu-mail" href="mailto:${SITE.email}">${SITE.email}</a>
   </div>
 </header>`;
@@ -376,7 +376,7 @@ const bankLogos = () => `
 <section class="banky" aria-labelledby="banky-h">
   <div class="wrap banky-in">
     <h2 class="banky-h" id="banky-h">Spolupracujeme s&nbsp;prověřenými bankami, stavebními spořitelnami a&nbsp;poskytovateli úvěrů</h2>
-    <ul class="banky-list banky-txt">${BANK_LOGOS.map(([, n]) => `<li>${n.replace(' – Buřinka', '').replace(' stavební spořitelna', '<br>stavební spořitelna')}</li>`).join('')}</ul>
+    <ul class="banky-list banky-txt">${BANK_LOGOS.map(([, n]) => `<li>${n.replace(' – Buřinka', '').replace(' stavební spořitelna', ' <br>stavební spořitelna')}</li>`).join('')}</ul>
   </div>
 </section>`;
 
@@ -498,9 +498,10 @@ const pick = (name, label, opts, req = true) => `
 </fieldset>`;
 
 const leadExtra = {
-  uver: () => `${yesno('exekuce', 'Máte nebo měl/a jste někdy exekuci?', true)}${yesno('registr', 'Máte negativní záznam v registru dlužníků?', true)}${yesno('prodleni', 'Jste nebo byl/a jste v prodlení se splácením?')}`,
-  konsolidace: () => `${yesno('kratkodoby', 'Máte nebankovní půjčku se splatností v příštím měsíci?')}${yesno('exekuce', 'Měl/a jste v posledních 5 letech exekuci nebo insolvenci?')}${yesno('prodleni', 'Jste teď v prodlení se splácením?')}`,
-  hypoteka: () => `${pick('nemovitost', 'Typ nemovitosti', ['Byt', 'Rodinný dům', 'Pozemek'])}${pick('ucel', 'Účel hypotéky', ['Koupě', 'Stavba', 'Rekonstrukce', 'Refinancování', 'Americká hypotéka', 'Vypořádání'])}${yesno('exekuce', 'Měl/a jste v posledních 5 letech exekuci nebo insolvenci?')}`,
+  // Denisa 7. 12.: znění otázek doslova z jejích obrázků, stop = Ano poptávku zastaví (nedojde k SMS)
+  uver: () => `${yesno('registr', 'Máte už negativní záznam v registru dlužníků?', true)}${yesno('exekuce', 'Máte nebo měl/a jste exekuci nebo insolvenci v posledních 5 letech?', true)}${yesno('prodleni', 'Jste nebo byl/a jste někdy v prodlení se splácením úvěru?')}`,
+  konsolidace: () => `${yesno('prodleni', 'Jste nebo byl/a jste v prodlení se splácením úvěru?')}${yesno('exekuce', 'Máte nebo měl/a jste exekuci nebo insolvenci v posledních 5 letech?', true)}${yesno('kratkodoby', 'Máte sjednaný úvěr u nebankovní společnosti - půjčku na 1 měsíc?', true)}`,
+  hypoteka: () => `${yesno('spoluzadatel', 'Máte spolužadatele?')}${pick('nemovitost', 'Typ nemovitosti', ['Byt', 'Rodinný dům', 'Pozemek'])}${pick('ucel', 'Účel hypotéky', ['Koupě', 'Stavba', 'Rekonstrukce', 'Refinancování', 'Americká hypotéka', 'Vypořádání'])}${yesno('exekuce', 'Máte nebo měl/a jste exekuci nebo insolvenci v posledních 5 letech?', true)}`,
 };
 
 // c = kategorie podstránky; na úvodu (c = null) si klient službu vybere a doplňující otázky se přepnou.
@@ -517,7 +518,7 @@ const leadForm = (c) => {
       <h2 class="h2">Vyjednáme vám<br>tu nejlepší sazbu</h2>
       <p>S těmito údaji lépe pochopíme vaši situaci a můžeme rovnou začít srovnávat nabídky.</p>
       <ul class="ticks">
-        <li>${icon('check')} Nezávazně a zdarma</li>
+        <li>${icon('check')} Nezávazně</li>
         <li>${icon('check')} Bez zbytečných poplatků</li>
         <li>${icon('check')} Údaje chráníme podle zákona GDPR</li>
       </ul>
@@ -601,10 +602,9 @@ const offers = (c) => `
         <button type="button" class="offer-more" data-o="more" hidden>Ukázat všechny banky</button>
       </div>
     </div>
-    ${[['spotreb', c.key !== 'hypoteka', 'Orientační modelový příklad spotřebitelského úvěru: Úroková sazba 3,97&nbsp;% p.&nbsp;a., RPSN 4,04&nbsp;% a&nbsp;měsíční splátka 3&nbsp;653&nbsp;Kč (při úvěru 300&nbsp;000&nbsp;Kč na 96&nbsp;měsíců s&nbsp;pevnou úrokovou sazbou, bez dalších poplatků a&nbsp;pojištění), celkem zaplatíte 350&nbsp;688&nbsp;Kč. Výpočet je pouze orientační a&nbsp;nezávazný – přesné podmínky určuje poskytovatel.'],
-       ['hypoteka', c.key === 'hypoteka', 'Orientační modelový příklad hypotéky: Úroková sazba od 5,19&nbsp;% p.&nbsp;a., RPSN od 5,32&nbsp;% a&nbsp;měsíční splátka od 21&nbsp;940&nbsp;Kč (při úvěru 4&nbsp;000&nbsp;000&nbsp;Kč na 30&nbsp;let s&nbsp;3letou fixací a&nbsp;stejnou úrokovou sazbou po celé období, bez dalších poplatků a&nbsp;pojištění), celkem zaplatíte 7&nbsp;898&nbsp;258&nbsp;Kč. Výpočet je pouze orientační a&nbsp;nezávazný – přesné podmínky určuje poskytovatel.']]
-      .map(([k, on, t]) => `<p class="fine fine-ex" data-ex="${k}"${on ? '' : ' hidden'}>${t}</p>`).join('')}   <!-- texty doslova od Denisy 5. 12. -->
-    <p class="fine">Uvedené informace jsou pouze orientační. Konečné parametry se mohou lišit v závislosti na vaší schopnosti splácet a dalších podmínkách.</p>
+    ${[['spotreb', c.key !== 'hypoteka', 'Reprezentativní příklad: spotřebitelský úvěr ve výši 300&nbsp;000&nbsp;Kč, doba splatnosti 96&nbsp;měsíců, úroková sazba 3,97&nbsp;%, RPSN 4,04&nbsp;%, měsíční splátka 3&nbsp;653&nbsp;Kč, celková částka splatná spotřebitelem 350&nbsp;688&nbsp;Kč. Uvedené informace jsou pouze orientační, konečné parametry se mohou lišit v&nbsp;závislosti na vaší schopnosti splácet a&nbsp;dalších podmínkách.'],
+       ['hypoteka', c.key === 'hypoteka', 'Reprezentativní příklad: hypoteční úvěr ve výši 4&nbsp;000&nbsp;000&nbsp;Kč, doba splatnosti 360&nbsp;měsíců, úroková sazba 5,19&nbsp;%, RPSN 5,32&nbsp;%, měsíční splátka 21&nbsp;940&nbsp;Kč, celková částka splatná spotřebitelem 7&nbsp;898&nbsp;258&nbsp;Kč. Úvěr je zajištěn nemovitostí, sazby se fixují na omezenou dobu. Uvedené informace jsou pouze orientační, konečné parametry se mohou lišit v&nbsp;závislosti na vaší schopnosti splácet a&nbsp;dalších podmínkách.']]
+      .map(([k, on, t]) => `<p class="fine fine-ex" data-ex="${k}"${on ? '' : ' hidden'}>${t}</p>`).join('')}   <!-- texty doslova od Denisy 7. 12. (oba obsahují i obecnou větu, samostatná .fine-gen pryč; „splátka“ opraveno na „splatná“, Vojta 7. 12.) -->
   </div>
 </section>`;
 
@@ -796,7 +796,6 @@ const contactSection = (home) => `
         <p class="kt-lead">Čtyři políčka a jedno tlačítko. Zpráva nám přijde rovnou do mailu a ozveme se vám. Žádný e-mail si psát nemusíte.</p>
         <ul class="kt-ticks">
           <li>${icon('check')} Ozveme se vám co nejdříve</li>
-          <li>${icon('check')} Nezávazně a zdarma</li>
           <li>${icon('mail')} Raději e-mailem? <a href="mailto:${SITE.email}">${SITE.email}</a></li>
         </ul>
       </div>
@@ -883,7 +882,7 @@ const homeV3 = () => home()
     </picture>`)
   .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
   .replace(NOTE_RE, '')
-  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>');
+  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně · Údaje slouží jen k&nbsp;poptávce</p>');
 writeFileSync(new URL('navrh-hero.html', OUT), homeV3());
 // ---------- NÁVRH 2 hera (Vojta 30. 11. 2026): tmavě modré hero, hlavní motiv 3D znak FérSazby (světlou verzi Vojta odmítl) ----------
 // Znak (procento s fajfkou) vyrenderovaný v Blenderu (scratchpad b3d/mark.py), krémové pozadí, tmavé písmo,
@@ -896,7 +895,7 @@ const homeV4 = () => home()
   .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<div class="hv-3d" aria-hidden="true"><img src="/assets/znak-3d-modry-1200.webp" srcset="/assets/znak-3d-modry-600.webp 418w, /assets/znak-3d-modry-1200.webp 837w" sizes="(max-width: 860px) 70vw, 34vw" alt="" width="837" height="936" fetchpriority="high"></div>`)
   .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
   .replace(NOTE_RE, '')
-  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>')
+  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně · Údaje slouží jen k&nbsp;poptávce</p>')
   .replace('</body>', `<script>(()=>{const h=document.querySelector('.hv'),m=document.querySelector('.hv-3d');if(!h||!m||matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover)').matches)return;h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();m.style.setProperty('--x',((e.clientX-r.left)/r.width-.5).toFixed(3));m.style.setProperty('--y',((e.clientY-r.top)/r.height-.5).toFixed(3))});h.addEventListener('pointerleave',()=>{m.style.setProperty('--x',0);m.style.setProperty('--y',0)})})();</script>\n</body>`);
 writeFileSync(new URL('navrh-hero-2.html', OUT), homeV4());
 // ---------- NÁVRH 3 hera (Vojta 30. 11. 2026): „bankovka“ ----------
@@ -950,7 +949,7 @@ const homeV5 = () => home()
     </div>`)
   .replace(/<p><b>Tým FérSazby<\/b><\/p>/, `<p class="hv-team">${markSvg('hv-team-mark')}<b>Tým FérSazby</b></p>`)
   .replace(NOTE_RE, '')
-  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně a&nbsp;zdarma · Údaje nikam neposíláme</p>')
+  .replace(/(<button class="btn btn-go" type="submit">[\s\S]*?<\/button>)/g, '$1\n    <p class="hv-res-note">Nezávazně · Údaje slouží jen k&nbsp;poptávce</p>')
   .replace('</body>', `<script src="/hero-v5.js?v=${V}" defer></script>\n</body>`);
 writeFileSync(new URL('navrh-hero-3.html', OUT), homeV5());
 // ---------- NÁVRHY 4 a 5 hera (Denisa 1. 12. 2026: „můžeme na pozadí zkusit tento typ?“, poslala dvě fotky s domečkem v dlani) ----------

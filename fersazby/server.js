@@ -172,9 +172,9 @@ const transport = () => process.env.MAIL_DRY === '1' ? { sendMail: async (m) => 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LABELS = {
   kategorie: 'Kategorie', jmeno: 'Jméno', prijmeni: 'Příjmení', email: 'E-mail', telefon: 'Telefon (ověřen SMS)',
-  kalkulace: 'Kalkulace', prijem: 'Čistý měsíční příjem', zdroj: 'Zdroj příjmů', bydleni: 'Současné bydlení',
-  nemovitost: 'Typ nemovitosti', ucel: 'Účel hypotéky', exekuce: 'Exekuce / insolvence', registr: 'Záznam v registru dlužníků',
-  prodleni: 'Prodlení se splácením', kratkodoby: 'Nebankovní půjčka splatná příští měsíc', spz: 'SPZ', psc: 'PSČ',
+  kalkulace: 'Kalkulace', prijem: 'Čistý měsíční příjem', zdroj: 'Zdroj příjmů', spoluzadatel: 'Spolužadatel', bydleni: 'Současné bydlení',
+  nemovitost: 'Typ nemovitosti', ucel: 'Účel hypotéky', exekuce: 'Exekuce / insolvence (5 let)', registr: 'Záznam v registru dlužníků',
+  prodleni: 'Prodlení se splácením úvěru', kratkodoby: 'Nebankovní půjčka na 1 měsíc', spz: 'SPZ', psc: 'PSČ',
   typ: 'Pojištění', vuz: 'Vůz', rok: 'Rok výroby', konec: 'Konec současné pojistky', stranka: 'Stránka',
 };
 
@@ -216,7 +216,9 @@ app.post('/api/poptavka', async (req, res) => {
   if (!phone) return fail(res, 400, 'Zadejte prosím české mobilní číslo.');
   if (!d.jmeno || !d.prijmeni || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.email || '').trim())) return fail(res, 400, 'Vyplňte prosím jméno, příjmení a e-mail.');
   if (!d.souhlas) return fail(res, 400, 'Zaškrtněte prosím, že vás můžeme kontaktovat.');
-  if (/úvěr/i.test(String(d.kategorie || '')) && (d.exekuce === 'Ano' || d.registr === 'Ano')) return fail(res, 400, 'S exekucí nebo záznamem v registru dlužníků vám bohužel nový úvěr nezajistíme.'); // Denisa 6. 12.
+  // Ano = poptávka neprojde, stejně jako na webu (Denisa 6. 12. úvěr, 7. 12. i konsolidace a hypotéka)
+  const STOP = { 'Úvěr na cokoliv': ['registr', 'exekuce'], 'Konsolidace': ['exekuce', 'kratkodoby'], 'Hypotéka': ['exekuce'] };
+  if ((STOP[String(d.kategorie || '').trim()] || []).some((k) => d[k] === 'Ano')) return fail(res, 400, 'S exekucí nebo záznamem v registru dlužníků vám bohužel nový úvěr nezajistíme.');
   // Limity (2. 12., IP denní limit zrušen 3. 12. kvůli GDPR: IP jen 1 h): IP 6/h, číslo 3/h a 4/den, celá síť (IPv4 /24, IPv6 /64) 10/h – proti robotům, co střídají adresy z jednoho rozsahu.
   const net = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip.split('.').slice(0, 3).join('.');
   if (limited('ip:' + ip, 6, 3600e3) || limited('net:' + net, 10, 3600e3)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
