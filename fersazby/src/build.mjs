@@ -260,7 +260,7 @@ const homeCalc = () => `
   <div class="tabs" role="tablist" aria-label="Co chcete spočítat">
     ${ACTIVE.map((c, i) => `<button type="button" role="tab" id="tab-${c.key}" aria-controls="calc-h-${c.key}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-tab="${c.key}">${icon(c.icon)}<span>${c.short}</span></button>`).join('')}
   </div>
-  ${ACTIVE.map((c) => calcPanel(c, `h-${c.key}`, 'home').replace('<form ', `<form role="tabpanel" aria-labelledby="tab-${c.key}" `)).join('')}
+  ${ACTIVE.map((c) => calcPanel(c, `h-${c.key}`, 'home').replace('<form ', `<form aria-labelledby="tab-${c.key}" `)).join('')}
   <p class="calc-note">${icon('lock')} Nezávazně a zdarma. Údaje nikam neposíláme, dokud sami nechcete.</p>
 </div>`;
 
@@ -321,7 +321,7 @@ const hvRes = (c) => {
 const hvPanel = (c) => {
   const id = 'h-' + c.key;
   return `
-<form class="calc hv-calc hv-${c.key}" data-cat="${c.key}" data-slug="${c.slug}" data-mode="home" id="calc-${id}" role="tabpanel" aria-labelledby="tab-${c.key}"${c.key !== ACTIVE[0].key ? ' hidden' : ''} novalidate>
+<form class="calc hv-calc hv-${c.key}" data-cat="${c.key}" data-slug="${c.slug}" data-mode="home" id="calc-${id}" aria-labelledby="tab-${c.key}"${c.key !== ACTIVE[0].key ? ' hidden' : ''} novalidate>
   <div class="hv-main">
     <div class="hv-fields">${HV[c.key](id)}</div>
     <p class="hv-note">${icon('lock')}<span>Nezávazně a&nbsp;zdarma</span><span>Srovnání ${HV_BANKS} bank</span><span>Údaje nikam neposíláme, dokud sami nechcete</span></p>
@@ -763,7 +763,7 @@ const SVC_TYPE = { konsolidace: 'Konsolidace půjček a úvěrů', uver: 'Spotř
 // Jedna stránka (Denisa 27. 11.): kalkulačka → loga bank (Denisa 2. 12.: „přehoďte banky zpátky, jak to bylo“) → srovnání bank → poptávka,
 // pak JEN jedna služba podle výběru v menu nebo v kalkulačce (ne všechny tři pod sebou), Proč přes FérSazby, Jak to funguje,
 // recenze, Kdo za tím stojí, časté dotazy a kontakt (pořadí podle Denisy, WhatsApp 27. 11. 22:03).
-const home = () => typo(`${head({ title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld({ path: '/', title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.` }) + '\n<link rel="preload" as="image" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
+const home = () => typo(`${head({ title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld({ path: '/', title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.` }) + '\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
 <body class="pg-home">
 ${header('', false, true)}
 <main id="obsah">
@@ -907,7 +907,7 @@ ${scripts()}`);
 const NOTE_RE = /<p class="hv-note">[\s\S]*?<\/p>/g;
 const homeV3 = () => home()
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
-  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/hero-zapad-2400.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-zapad-m-1000.webp" media="(max-width: 860px)">')
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-zapad-2400.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-zapad-m-1000.webp" media="(max-width: 860px)">')
   .replace('</head>', `<link rel="stylesheet" href="/hero-v3.css?v=${V}">\n</head>`)
   .replace('<body class="pg-home">', '<body class="pg-home hv3">')
   .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<picture class="hv-pic">
@@ -924,7 +924,7 @@ writeFileSync(new URL('navrh-hero.html', OUT), homeV3());
 // výhody jako tři odznaky, kalkulačka stejná. Jen /navrh-hero-2, ostrý úvod beze změny.
 const homeV4 = () => home()
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">')
-  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" href="/assets/znak-3d-modry-1200.webp">')
+  .replace(/\n<link rel="preload" as="image"[^>]*>/g, '\n<link rel="preload" as="image" fetchpriority="high" href="/assets/znak-3d-modry-1200.webp">')
   .replace('</head>', `<link rel="stylesheet" href="/hero-v4.css?v=${V}">\n</head>`)
   .replace('<body class="pg-home">', '<body class="pg-home hv4">')
   .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<div class="hv-3d" aria-hidden="true"><img src="/assets/znak-3d-modry-1200.webp" srcset="/assets/znak-3d-modry-600.webp 418w, /assets/znak-3d-modry-1200.webp 837w" sizes="(max-width: 860px) 70vw, 34vw" alt="" width="837" height="936" fetchpriority="high"></div>`)
@@ -992,7 +992,7 @@ writeFileSync(new URL('navrh-hero-3.html', OUT), homeV5());
 // Fotky jsou vlastní (GPT podle jejích předloh), ne stažené fotobanky: foto-src/hero-ruka-dum.webp, hero-predani-dum.webp.
 const homeFoto = (k, cls) => homeV3()
   .replace(/\n<link rel="preload" as="image"[^>]*>/g, '')
-  .replace('</head>', `<link rel="preload" as="image" href="/assets/hero-${k}-1672.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-${k}-m-1000.webp" media="(max-width: 860px)">\n<link rel="stylesheet" href="/hero-foto.css?v=${V}">\n</head>`)
+  .replace('</head>', `<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-${k}-1672.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-${k}-m-1000.webp" media="(max-width: 860px)">\n<link rel="stylesheet" href="/hero-foto.css?v=${V}">\n</head>`)
   .replace('<body class="pg-home hv3">', `<body class="pg-home hv3 ${cls}">`)
   .replace(/<picture class="hv-pic">[\s\S]*?<\/picture>/, `<picture class="hv-pic">
       <source media="(max-width: 860px)" srcset="/assets/hero-${k}-m-1000.webp">

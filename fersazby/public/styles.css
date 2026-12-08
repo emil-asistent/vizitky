@@ -405,7 +405,7 @@ fieldset.invalid span { border-color: #C9533B; }
 .rv-arr:disabled { opacity: .3; cursor: default; background: var(--navy); color: #fff; }
 .rv-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
 .rv-filter button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .5); font-weight: 700; font-size: 14.5px; color: var(--navy); transition: background .2s, color .2s; }
-.rv-filter button small { font-family: var(--f-num); font-weight: 900; font-size: 12px; opacity: .55; }
+.rv-filter button small { font-family: var(--f-num); font-weight: 900; font-size: 12px; opacity: .78; }
 .rv-filter button:hover { background: #fff; }
 .rv-filter button[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .rv-filter button[aria-pressed="true"] small { opacity: .8; color: var(--teal); }
@@ -1354,10 +1354,10 @@ footer.ff { padding: 0; font-size: 15px; color: rgba(255, 255, 255, .62); backgr
 .ff-col a:hover { color: #fff; }
 .ff-col a:hover span { background-size: 100% 1px; }
 .ff-col small { font-family: var(--f-num); font-size: 12px; font-weight: 600; color: var(--teal); opacity: .75; white-space: nowrap; }
-.ff-legal { border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 20px; padding-bottom: 22px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .45); }
+.ff-legal { border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 20px; padding-bottom: 22px; font-size: 12.5px; line-height: 1.6; color: rgba(255, 255, 255, .52); }
 .ff-legal p { max-width: 118ch; }
 .ff-sig { background: rgba(0, 0, 0, .18); }
-.ff-sig-in { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; font-size: 12.5px; color: rgba(255, 255, 255, .45); }
+.ff-sig-in { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; font-size: 12.5px; color: rgba(255, 255, 255, .52); }
 .ff-sig a { color: inherit; text-decoration: none; transition: color .2s; }
 .ff-sig a b { font-weight: 700; color: rgba(255, 255, 255, .75); transition: color .2s; }
 .ff-sig a:hover, .ff-sig a:hover b { color: var(--teal); }
