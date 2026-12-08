@@ -78,6 +78,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${SITE.url}${path}">
 <meta property="og:image" content="${SITE.url}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -729,18 +732,38 @@ const catSection = (c, i) => {
 </section>`;
 };
 
-const ld = () => `<script type="application/ld+json">${JSON.stringify({
-  '@context': 'https://schema.org',
-  '@graph': [
-    { '@type': 'FinancialService', '@id': SITE.url + '/#sluzba', name: SITE.name, url: SITE.url, email: SITE.email, telephone: SITE.phone, areaServed: 'CZ',
-      description: 'Srovnání nových úvěrů, konsolidací a hypoték.' },
-  ],
-})}</script>`;
+// Strukturovaná data pro Google, Bing, Seznam a AI vyhledávače (SEO/GEO 8. 12. 2026, Vojta).
+// Jen fakta, která jsou na webu nebo v obchodních podmínkách; FAQ přesně podle viditelných dotazů.
+const strip = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const ORG = SITE.url + '/#org', WEB = SITE.url + '/#web';
+const ld = ({ path = '/', title, desc, crumb, svc = null, faqOn = true } = {}) => {
+  const url = SITE.url + (path === '/' ? '/' : path);
+  const graph = [
+    { '@type': 'FinancialService', '@id': ORG, name: 'FérSazby.cz', alternateName: 'FérSazby', url: SITE.url + '/',
+      logo: SITE.url + '/icon-512.png', image: SITE.url + '/assets/og.jpg', email: SITE.email, telephone: SITE.phone.replace(/\s/g, ''),
+      description: 'Zprostředkování a srovnání spotřebitelských úvěrů, konsolidací půjček a hypoték u bank v České republice. Konzultace online i telefonicky po celé ČR.',
+      address: { '@type': 'PostalAddress', streetAddress: 'U Nemocnice 2388', addressLocality: 'Frýdek-Místek', postalCode: '738 01', addressCountry: 'CZ' },
+      areaServed: { '@type': 'Country', name: 'Česká republika' }, inLanguage: 'cs', currenciesAccepted: 'CZK',
+      knowsAbout: ['konsolidace půjček', 'sloučení půjček', 'refinancování úvěrů', 'spotřebitelský úvěr', 'hypotéka', 'refinancování hypotéky'],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.phone.replace(/\s/g, ''), email: SITE.email, areaServed: 'CZ', availableLanguage: 'cs' },
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Služby FérSazby', itemListElement: ACTIVE.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: `${SITE.url}/${c.slug}` } })) } },
+    { '@type': 'WebSite', '@id': WEB, url: SITE.url + '/', name: 'FérSazby.cz', inLanguage: 'cs', publisher: { '@id': ORG } },
+    { '@type': 'WebPage', '@id': url + '#stranka', url, name: title, description: desc, inLanguage: 'cs', isPartOf: { '@id': WEB }, about: { '@id': ORG },
+      ...(crumb ? { breadcrumb: { '@id': url + '#drobecky' } } : {}), ...(svc ? { mainEntity: { '@id': url + '#sluzba' } } : {}) },
+  ];
+  if (crumb) graph.push({ '@type': 'BreadcrumbList', '@id': url + '#drobecky', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'FérSazby', item: SITE.url + '/' }, { '@type': 'ListItem', position: 2, name: crumb, item: url }] });
+  if (svc) graph.push({ '@type': 'Service', '@id': url + '#sluzba', name: svc.name, serviceType: svc.type, description: strip(svc.desc), url,
+    provider: { '@id': ORG }, areaServed: { '@type': 'Country', name: 'Česká republika' }, audience: { '@type': 'Audience', audienceType: 'spotřebitelé' } });
+  if (faqOn) graph.push({ '@type': 'FAQPage', '@id': url + '#dotazy', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) });
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
+};
+const SVC_TYPE = { konsolidace: 'Konsolidace půjček a úvěrů', uver: 'Spotřebitelský úvěr', hypoteka: 'Hypoteční úvěr' };
 
 // Jedna stránka (Denisa 27. 11.): kalkulačka → loga bank (Denisa 2. 12.: „přehoďte banky zpátky, jak to bylo“) → srovnání bank → poptávka,
 // pak JEN jedna služba podle výběru v menu nebo v kalkulačce (ne všechny tři pod sebou), Proč přes FérSazby, Jak to funguje,
 // recenze, Kdo za tím stojí, časté dotazy a kontakt (pořadí podle Denisy, WhatsApp 27. 11. 22:03).
-const home = () => typo(`${head({ title: 'FérSazby.cz | Úvěr, konsolidace a hypotéka za fér sazbu', desc: `Spočítejte si úvěr, konsolidaci nebo hypotéku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld() + '\n<link rel="preload" as="image" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
+const home = () => typo(`${head({ title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld({ path: '/', title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.` }) + '\n<link rel="preload" as="image" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
 <body class="pg-home">
 ${header('', false, true)}
 <main id="obsah">
@@ -760,7 +783,7 @@ ${footer(true)}
 ${scripts()}`);
 
 // ---------- stránka kategorie ----------
-const catPage = (c) => typo(`${head({ title: c.title, desc: c.desc, path: '/' + c.slug })}
+const catPage = (c) => typo(`${head({ title: c.title, desc: c.desc, path: '/' + c.slug, extraHead: ld({ path: '/' + c.slug, title: c.title, desc: c.desc, crumb: c.name, svc: { name: c.name, type: SVC_TYPE[c.key], desc: c.lead } }) })}
 <body class="pg-cat pg-${c.key}">
 ${header(c.key)}
 <main id="obsah">
@@ -838,7 +861,7 @@ const contactSection = (home) => `
       </div>
     </div>
   </section>`;
-const contactPage = () => typo(`${head({ title: 'Kontakt | FérSazby.cz', desc: 'Napište nám, s čím potřebujete pomoct. Krátký formulář, zpráva přijde rovnou na info@fersazby.cz.', path: '/kontakt' })}
+const contactPage = () => typo(`${head({ title: 'Kontakt | FérSazby.cz', desc: 'Napište nám, s čím potřebujete pomoct. Krátký formulář, zpráva přijde rovnou na info@fersazby.cz.', path: '/kontakt', extraHead: ld({ path: '/kontakt', title: 'Kontakt | FérSazby.cz', desc: 'Kontakt na FérSazby.cz', crumb: 'Kontakt', faqOn: false }).replace('"@type":"WebPage"', '"@type":"ContactPage"') })}
 <body class="pg-kontakt">
 ${header('kontakt', true)}
 <main id="obsah">
@@ -996,7 +1019,39 @@ ${footer()}
 ${scripts()}`));
 writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', ...ACTIVE.map((c) => c.slug), 'kontakt'].map((p) => `  <url><loc>${SITE.url}/${p}</loc></url>`).join('\n')}
+${['', ...ACTIVE.map((c) => c.slug), 'kontakt'].map((p) => `  <url><loc>${SITE.url}/${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}
 </urlset>
+`);
+// llms.txt: přehled webu pro AI vyhledávače a asistenty (ChatGPT, Claude, Perplexity, Gemini), SEO/GEO 8. 12. 2026.
+// Bez sazeb a částek (reklama na úvěr s číslem musí mít reprezentativní příklad), čísla jsou v kalkulačce na webu.
+writeFileSync(new URL('llms.txt', OUT), `# FérSazby.cz
+
+> FérSazby.cz pomáhá lidem v České republice ke spotřebitelskému úvěru, konsolidaci půjček a hypotéce s výhodnou úrokovou sazbou. Kalkulačka na webu ukáže orientační splátku u jednotlivých bank, tým FérSazby pak nabídky bank porovná, vyjedná podmínky a celou žádost vyřídí s klientem online nebo po telefonu, po celé ČR.
+
+## Služby
+
+${ACTIVE.map((c) => `- [${c.name}](${SITE.url}/${c.slug}): ${strip(c.lead)}`).join('\n')}
+
+## Jak to funguje
+
+${STEPS.map(([h, p], i) => `${i + 1}. ${h}: ${p}`).join('\n')}
+
+## Časté dotazy
+
+${FAQ.map(([q, a]) => `- ${strip(q)} ${strip(a)}`).join('\n')}
+
+## Spolupracující banky a spořitelny
+
+${BANK_LOGOS.map((b) => b[1]).join(', ')}.
+
+## Kontakt a provozovatel
+
+- Telefon: ${SITE.phone}
+- E-mail: ${SITE.email}
+- Formulář: ${SITE.url}/kontakt
+- Provozovatel: ${SITE.person}, IČO ${SITE.ico}, ${SITE.address}. Vázaný zástupce samostatného zprostředkovatele ${SITE.represented}, IČO ${SITE.representedIco}, zapsaný v registru České národní banky.
+- [Obchodní podmínky, ochrana osobních údajů a reklamační řád](${SITE.url}/obchodni-podminky.pdf)
+
+Sazby a splátky na webu jsou orientační, konečnou nabídku vždy určuje banka po posouzení žádosti.
 `);
 console.log('hotovo', V);

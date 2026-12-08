@@ -52,7 +52,12 @@ app.get(Object.keys(GONE), (req, res) => res.redirect(301, GONE[req.path]));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(IS_PREVIEW(hostOf(req))
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://${CANONICAL_HOST}/sitemap.xml\n`);
+    : `User-agent: *\nAllow: /\nDisallow: /api/\n\n` +
+      // AI vyhledávače a asistenti výslovně vítaní (SEO/GEO 8. 12. 2026)
+      ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User',
+        'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'SeznamBot', 'DuckAssistBot', 'MistralAI-User', 'meta-externalagent', 'CCBot']
+        .map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\n`).join('\n') +
+      `\nSitemap: https://${CANONICAL_HOST}/sitemap.xml\n`);
 });
 
 app.use(express.static(path.join(__dirname, 'public'), {

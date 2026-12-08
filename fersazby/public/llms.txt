@@ -1,0 +1,45 @@
+# FérSazby.cz
+
+> FérSazby.cz pomáhá lidem v České republice ke spotřebitelskému úvěru, konsolidaci půjček a hypotéce s výhodnou úrokovou sazbou. Kalkulačka na webu ukáže orientační splátku u jednotlivých bank, tým FérSazby pak nabídky bank porovná, vyjedná podmínky a celou žádost vyřídí s klientem online nebo po telefonu, po celé ČR.
+
+## Služby
+
+- [Konsolidace](https://fersazby.cz/konsolidace): Přeplácíte zbytečně na úrocích? Sloučíme vaše půjčky, kreditní karty i kontokorenty do jedné splátky s fér sazbou.
+- [Úvěr na cokoliv](https://fersazby.cz/uver-na-cokoliv): Hledáte výhodný spotřebitelský úvěr? Nemusíte sami srovnávat banky. Řekněte, kolik potřebujete, a my vám ukážeme, kde je sazba opravdu fér.
+- [Hypotéka](https://fersazby.cz/hypoteka): Koupě, stavba, rekonstrukce nebo refinancování. Srovnáme nabídky bank a vyjednáme sazbu, kterou sami na pobočce nedostanete.
+
+## Jak to funguje
+
+1. Spočítejte si to: Kalkulačka hned ukáže, jak vychází splátka u jednotlivých bank.
+2. Vyplňte pár údajů: Stačí základní informace, abychom věděli, s čím vám můžeme pomoct.
+3. Ozveme se vám: Probereme vaši situaci a vyjednáme u bank tu nejlepší sazbu.
+4. Vyřídíme to za vás: Podklady, žádost i komunikace s bankou. Provedeme vás celým procesem.
+5. Hlídáme to dál: Až se objeví výhodnější nabídka nebo končí fixace, ozveme se sami.
+
+## Časté dotazy
+
+- Kolik mě srovnání a poradenství stojí? Nic. Srovnání nabídek i poradenství poskytujeme zcela bezúplatně a nezávazně.
+- Zavazuje mě vyplnění formuláře k něčemu? Ne, je zcela nezávazné. Poslouží jen k orientačnímu porovnání možností podle vaší situace.
+- Proč po mně chcete ověřovací SMS? Kód ověří, že telefon je opravdu váš a že poptávku posíláte vy. Díky tomu se vám ozveme my, ne nikdo cizí, a nikdo jiný nemůže vaším jménem nic poslat.
+- Jsou sazby v kalkulačce konečné? Jsou orientační. Konečnou sazbu stanoví banka podle vašich příjmů, výdajů a dalších okolností. Naším úkolem je vyjednat co nejlepší podmínky.
+- Jak rychle se mi ozvete a jak to celé probíhá? Obvykle do 24 hodin v pracovní dny. Krátce probereme situaci, porovnáme nabídky a při zájmu pomůžeme s vyřízením.
+- Musím někam jezdit podepisovat do banky? Nemusíte, většinu zvládneme pohodlně online.
+- Co se děje po sjednání úvěru nebo hypotéky? Jsme k dispozici i dál – třeba při dotazech ke splátkám, pojištění nebo při budoucím refinancování.
+- Na co si můžu úvěr vzít? U spotřebitelských úvěrů typicky na cokoliv (neúčelově pro vaši potřebu, na rekonstrukci, auto, vybavení, cesty), u hypoték na bydlení na nemovitost.
+- Co všechno můžu sloučit? Spotřebitelské úvěry, kreditní karty, kontokorenty i půjčky od nebankovních společností. Výsledkem je jedna splátka u jedné banky.
+- Co když mi v bance zamítli úvěr, půjde to u vás řešit? Ano, u nás již zamítnutý úvěr v bance není žádným problémem.
+- Co když vím, že nemám dostatečný příjem? I s tímto si poradíme – známe metodiky jednotlivých bank, které příjmy i výdaje započítávají různě, a prověříme, kde to lze nastavit tak, aby žádost dávala smysl.
+
+## Spolupracující banky a spořitelny
+
+Komerční banka, ČSOB, Raiffeisenbank, Česká spořitelna, mBank, Oberbank, UniCredit Bank, ČSOB Hypoteční banka, Trinity Bank, Zonky, Cofidis, Raiffeisen stavební spořitelna, Stavební spořitelna České spořitelny – Buřinka, Modrá pyramida stavební spořitelna.
+
+## Kontakt a provozovatel
+
+- Telefon: +420 737 202 797
+- E-mail: info@fersazby.cz
+- Formulář: https://fersazby.cz/kontakt
+- Provozovatel: Denisa Holazová, IČO 02207257, U Nemocnice 2388, 738 01 Frýdek-Místek. Vázaný zástupce samostatného zprostředkovatele SAB servis s.r.o., IČO 24704008, zapsaný v registru České národní banky.
+- [Obchodní podmínky, ochrana osobních údajů a reklamační řád](https://fersazby.cz/obchodni-podminky.pdf)
+
+Sazby a splátky na webu jsou orientační, konečnou nabídku vždy určuje banka po posouzení žádosti.
