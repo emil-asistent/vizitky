@@ -7,7 +7,9 @@ const F = "'Plus Jakarta Sans',Arial,Helvetica,sans-serif";
 const N = "'Poppins','Plus Jakarta Sans',Arial Black,Arial,sans-serif";
 
 function clientMail({ jmeno, kategorie, kalkulace, phoneTxt }) {
-  const sum = String(kalkulace || '').replace(/\s+/g, ' ').trim();
+  // Částky se nikdy nesmí rozdělit na dva řádky („9 / 500 Kč“, Vojta 8. 12.): mezery v číslech a před Kč/% jsou nezlomitelné.
+  const nb = (t) => t.replace(/(\d)[ \u00a0](?=\d{3}\b)/g, '$1\u00a0').replace(/(\d)[ \u00a0](?=(Kč|%|měs))/g, '$1\u00a0');
+  const sum = nb(String(kalkulace || '').replace(/\s+/g, ' ').trim());
   const pay = (sum.match(/(?:splátka od|nově od)\s+([\d\s ]+Kč)/) || [])[1]?.trim() || '';
   const steps = [
     ['01', 'Ozveme se vám', 'Probereme vaši situaci a co přesně potřebujete.'],
@@ -57,7 +59,7 @@ ${SITE}
     <p style="margin:0 0 10px;font:700 11px/1 ${F};letter-spacing:.18em;text-transform:uppercase;color:${TEAL_D}">Co jste poptali</p>
     <p style="margin:0;font:800 20px/1.3 ${F};color:${NAVY}">${esc(kategorie)}</p>
     ${pay ? `<p style="margin:16px 0 0;font:500 13px/1 ${F};color:${MUTED}">Měsíční splátka od</p>
-    <p class="big" style="margin:6px 0 0;font:900 40px/1.05 ${N};letter-spacing:-.02em;color:${NAVY}">${esc(pay)}</p>` : ''}
+    <p class="big" style="margin:6px 0 0;font:900 40px/1.05 ${N};letter-spacing:-.02em;color:${NAVY};white-space:nowrap">${esc(pay)}</p>` : ''}
     ${sum ? `<p style="margin:14px 0 0;padding-top:14px;border-top:1px solid rgba(13,31,58,.1);font:400 14px/1.55 ${F};color:${MUTED}">${esc(sum)}</p>` : ''}
   </td></tr></table>
 </td></tr>
