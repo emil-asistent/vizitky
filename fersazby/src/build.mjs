@@ -66,6 +66,7 @@ const head = ({ title, desc, path, extraHead = '', noindex = false }) => `<!doct
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="OGRAdg9jHg97UGEyA1lSvplT40d8SUMj3Z-dKhIC_yc">
 <title>${title}</title>
 <meta name="description" content="${desc}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${path}">`}
