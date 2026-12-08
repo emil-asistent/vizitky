@@ -428,6 +428,7 @@
         if (!r.ok || !j.ok) throw new Error(j.message || 'Odeslání se nepovedlo, zkuste to prosím znovu nebo zavolejte.');
         if (j.unverified) {                                   // strop SMS: poptávka odešla bez ověření
           lead.hidden = true; done.hidden = false;
+          window.gtag?.('event', 'generate_lead', { lead_source: 'poptavka_bez_sms', kategorie: lead.dataset.cat || '' });
           done.focus(); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
           return;
         }
@@ -462,6 +463,7 @@
         sms.hidden = true; done.hidden = false;
         done.focus(); done.scrollIntoView({ block: 'center', behavior: 'smooth' });
         window.dataLayer?.push({ event: 'poptavka_overena', kategorie: lead.dataset.cat });
+        window.gtag?.('event', 'generate_lead', { lead_source: 'poptavka', kategorie: lead.dataset.cat || '' });   // hlavní konverze (8. 12.)
       } catch (ex) { err(sms, ex.message); sms.elements.kod.select(); } finally { busy(sms, false); }
     });
 
@@ -649,6 +651,7 @@
         kt.hidden = true; done.hidden = false; done.focus();
         done.scrollIntoView({ block: 'center', behavior: 'smooth' });
         if (window.dataLayer) window.dataLayer.push({ event: 'kontakt_odeslan', tema: data.tema });
+        window.gtag?.('event', 'kontakt_odeslan', { tema: data.tema || '' });
       } catch (ex) { err(ex.message); } finally { btn.disabled = false; btn.style.opacity = ''; ts.reset(); }
     });
   }

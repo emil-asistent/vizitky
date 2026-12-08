@@ -85,6 +85,16 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/poppins-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${V}">
+<script>
+/* Google Consent Mode v2 (8. 12. 2026, Vojta): dokud návštěvník v cookie liště nesouhlasí, Google se vůbec nenačte
+   a nic se neměří. Po souhlasu (teď, nebo uloženém z dřívějška) se značka načte. Měří se jen na ostré doméně. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('set','ads_data_redaction',true);
+window.fsMereni=function(c){if(!c||!(c.a||c.m))return;gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'});
+if(window.fsGtag||location.hostname!=='fersazby.cz')return;window.fsGtag=1;gtag('js',new Date());gtag('config','G-V39ZWMG4YR');var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-V39ZWMG4YR';document.head.appendChild(s)};
+try{var c=JSON.parse(localStorage.getItem('fs-souhlas'));if(c&&Date.now()-c.t<31536e6)fsMereni(c)}catch(e){}
+</script>
 ${extraHead}
 </head>`;
 
@@ -161,7 +171,7 @@ const footer = (home = false) => {
   </div>
   <div class="ff-sig">
     <div class="wrap ff-sig-in">
-      <span>© ${yr} FérSazby.cz</span>
+      <span>© ${yr} FérSazby.cz · <a href="#" data-cookies>Nastavení cookies</a></span>
       <a href="https://gomatela.cz" target="_blank" rel="noopener">Web od <b>Gomatela.cz</b></a>
     </div>
   </div>
@@ -180,6 +190,7 @@ const scripts = () => `
 <script>window.FS_RATES=${JSON.stringify(RATES)};window.FS_LOGOS={};</script>
 <script src="/lenis.min.js?v=1.1.20" defer></script>
 <script src="/app.js?v=${V}" defer></script>
+<script src="/souhlas.js?v=${V}" defer></script>
 </body>
 </html>`;
 

@@ -1526,3 +1526,27 @@ html.at-foot body { background: #07142A; }
 
 /* Vojta 8. 12.: karty recenzí bez stínu; plynulý samovolný posun – zbytek pixelu (viz app.js) */
 .rv-rail.rv-auto .rv-card { transform: translate3d(var(--rv-sub, 0px), 0, 0); }
+
+/* ---------- cookie lišta (8. 12. 2026) ---------- */
+.cc { position: fixed; z-index: 90; left: 20px; bottom: 20px; width: min(440px, calc(100vw - 40px)); background: var(--navy); color: #fff; border-radius: 20px; padding: 22px 22px 18px; box-shadow: 0 24px 60px -20px rgba(7, 20, 42, .55); font-size: 14.5px; line-height: 1.55; }
+.cc-h { font-weight: 800; font-size: 16.5px; letter-spacing: -.01em; margin: 0 0 6px; }
+.cc-t { margin: 0; color: rgba(255, 255, 255, .74); }
+.cc-t a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+.cc-opt { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-l); }
+.cc-opt[hidden] { display: none; }
+.cc-opt label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.cc-opt input { flex: none; width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); }
+.cc-opt b { display: block; color: #fff; font-size: 14.5px; }
+.cc-opt span { color: rgba(255, 255, 255, .64); font-size: 13.5px; }
+.cc-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cc-b { font: inherit; font-weight: 700; font-size: 14.5px; padding: 11px 18px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+.cc-b:hover { background: #fff; color: var(--navy); }
+.cc-yes { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+.cc-yes:hover { background: #fff; border-color: #fff; }
+.cc-link { border-color: transparent; padding-left: 8px; padding-right: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.cc-link:hover { background: transparent; color: var(--teal); }
+.ff-sig-in a[data-cookies] { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 560px) {
+  .cc { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 18px 18px 14px; border-radius: 18px; font-size: 14px; }
+  .cc-btns .cc-b:not(.cc-link) { flex: 1 1 auto; }
+}
