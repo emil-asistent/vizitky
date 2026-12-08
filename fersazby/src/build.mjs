@@ -408,7 +408,7 @@ const mapSection = () => `
 
 // Otázky a pořadí přesně podle Denisy (WhatsApp 27. 11. 2026), stejné na úvodu i podstránkách.
 const FAQ = [
-  ['Kolik mě srovnání a poradenství stojí?', 'Nic. Srovnání nabídek i poradenství je pro vás zdarma a nezávazné. Odměnu nám platí banka, se kterou smlouvu nakonec uzavřete.'],
+  ['Kolik mě srovnání a poradenství stojí?', 'Nic. Srovnání nabídek i poradenství poskytujeme zcela bezúplatně a nezávazně.'],
   ['Zavazuje mě vyplnění formuláře k něčemu?', 'Ne, je zcela nezávazné. Poslouží jen k orientačnímu porovnání možností podle vaší situace.'],
   ['Proč po mně chcete ověřovací SMS?', 'Kód ověří, že telefon je opravdu váš a že poptávku posíláte vy. Díky tomu se vám ozveme my, ne nikdo cizí, a nikdo jiný nemůže vaším jménem nic poslat.'],
   ['Jsou sazby v kalkulačce konečné?', 'Jsou orientační. Konečnou sazbu stanoví banka podle vašich příjmů, výdajů a dalších okolností. Naším úkolem je vyjednat co nejlepší podmínky.'],
@@ -489,7 +489,7 @@ const reviews = (cat) => {
 // stop = odpověď Ano poptávku zastaví (Denisa 6. 12., jako na nejsazby: s exekucí nebo záznamem v registru úvěr nedostane)
 const yesno = (name, q, stop = false) => `
 <fieldset class="yn"><legend>${q}</legend>
-  <label><input type="radio" name="${name}" value="Ano" required${stop ? ' data-stop' : ''}><span>Ano</span></label>
+  <label><input type="radio" name="${name}" value="Ano" required${stop ? ` data-stop="${name}"` : ''}><span>Ano</span></label>
   <label><input type="radio" name="${name}" value="Ne" required><span>Ne</span></label>
 </fieldset>`;
 const pick = (name, label, opts, req = true) => `
@@ -500,7 +500,7 @@ const pick = (name, label, opts, req = true) => `
 const leadExtra = {
   // Denisa 7. 12.: znění otázek doslova z jejích obrázků, stop = Ano poptávku zastaví (nedojde k SMS)
   uver: () => `${yesno('registr', 'Máte už negativní záznam v registru dlužníků?', true)}${yesno('exekuce', 'Máte nebo měl/a jste exekuci nebo insolvenci v posledních 5 letech?', true)}${yesno('prodleni', 'Jste nebo byl/a jste někdy v prodlení se splácením úvěru?')}`,
-  konsolidace: () => `${yesno('prodleni', 'Jste nebo byl/a jste v prodlení se splácením úvěru?')}${yesno('exekuce', 'Máte nebo měl/a jste exekuci nebo insolvenci v posledních 5 letech?', true)}${yesno('kratkodoby', 'Máte sjednaný úvěr u nebankovní společnosti - půjčku na 1 měsíc?', true)}`,
+  konsolidace: () => `${yesno('prodleni', 'Jste nebo byl/a jste v prodlení se splácením úvěru?')}${yesno('exekuce', 'Máte nebo měl/a jste exekuci nebo insolvenci v posledních 5 letech?', true)}${yesno('kratkodoby', 'Máte jednorázovou krátkodobou nebankovní půjčku se splatností do 1 měsíce?', true)}`,
   hypoteka: () => `${yesno('spoluzadatel', 'Máte spolužadatele?')}${pick('nemovitost', 'Typ nemovitosti', ['Byt', 'Rodinný dům', 'Pozemek'])}${pick('ucel', 'Účel hypotéky', ['Koupě', 'Stavba', 'Rekonstrukce', 'Refinancování', 'Americká hypotéka', 'Vypořádání'])}${yesno('exekuce', 'Máte nebo měl/a jste exekuci nebo insolvenci v posledních 5 letech?', true)}`,
 };
 
@@ -546,7 +546,7 @@ const leadForm = (c) => {
         <label class="consent"><input type="checkbox" name="souhlas" required><span>Chci, abyste mě kvůli nezávazné nabídce kontaktovali. Souhlasím s <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">obchodními podmínkami</a> a beru na vědomí, <a href="/obchodni-podminky.pdf" target="_blank" rel="noopener">jak nakládáte s osobními údaji</a>.</span></label>
         <div class="ts-box" data-ts data-sitekey="0x4AAAAAAGcvLdat7T0gWP2-"></div>
         <p class="form-err" role="alert" hidden></p>
-        <div class="lead-stop" role="alert" hidden>${icon('shield')}<div><b>Tady vám bohužel nepomůžeme</b><p>S&nbsp;exekucí nebo negativním záznamem v&nbsp;registru dlužníků banky nový úvěr neposkytnou, proto poptávku nemůžeme přijmout. Pokud jste odpověď zadali omylem, změňte ji.</p></div></div>
+        <div class="lead-stop" role="alert" hidden>${icon('shield')}<div><b>Tady vám bohužel nepomůžeme</b><p data-msg="obecne">Podle zadaných údajů vám v&nbsp;tuto chvíli nemůžeme nabídnout vhodné řešení ani přijmout poptávku (například při exekuci/insolvenci, záznamu v&nbsp;registrech). Pokud jste některou odpověď zadali omylem, stačí ji upravit.</p><p data-msg="kratkodoby" hidden>S&nbsp;aktivní krátkodobou nebankovní půjčkou (na 1&nbsp;měsíc) se nabídka obvykle nedaří získat nebo schválit, proto poptávku v&nbsp;tomto kroku neodesíláme. Pokud jste odpověď zadali omylem, stačí ji upravit.</p></div></div>
         <button class="btn btn-go btn-wide" type="submit"><span>Chci nejlepší sazbu</span>${icon('arrow')}</button>
         <p class="form-fine">Na mobil vám pošleme ověřovací kód. Poptávka odejde až po jeho zadání.</p>
       </form>

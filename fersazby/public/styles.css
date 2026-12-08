@@ -1519,3 +1519,7 @@ html.at-foot body { background: #07142A; }
 /* modelový příklad RPSN nad upozorněním (Denisa 5. 12.) */
 .offers .fine-ex{margin-bottom:.35rem}
 .offers .fine-ex[hidden]{display:none}
+
+/* Denisa 7. 12. večer: mátové puntíky mezi názvy bank; polohu v mezeře dopočítá app.js, na začátku řádku puntík není */
+.banky-txt li { position: relative; }
+.banky-txt li.dot::before { content: ''; position: absolute; left: var(--dx); top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); transform: translate(-50%, -50%); }

@@ -392,9 +392,15 @@
     // Načte se, až si člověk formulář prohlíží; běžně je neviditelný, políčko ukáže jen při podezření.
     const { token: tsToken, reset: tsReset } = turnstileFor(lead);
     // Ano u exekuce / registru dlužníků (nový úvěr) = poptávka nejde odeslat (Denisa 6. 12.)
-    const stopped = () => [...lead.querySelectorAll('input[data-stop]:checked')].some((i) => !i.disabled && !i.closest('[hidden]'));
+    const stops = () => [...lead.querySelectorAll('input[data-stop]:checked')].filter((i) => !i.disabled && !i.closest('[hidden]'));
+    const stopped = () => stops().length > 0;
     const paintStop = () => {   // měnit jen při změně, jinak by MutationObserver běžel dokola
-      const on = stopped(), box = $('.lead-stop', lead), btn = $('button[type=submit]', lead);
+      const hit = stops(), on = hit.length > 0, box = $('.lead-stop', lead), btn = $('button[type=submit]', lead);
+      // Denisa 7. 12. večer: jen samotná krátkodobá půjčka má vlastní hlášku, jinak obecná
+      const kr = hit.length === 1 && hit[0].dataset.stop === 'kratkodoby';
+      const pk = $('[data-msg=kratkodoby]', lead), po = $('[data-msg=obecne]', lead);
+      if (pk.hidden === kr) pk.hidden = !kr;
+      if (po.hidden !== kr) po.hidden = kr;
       if (box.hidden === on) box.hidden = !on;
       if (btn.hidden !== on) btn.hidden = on;
     };
@@ -726,3 +732,25 @@ document.querySelectorAll('.lead-form, .kt-form, .sms-form').forEach((f) => {
   readyBtn(f);
   new MutationObserver(() => readyBtn(f)).observe(f, { subtree: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
 });
+
+// Mátové puntíky mezi bankami (Denisa 7. 12. večer): puntík doprostřed mezery k předchozímu názvu, jen když je na stejném řádku.
+(() => {
+  const ul = document.querySelector('.banky-txt');
+  if (!ul) return;
+  // Měří se samotný text (na počítači je položka širší buňka mřížky s textem uprostřed).
+  const box = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+  const paint = () => {
+    const li = [...ul.children];
+    li.forEach((el, i) => {
+      const p = li[i - 1];
+      if (!p) return;
+      const a = box(p), b = box(el), c = el.getBoundingClientRect();
+      const same = Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < 4 && a.right <= b.left;
+      el.classList.toggle('dot', same);
+      if (same) el.style.setProperty('--dx', `${(a.right + b.left) / 2 - c.left}px`);
+    });
+  };
+  paint();
+  addEventListener('resize', paint);
+  document.fonts?.ready.then(paint);
+})();

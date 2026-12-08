@@ -174,7 +174,7 @@ const LABELS = {
   kategorie: 'Kategorie', jmeno: 'Jméno', prijmeni: 'Příjmení', email: 'E-mail', telefon: 'Telefon (ověřen SMS)',
   kalkulace: 'Kalkulace', prijem: 'Čistý měsíční příjem', zdroj: 'Zdroj příjmů', spoluzadatel: 'Spolužadatel', bydleni: 'Současné bydlení',
   nemovitost: 'Typ nemovitosti', ucel: 'Účel hypotéky', exekuce: 'Exekuce / insolvence (5 let)', registr: 'Záznam v registru dlužníků',
-  prodleni: 'Prodlení se splácením úvěru', kratkodoby: 'Nebankovní půjčka na 1 měsíc', spz: 'SPZ', psc: 'PSČ',
+  prodleni: 'Prodlení se splácením úvěru', kratkodoby: 'Krátkodobá nebankovní půjčka do 1 měsíce', spz: 'SPZ', psc: 'PSČ',
   typ: 'Pojištění', vuz: 'Vůz', rok: 'Rok výroby', konec: 'Konec současné pojistky', stranka: 'Stránka',
 };
 
@@ -218,7 +218,11 @@ app.post('/api/poptavka', async (req, res) => {
   if (!d.souhlas) return fail(res, 400, 'Zaškrtněte prosím, že vás můžeme kontaktovat.');
   // Ano = poptávka neprojde, stejně jako na webu (Denisa 6. 12. úvěr, 7. 12. i konsolidace a hypotéka)
   const STOP = { 'Úvěr na cokoliv': ['registr', 'exekuce'], 'Konsolidace': ['exekuce', 'kratkodoby'], 'Hypotéka': ['exekuce'] };
-  if ((STOP[String(d.kategorie || '').trim()] || []).some((k) => d[k] === 'Ano')) return fail(res, 400, 'S exekucí nebo záznamem v registru dlužníků vám bohužel nový úvěr nezajistíme.');
+  // Denisa 7. 12. večer: obecná hláška, jen u samotné krátkodobé půjčky vlastní
+  const hit = (STOP[String(d.kategorie || '').trim()] || []).filter((k) => d[k] === 'Ano');
+  if (hit.length) return fail(res, 400, hit.length === 1 && hit[0] === 'kratkodoby'
+    ? 'S aktivní krátkodobou nebankovní půjčkou (na 1 měsíc) se nabídka obvykle nedaří získat nebo schválit, proto poptávku v tomto kroku neodesíláme. Pokud jste odpověď zadali omylem, stačí ji upravit.'
+    : 'Podle zadaných údajů vám v tuto chvíli nemůžeme nabídnout vhodné řešení ani přijmout poptávku (například při exekuci/insolvenci, záznamu v registrech). Pokud jste některou odpověď zadali omylem, stačí ji upravit.');
   // Limity (2. 12., IP denní limit zrušen 3. 12. kvůli GDPR: IP jen 1 h): IP 6/h, číslo 3/h a 4/den, celá síť (IPv4 /24, IPv6 /64) 10/h – proti robotům, co střídají adresy z jednoho rozsahu.
   const net = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip.split('.').slice(0, 3).join('.');
   if (limited('ip:' + ip, 6, 3600e3) || limited('net:' + net, 10, 3600e3)) return fail(res, 429, 'Příliš mnoho pokusů. Zkuste to prosím později nebo zavolejte.');
