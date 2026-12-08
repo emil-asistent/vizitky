@@ -519,17 +519,21 @@
 
     // ----- samovolný posun -----
     const SPEED = 28;                                  // px za sekundu
-    let hover = false, seen = false, manualUntil = 0, pos = 0, last = 0, raf = 0;
+    let hover = false, seen = false, manualUntil = 0, pos = 0, last = 0, raf = 0, sub = 0;
     const canRun = () => loop && !still && seen && !hover && !document.hidden && Date.now() > manualUntil && !$('.rv-card.open', rail);
     const tick = (t) => {
       raf = requestAnimationFrame(tick);
       const dt = last ? Math.min(t - last, 64) : 0; last = t;
       const run = canRun();
       rail.classList.toggle('rv-auto', run || hover);
-      if (!run) { pos = rail.scrollLeft; return; }
+      if (!run) { if (sub) { sub = 0; rail.style.setProperty('--rv-sub', '0px'); } pos = rail.scrollLeft; return; }
       pos += (SPEED * dt) / 1000;
       if (pos >= loopW) pos -= loopW;
-      rail.scrollLeft = pos;
+      // scrollLeft umí jen celé pixely (Safari), při 28 px/s pás škubal; zbytek pixelu dorovná posun karet (Vojta 8. 12.)
+      const whole = Math.floor(pos);
+      if (rail.scrollLeft !== whole) rail.scrollLeft = whole;
+      sub = pos - whole;
+      rail.style.setProperty('--rv-sub', `${-sub}px`);
       sync();
     };
     const manual = (ms = 5000) => { manualUntil = Date.now() + ms; rail.classList.remove('rv-auto'); };

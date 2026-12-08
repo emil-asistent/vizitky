@@ -413,7 +413,7 @@ fieldset.invalid span { border-color: #C9533B; }
 .rv-rail::-webkit-scrollbar { display: none; }
 .rv-rail.rv-auto { scroll-snap-type: none; }
 .rv-rail.rv-noloop .rv-clone { display: none; }
-.rv-card { position: relative; flex: 0 0 clamp(290px, 29vw, 372px); scroll-snap-align: start; background: #fff; border-radius: 24px; padding: 26px 26px 24px; display: flex; flex-direction: column; box-shadow: 0 30px 60px -40px rgba(13, 31, 58, .45); }
+.rv-card { position: relative; flex: 0 0 clamp(290px, 29vw, 372px); scroll-snap-align: start; background: #fff; border-radius: 24px; padding: 26px 26px 24px; display: flex; flex-direction: column; }
 .rv-card[hidden] { display: none; }
 .rv-card::after { content: '“'; position: absolute; top: 6px; right: 22px; font-family: var(--f-num); font-weight: 900; font-size: 84px; line-height: 1; color: var(--teal-2); pointer-events: none; }
 .rv-tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-dark); background: var(--cream); padding: 6px 10px; border-radius: 999px; }
@@ -1523,3 +1523,6 @@ html.at-foot body { background: #07142A; }
 /* Denisa 7. 12. večer: mátové puntíky mezi názvy bank; polohu v mezeře dopočítá app.js, na začátku řádku puntík není */
 .banky-txt li { position: relative; }
 .banky-txt li.dot::before { content: ''; position: absolute; left: var(--dx); top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); transform: translate(-50%, -50%); }
+
+/* Vojta 8. 12.: karty recenzí bez stínu; plynulý samovolný posun – zbytek pixelu (viz app.js) */
+.rv-rail.rv-auto .rv-card { transform: translate3d(var(--rv-sub, 0px), 0, 0); }
