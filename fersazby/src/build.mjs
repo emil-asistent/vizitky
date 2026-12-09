@@ -148,7 +148,7 @@ const footer = (home = false) => {
   <div class="wrap ff-top">
     <div class="ff-brand">
       ${logo('logo-light')}
-      <p class="ff-claim">Srovnání nových úvěrů, konsolidací a&nbsp;hypoték. Sazbu vám vyjednáme nezávazně a&nbsp;zdarma.</p>
+      <p class="ff-claim">Srovnání nových úvěrů, konsolidací a&nbsp;hypoték.</p>
       <div class="ff-act">
         <a class="btn ff-btn" href="${b}#kontakt">${icon('send')}<span>Napsat nám</span></a>
         <a class="ff-mail" href="mailto:${SITE.email}">${SITE.email}</a>
