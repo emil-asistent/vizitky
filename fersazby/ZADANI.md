@@ -143,7 +143,7 @@ Otevřené: v PDF stojí „IP adresa nejdéle 1 hodinu“, server ji kvůli lim
 Otevřené 4. 12.: Vojta se zeptá Denisy, jestli mají do mobilního menu přibýt Jak to funguje, Kdo za tím stojí a Časté dotazy.
 
 ## 13. 12. 2026: WhatsApp Denisa 9.–10. 12. (4 screeny přes iMessage, podklady/denisa-2026-12-13, IMG_5784–5787)
-Hotové LOKÁLNĚ, NEnasazené, čeká na Vojtův pokyn (náhled ze Studia na :8391, formuláře tam nejdou):
+NASAZENO NA OSTROU 13. 12. večer (commit 8f2ef80, Vojta):
 - Nejnižší částka úvěru i konsolidace 100 000 Kč (fotka 4, čt 10. 12. 13:35), úvod i podstránky.
 - Klik na Konsolidace/Úvěr/Hypotéka v menu, patičce i z jiné stránky = stránka sjede úplně nahoru a přepne záložku, nadpis zůstane vidět (fotky 1–2, st 9. 12. 14:07–14:09, výklad Vojty). Funkce `toTop` v app.js.
 - Odstavec `.fine-params` nad reprezentativním příkladem ve srovnání: splatnosti 12–120 / 12–300 (stavební spoření) / 12–360 (hypotéka) a RPSN 4,04–22,2 % (fotky 2–3, st 20:06 a 20:09). Důvod: Google Ads u osobních půjček chce na stránce min./max. splatnost a max. RPSN viditelně a odděleně od příkladu; hypotéky do té zásady nespadají.
