@@ -258,7 +258,7 @@
       out('rozdil', kc(Math.max(0, worst - s.pay)));
     }
     const sv = $('[data-hv="uspora"]', form);
-    if (sv) { const save = s.splatka - s.pay; sv.innerHTML = save > 0 ? `Ušetříte až <b>${kc(save)}</b> měsíčně` : 'Úsporu vám spočítáme osobně'; }
+    if (sv) { const save = s.splatka - s.pay; sv.innerHTML = save > 0 ? `<span>Ušetříte až</span><b>${kc(save)}<small>/měs.</small></b>` : '<span>Úsporu vám spočítáme osobně</span>'; }
     if (form.dataset.mode === 'page' || (form.dataset.mode === 'home' && !form.hidden)) renderOffers(s);
     return s;
   }
@@ -665,11 +665,15 @@
     const fromHash = ANCHOR[location.hash.slice(1)];
     const startCat = fromHash || $('.tabs [role=tab][aria-selected="true"]')?.dataset.tab || svcs[0].dataset.cat;
     showSvc(startCat);
-    // Odkaz na #uver / #konsolidace / #hypoteka (menu, patička) přepne kalkulačku nahoře a dojede k ní (Denisa 6. 12.).
-    const calcTop = () => $('.hv-card [role=tablist]') || $('[role=tablist]') || $('.hv-card');
+    // Odkaz na #uver / #konsolidace / #hypoteka (menu, patička) přepne kalkulačku nahoře (Denisa 6. 12.)
+    // a dojede úplně nahoru, ať je vidět i nadpis „Sazba, která je k vám prostě fér.“ (Denisa st 9. 12. 14:07–14:09, fotky IMG_5784–5785).
+    const toTop = (smooth) => {
+      if (smooth && window.lenis) window.lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: smooth && !still ? 'smooth' : 'auto' });
+    };
     const pickCat = (cat, smooth) => {
       showSvc(cat); const t = tabFor(cat); if (t && t.getAttribute('aria-selected') !== 'true') selectTab(t);
-      requestAnimationFrame(() => (smooth ? goTo(calcTop(), 'start') : calcTop()?.scrollIntoView({ block: 'start' })));
+      requestAnimationFrame(() => toTop(smooth));
     };
     if (fromHash && tabFor(fromHash)) { history.replaceState(null, '', location.pathname + location.search); if (performance.getEntriesByType?.('navigation')?.[0]?.type !== 'reload') setTimeout(() => pickCat(fromHash, false), 0); }
     document.addEventListener('click', (e) => {

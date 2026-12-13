@@ -220,12 +220,13 @@ const term = (name, label, val, min, max, unit) => `
   <div class="range-ends"><span>${min} ${unit}</span><span>${max} ${unit}</span></div>
 </div>`;
 
+// Nejnižší částka úvěru i konsolidace 100 000 Kč (Denisa, WhatsApp čt 10. 12. 13:35, fotka IMG_5787).
 const calcFields = {
   uver: () => `
-    ${money('castka', 'Kolik potřebujete?', 300000, 20000, 2500000, 10000)}
+    ${money('castka', 'Kolik potřebujete?', 300000, 100000, 2500000, 10000)}
     ${term('mesice', 'Splatnost', 240, 12, 240, 'měs.')}`,
   konsolidace: () => `
-    ${money('castka', 'Kolik celkem dlužíte?', 500000, 50000, 3000000, 10000)}
+    ${money('castka', 'Kolik celkem dlužíte?', 500000, 100000, 3000000, 10000)}
     ${money('splatka', 'Kolik teď měsíčně splácíte?', 9500, 500, 80000, 100)}
     ${term('mesice', 'Nová splatnost', 240, 12, 240, 'měs.')}`,
   hypoteka: () => `
@@ -281,9 +282,9 @@ const hvBox = (name, label, val, min, max, step, unit, id, ends, cls = '') => `
   <div class="range-ends"><span>${ends[0]}</span><span>${ends[1]}</span></div>
 </div>`;
 const HV = {
-  uver: (id) => hvBox('castka', 'Kolik potřebujete?', 300000, 20000, 2500000, 10000, 'Kč', id, ['20 tis.', '2,5 mil.'])
+  uver: (id) => hvBox('castka', 'Kolik potřebujete?', 300000, 100000, 2500000, 10000, 'Kč', id, ['100 tis.', '2,5 mil.'])
     + hvBox('mesice', 'Splatnost', 240, 12, 240, 1, 'měs.', id, ['12 měs.', '240 měs.']),
-  konsolidace: (id) => hvBox('castka', 'Kolik celkem dlužíte?', 500000, 50000, 3000000, 10000, 'Kč', id, ['50 tis.', '3 mil.'])
+  konsolidace: (id) => hvBox('castka', 'Kolik celkem dlužíte?', 500000, 100000, 3000000, 10000, 'Kč', id, ['100 tis.', '3 mil.'])
     + hvBox('splatka', 'Kolik teď měsíčně splácíte?', 9500, 500, 80000, 100, 'Kč', id, ['500 Kč', '80 tis.'])
     + hvBox('mesice', 'Nová splatnost', 240, 12, 240, 1, 'měs.', id, ['12 měs.', '240 měs.']),
   hypoteka: (id) => hvBox('cena', 'Cena nemovitosti', 5000000, 500000, 30000000, 100000, 'Kč', id, ['0,5 mil.', '30 mil.'], 'hv-slim')
@@ -306,8 +307,8 @@ const hvRes = (c) => {
   const pay = pmt(P, r.our, n);
   const worst = Math.max(...r.banks.map(([, x]) => pmt(P, x, n)));
   const second = k === 'konsolidace'
-    ? `<p class="hv-diff hv-save" data-hv="uspora">Ušetříte až <b>${kc(9500 - pay)}</b> měsíčně</p>`
-    : `<p class="hv-diff">o&nbsp;<b data-out="rozdil">${kc(worst - pay)}</b> měsíčně méně než u&nbsp;nejdražší banky</p>`;
+    ? `<p class="hv-diff hv-save" data-hv="uspora"><span>Ušetříte až</span><b>${kc(9500 - pay)}<small>/měs.</small></b></p>`
+    : `<p class="hv-diff"><span>Méně než u&nbsp;nejdražší banky</span><b><span data-out="rozdil">${kc(worst - pay)}</span><small>/měs.</small></b></p>`;
   return `
   <div class="hv-res">
     <div class="hv-res-top">
@@ -617,6 +618,7 @@ const offers = (c) => `
         <button type="button" class="offer-more" data-o="more" hidden>Ukázat všechny banky</button>
       </div>
     </div>
+    <p class="fine fine-params">Doba splatnosti spotřebitelského úvěru je od 12 do 120&nbsp;měsíců, úvěru ze stavebního spoření od 12 do 300&nbsp;měsíců a&nbsp;hypotečního úvěru od 12 do 360&nbsp;měsíců. RPSN od 4,04&nbsp;% do 22,2&nbsp;%.</p>   <!-- Denisa st 9. 12. 20:06 a 20:09 (fotky IMG_5785–5786). Google Ads (osobní půjčky) chce na stránce nejkratší a nejdelší splatnost a nejvyšší RPSN, viditelně a odděleně od reprezentativního příkladu; hypotéky do té zásady nespadají. -->
     ${[['spotreb', c.key !== 'hypoteka', 'Reprezentativní příklad: spotřebitelský úvěr ve výši 300&nbsp;000&nbsp;Kč, doba splatnosti 96&nbsp;měsíců, úroková sazba 3,97&nbsp;%, RPSN 4,04&nbsp;%, měsíční splátka 3&nbsp;653&nbsp;Kč, celková částka splatná spotřebitelem 350&nbsp;688&nbsp;Kč. Uvedené informace jsou pouze orientační, konečné parametry se mohou lišit v&nbsp;závislosti na vaší schopnosti splácet a&nbsp;dalších podmínkách.'],
        ['hypoteka', c.key === 'hypoteka', 'Reprezentativní příklad: hypoteční úvěr ve výši 4&nbsp;000&nbsp;000&nbsp;Kč, doba splatnosti 360&nbsp;měsíců, úroková sazba 5,19&nbsp;%, RPSN 5,32&nbsp;%, měsíční splátka 21&nbsp;940&nbsp;Kč, celková částka splatná spotřebitelem 7&nbsp;898&nbsp;258&nbsp;Kč. Úvěr je zajištěn nemovitostí, sazby se fixují na omezenou dobu. Uvedené informace jsou pouze orientační, konečné parametry se mohou lišit v&nbsp;závislosti na vaší schopnosti splácet a&nbsp;dalších podmínkách.']]
       .map(([k, on, t]) => `<p class="fine fine-ex" data-ex="${k}"${on ? '' : ' hidden'}>${t}</p>`).join('')}   <!-- texty doslova od Denisy 7. 12. (oba obsahují i obecnou větu, samostatná .fine-gen pryč; „splátka“ opraveno na „splatná“, Vojta 7. 12.) -->

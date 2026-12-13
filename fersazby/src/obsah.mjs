@@ -47,10 +47,10 @@ export const CONTENT = {
       p: 'Spotřebitelské úvěry, kreditní karty, kontokorenty i půjčky od nebankovních společností. Výsledkem je jedna splátka u jedné banky.',
       items: [
         // Denisa 27. 11.: nadpis, text a tlačítko přesně podle ní.
-        { name: 'Ulevte rozpočtu od drahých karet', icon: 'card', castka: 80000, mesice: 60,
+        { name: 'Ulevte rozpočtu od drahých karet', icon: 'card', castka: 100000, mesice: 60,
           front: 'Sloučíme zůstatky do jedné přehledné splátky s férovou sazbou.',
           back: 'Kartu vám doplatíme z nového úvěru – bez vysokých úroků a zbytečných poplatků. Pak ji můžete zrušit, nebo nechat bez dluhu.' },
-        { name: 'Kontokorent', icon: 'minus', castka: 50000, mesice: 48,
+        { name: 'Kontokorent', icon: 'minus', castka: 100000, mesice: 48,
           front: 'Věčné minus na běžném účtu.',
           back: 'Z minusu, který nikdy nekončí, se stane splátka s jasným koncem.' },
         { name: 'Úvěry u více bank', icon: 'layers', castka: 400000, mesice: 120,

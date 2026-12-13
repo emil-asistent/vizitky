@@ -141,3 +141,11 @@ Nasazeno na ostrou (commit f5f5967): mobilní menu zpátky na bílém pozadí (r
 Otevřené: v PDF stojí „IP adresa nejdéle 1 hodinu“, server ji kvůli limitům drží až 24 h (opravit v PDF). Přeposílání info@ → fersazby@gmail.com čeká na Vojtovo ano. BulkGate čeká na schválení. Klíčová slova = export Ads z nejsazby.cz, na první kampaň.
 
 Otevřené 4. 12.: Vojta se zeptá Denisy, jestli mají do mobilního menu přibýt Jak to funguje, Kdo za tím stojí a Časté dotazy.
+
+## 13. 12. 2026: WhatsApp Denisa 9.–10. 12. (4 screeny přes iMessage, podklady/denisa-2026-12-13, IMG_5784–5787)
+Hotové LOKÁLNĚ, NEnasazené, čeká na Vojtův pokyn (náhled ze Studia na :8391, formuláře tam nejdou):
+- Nejnižší částka úvěru i konsolidace 100 000 Kč (fotka 4, čt 10. 12. 13:35), úvod i podstránky.
+- Klik na Konsolidace/Úvěr/Hypotéka v menu, patičce i z jiné stránky = stránka sjede úplně nahoru a přepne záložku, nadpis zůstane vidět (fotky 1–2, st 9. 12. 14:07–14:09, výklad Vojty). Funkce `toTop` v app.js.
+- Odstavec `.fine-params` nad reprezentativním příkladem ve srovnání: splatnosti 12–120 / 12–300 (stavební spoření) / 12–360 (hypotéka) a RPSN 4,04–22,2 % (fotky 2–3, st 20:06 a 20:09). Důvod: Google Ads u osobních půjček chce na stránce min./max. splatnost a max. RPSN viditelně a odděleně od příkladu; hypotéky do té zásady nespadají.
+- Výsledkové okno v heru (Vojta 13. 12.): úspora / rozdíl proti nejdražší bance jako vlastní řádek pod čarou (popis vlevo, částka s „/měs.“ vpravo), mezera nad tlačítkem, bez osamoceného „o“. Pod 380 px částka pod popiskem.
+Otevřené: splatnost kalkulačky úvěru 240 vs. spotřebitelský úvěr max. 120, přeposílání info@ → fersazby@gmail.com + faktury Google na info@ (fotka 1, st 14:01). Karty konsolidace (karty, kontokorent) zvednuty na 100 000 Kč, „tečka“ = osamocené „o“ v řádku rozdílu, už pryč (Vojta 13. 12.).

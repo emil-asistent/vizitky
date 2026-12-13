@@ -819,9 +819,10 @@ textarea.txt { resize: vertical; min-height: 92px; line-height: 1.5; font-weight
 .hv-big i { font-style: normal; font-weight: 800; font-size: 17px; line-height: 1; padding-bottom: 7px; color: var(--teal); }
 .hv-rate { text-align: right; }
 .hv-rate b { display: block; margin-top: 7px; font: 900 21px/1.1 var(--f-num); letter-spacing: -.03em; color: var(--teal); white-space: nowrap; }
-.hv-diff { margin-top: 10px; font-size: 13.5px; line-height: 1.35; color: rgba(255, 255, 255, .7); }
-.hv-diff b { font-weight: 800; color: #fff; white-space: nowrap; }
-.hv-save b { color: var(--teal); }
+/* úspora / rozdíl proti nejdražší bance: vlastní řádek pod čarou (text vlevo, částka vpravo) a volné místo nad tlačítkem (Vojta 13. 12.) */
+.hv-diff { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 12px 0 16px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 13.5px; line-height: 1.3; color: rgba(255, 255, 255, .7); }
+.hv-diff b { flex: none; font: 800 16px/1.1 var(--f-num); letter-spacing: -.02em; color: var(--teal); white-space: nowrap; }
+.hv-diff b small { margin-left: 2px; font: 700 12px/1 var(--f); letter-spacing: 0; color: rgba(255, 255, 255, .6); }
 .hv-res .btn-go { margin-top: auto; width: 100%; justify-content: space-between; min-height: 58px; padding: 10px 22px; font-size: 15.5px; background: var(--teal); color: var(--navy); }
 .hv-res .btn-go:hover { background: #fff; }
 /* přetáčení číslic */
@@ -912,9 +913,11 @@ textarea.txt { resize: vertical; min-height: 92px; line-height: 1.5; font-weight
   .hv-res { min-height: 0; padding: 18px 18px 18px; border-radius: 18px; }
   .hv-n { font-size: 42px; }
   .hv-res .btn-go { margin-top: 16px; }
+  .hv-diff { margin-bottom: 0; }
 }
 @media (max-width: 380px) {
   .hv-brand .logo-svg { height: 40px; }
+  .hv-diff { flex-direction: column; align-items: flex-start; gap: 4px; }
   .hv-tabs button { font-size: 13px; }
 }
 /* Užší počítače: v záložkách krátké názvy, ať se nic neuřízne. */
@@ -967,7 +970,7 @@ textarea.txt { resize: vertical; min-height: 92px; line-height: 1.5; font-weight
   .hv-res { min-height: 182px; padding: 16px 20px 16px; }
   .hv-n { font-size: 42px; }
   .hv-big { margin-top: 6px; }
-  .hv-diff { margin-top: 8px; }
+  .hv-diff { margin: 9px 0 13px; padding-top: 9px; }
   .hv-res .btn-go { min-height: 52px; padding: 8px 20px; }
 }
 /* velké monitory: kalkulačka v plné velikosti */
@@ -984,7 +987,7 @@ textarea.txt { resize: vertical; min-height: 92px; line-height: 1.5; font-weight
   .hv-res { min-height: 204px; padding: 20px 22px 22px; }
   .hv-n { font-size: 46px; }
   .hv-big { margin-top: 7px; }
-  .hv-diff { margin-top: 10px; }
+  .hv-diff { margin: 12px 0 16px; padding-top: 11px; }
   .hv-res .btn-go { min-height: 58px; padding: 10px 22px; }
 }
 /* nízká nebo užší okna (běžné notebooky s Windows): kalkulačka nejúspornější */
@@ -1006,7 +1009,8 @@ textarea.txt { resize: vertical; min-height: 92px; line-height: 1.5; font-weight
   .hv-n { font-size: 38px; }
   .hv-big { margin-top: 5px; }
   .hv-rate b { margin-top: 5px; font-size: 19px; }
-  .hv-diff { margin-top: 6px; font-size: 13px; }
+  .hv-diff { margin: 7px 0 11px; padding-top: 7px; font-size: 13px; }
+  .hv-diff b { font-size: 15px; }
   .hv-res .btn-go { min-height: 48px; padding: 6px 18px; font-size: 15px; }
 }
 
@@ -1265,7 +1269,7 @@ html.lenis { scroll-behavior: auto; }
   .hv-hypoteka .hv-fields { grid-template-columns: 1fr 1fr; }
   .hv-res { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 20px; padding: 20px 22px; }
   .hv-res-top { grid-column: 1; }
-  .hv-res .hv-diff { grid-column: 1; }
+  .hv-res .hv-diff { grid-column: 1; margin-bottom: 0; }
   .hv-res .btn-go { grid-column: 2; grid-row: 1 / 3; align-self: end; width: auto; margin-top: 0; padding: 10px 26px; }
   .hv-res-top { justify-content: flex-start; gap: 40px; }
   .hv-rate { text-align: left; }
@@ -1518,6 +1522,8 @@ html.at-foot body { background: #07142A; }
 .lead-form button[hidden] { display: none !important; }
 /* modelový příklad RPSN nad upozorněním (Denisa 5. 12.) */
 .offers .fine-ex{margin-bottom:.35rem}
+.offers .fine-params{margin-bottom:.35rem}
+.offers .fine-params ~ .fine-ex{margin-top:.6rem}
 .offers .fine-ex[hidden]{display:none}
 
 /* Denisa 7. 12. večer: mátové puntíky mezi názvy bank; polohu v mezeře dopočítá app.js, na začátku řádku puntík není */
