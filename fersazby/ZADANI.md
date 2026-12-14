@@ -157,3 +157,4 @@ Otevřené: splatnost kalkulačky úvěru 240 vs. spotřebitelský úvěr max. 1
 - Google výsledky na mobilu jen „Úvěr na cokoliv“, chce i hypotéku (foto 3–4, 9:56): sitelinky volí Google, nejde vynutit.
 - SAB kontakt na reklamy: Filip Kosík, filip.kosik.ext@sabservis.cz, +420 776 236 365 (14. 12. nebyl na příjmu, od 15. 12.).
 - Faktury Google Ads a cookie lišta: bez odpovědi.
+- HOTOVO 14. 12. večer (dc35474, Vojta): obecná věta „Doba splatnosti je od 12 do 360 měsíců podle typu úvěru“; info@ → fersazby@gmail.com teď včetně nevyžádané pošty (sieve id 13). Filipovi Kosíkovi volat až při ověření finančních služeb v Ads.
