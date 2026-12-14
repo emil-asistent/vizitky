@@ -149,3 +149,11 @@ NASAZENO NA OSTROU 13. 12. večer (commit 8f2ef80, Vojta):
 - Odstavec `.fine-params` nad reprezentativním příkladem ve srovnání: splatnosti 12–120 / 12–300 (stavební spoření) / 12–360 (hypotéka) a RPSN 4,04–22,2 % (fotky 2–3, st 20:06 a 20:09). Důvod: Google Ads u osobních půjček chce na stránce min./max. splatnost a max. RPSN viditelně a odděleně od příkladu; hypotéky do té zásady nespadají.
 - Výsledkové okno v heru (Vojta 13. 12.): úspora / rozdíl proti nejdražší bance jako vlastní řádek pod čarou (popis vlevo, částka s „/měs.“ vpravo), mezera nad tlačítkem, bez osamoceného „o“. Pod 380 px částka pod popiskem.
 Otevřené: splatnost kalkulačky úvěru 240 vs. spotřebitelský úvěr max. 120, přeposílání info@ → fersazby@gmail.com + faktury Google na info@ (fotka 1, st 14:01). Karty konsolidace (karty, kontokorent) zvednuty na 100 000 Kč, „tečka“ = osamocené „o“ v řádku rozdílu, už pryč (Vojta 13. 12.).
+
+## 14. 12. 2026: WhatsApp Denisa (podklady/denisa-2026-12-14, IMG_5788–5792 + iMessage 17:25)
+- Menu nahoře OK (foto 2, 9:51). Splatnost kalkulačky nechat 240 u úvěru i konsolidace (foto 2, 9:51; foto 5, 9:57).
+- Přeposílání info@ → Gmail ANO, „jak u mého pracovního mailu“ (foto 3, 9:54); „gmaily“ = jen fersazby@gmail.com, nebo i její osobní? čeká na Vojtu.
+- Text splatností: ptá se, zda rozlišovat typy úvěru (foto 1, 9:50); návrh obecné věty 12–360 měsíců čeká na Vojtu.
+- Google výsledky na mobilu jen „Úvěr na cokoliv“, chce i hypotéku (foto 3–4, 9:56): sitelinky volí Google, nejde vynutit.
+- SAB kontakt na reklamy: Filip Kosík, filip.kosik.ext@sabservis.cz, +420 776 236 365 (14. 12. nebyl na příjmu, od 15. 12.).
+- Faktury Google Ads a cookie lišta: bez odpovědi.
