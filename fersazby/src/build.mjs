@@ -244,8 +244,8 @@ const calcFields = {
 };
 
 const result = (key) => key === 'konsolidace'
-  ? `<div class="calc-res"><div><span>Nová splátka od</span><b data-out="splatka">—</b></div><div class="calc-save"><span>Ušetříte až</span><b data-out="uspora">—</b></div></div>`
-  : `<div class="calc-res"><div><span>Splátka od</span><b data-out="splatka">—</b></div><div><span>Sazba od</span><b data-out="sazba">${pct(RATES[key].our)}</b></div></div>`;
+  ? `<div class="calc-res"><div><span>Nová splátka od</span> <b data-out="splatka">—</b></div><div class="calc-save"><span>Ušetříte až</span> <b data-out="uspora">—</b></div></div>`
+  : `<div class="calc-res"><div><span>Splátka od</span> <b data-out="splatka">—</b></div><div><span>Sazba od</span> <b data-out="sazba">${pct(RATES[key].our)}</b></div></div>`;
 
 const calcPanel = (c, id, mode) => `
 <form class="calc" data-cat="${c.key}" data-slug="${c.slug}" data-mode="${mode}" id="calc-${id}" ${mode === 'home' && c.key !== ACTIVE[0].key ? 'hidden' : ''} novalidate>
@@ -604,11 +604,11 @@ const offers = (c) => `
       </div>
       <p class="offers-for" data-offers-for></p>
     </div>
-    <div class="offers-grid">
+    <div class="offers-grid" data-nosnippet>   <!-- čísla z kalkulačky Google neukazuje v popisku výsledku, bere popis stránky (Denisa 19. 12.); mezery mezi prvky níž jsou kvůli strojovému čtení -->
       <article class="offer-ours">
         <p class="offer-tag" data-o="tag">${c.home ? c.name : 'Fér sazba'}</p>
-        <p class="offer-rate"><span data-o="our-rate">${pct(RATES[c.key].our)}</span><small>úroková sazba od</small></p>
-        <p class="offer-pay"><span>Měsíční splátka od</span><b data-o="our-pay">—</b></p>
+        <p class="offer-rate"><span data-o="our-rate">${pct(RATES[c.key].our)}</span> <small>úroková sazba od</small></p>
+        <p class="offer-pay"><span>Měsíční splátka od</span> <b data-o="our-pay">—</b></p>
         <p class="offer-diff" data-o="our-save"></p>
         <a class="btn btn-go" href="#formular"><span>Mám zájem o fér sazbu</span>${icon('arrow')}</a>
       </article>
@@ -629,10 +629,10 @@ const offers = (c) => `
 const statBand = (c) => `
 <section class="stats" aria-label="FérSazby v číslech">
   <div class="wrap stats-in">
-    <div><b>${pct(RATES[c.key].our).replace(' %', '<small>%</small>')}</b><span>sazba od</span></div>
-    <div><b>${RATES[c.key].banks.length}</b><span>bank ve srovnání</span></div>
-    <div><b>${SITE.clients.replace('+', '<small>+</small>')}</b><span>spokojených klientů</span></div>
-    <div><b>${SITE.volume.replace('+', '<small>+</small>')}</b><span>Kč v&nbsp;úvěrech a&nbsp;hypotékách</span></div>
+    <div><b>${pct(RATES[c.key].our).replace(' %', '<small>%</small>')}</b> <span>sazba od</span></div>
+    <div><b>${RATES[c.key].banks.length}</b> <span>bank ve srovnání</span></div>
+    <div><b>${SITE.clients.replace('+', '<small>+</small>')}</b> <span>spokojených klientů</span></div>
+    <div><b>${SITE.volume.replace('+', '<small>+</small>')}</b> <span>Kč v&nbsp;úvěrech a&nbsp;hypotékách</span></div>
   </div>
 </section>`;
 
@@ -738,10 +738,12 @@ const catSection = (c, i) => {
 // Jen fakta, která jsou na webu nebo v obchodních podmínkách; FAQ přesně podle viditelných dotazů.
 const strip = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const ORG = SITE.url + '/#org', WEB = SITE.url + '/#web';
+// Lidé hledají i „fer sazby“ dvěma slovy (Denisa 19. 12.), Google to opravuje na „fed sazby“.
+const ALT = ['FérSazby', 'Fér sazby', 'Fer sazby', 'fersazby.cz'];
 const ld = ({ path = '/', title, desc, crumb, svc = null, faqOn = true } = {}) => {
   const url = SITE.url + (path === '/' ? '/' : path);
   const graph = [
-    { '@type': 'FinancialService', '@id': ORG, name: 'FérSazby.cz', alternateName: 'FérSazby', url: SITE.url + '/',
+    { '@type': 'FinancialService', '@id': ORG, name: 'FérSazby.cz', alternateName: ALT, url: SITE.url + '/',
       logo: SITE.url + '/icon-512.png', image: SITE.url + '/assets/og.jpg', email: SITE.email, telephone: SITE.phone.replace(/\s/g, ''),
       description: 'Zprostředkování a srovnání spotřebitelských úvěrů, konsolidací půjček a hypoték u bank v České republice. Konzultace online i telefonicky po celé ČR.',
       address: { '@type': 'PostalAddress', streetAddress: 'U Nemocnice 2388', addressLocality: 'Frýdek-Místek', postalCode: '738 01', addressCountry: 'CZ' },
@@ -749,7 +751,7 @@ const ld = ({ path = '/', title, desc, crumb, svc = null, faqOn = true } = {}) =
       knowsAbout: ['konsolidace půjček', 'sloučení půjček', 'refinancování úvěrů', 'spotřebitelský úvěr', 'hypotéka', 'refinancování hypotéky'],
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.phone.replace(/\s/g, ''), email: SITE.email, areaServed: 'CZ', availableLanguage: 'cs' },
       hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Služby FérSazby', itemListElement: ACTIVE.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: `${SITE.url}/${c.slug}` } })) } },
-    { '@type': 'WebSite', '@id': WEB, url: SITE.url + '/', name: 'FérSazby.cz', inLanguage: 'cs', publisher: { '@id': ORG } },
+    { '@type': 'WebSite', '@id': WEB, url: SITE.url + '/', name: 'FérSazby.cz', alternateName: ALT, inLanguage: 'cs', publisher: { '@id': ORG } },
     { '@type': 'WebPage', '@id': url + '#stranka', url, name: title, description: desc, inLanguage: 'cs', isPartOf: { '@id': WEB }, about: { '@id': ORG },
       ...(crumb ? { breadcrumb: { '@id': url + '#drobecky' } } : {}), ...(svc ? { mainEntity: { '@id': url + '#sluzba' } } : {}) },
   ];
@@ -765,7 +767,7 @@ const SVC_TYPE = { konsolidace: 'Konsolidace půjček a úvěrů', uver: 'Spotř
 // Jedna stránka (Denisa 27. 11.): kalkulačka → loga bank (Denisa 2. 12.: „přehoďte banky zpátky, jak to bylo“) → srovnání bank → poptávka,
 // pak JEN jedna služba podle výběru v menu nebo v kalkulačce (ne všechny tři pod sebou), Proč přes FérSazby, Jak to funguje,
 // recenze, Kdo za tím stojí, časté dotazy a kontakt (pořadí podle Denisy, WhatsApp 27. 11. 22:03).
-const home = () => typo(`${head({ title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld({ path: '/', title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazba od ${pct(MIN_RATE)}.` }) + '\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
+const home = () => typo(`${head({ title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazby od ${pct(MIN_RATE)}.`, path: '/', extraHead: ld({ path: '/', title: 'FérSazby.cz | Konsolidace půjček, úvěr a hypotéka za fér sazbu', desc: `Konsolidace půjček, úvěr na cokoliv i hypotéka. Spočítejte si splátku a podívejte se, kolik byste platili u jednotlivých bank. Fér sazby od ${pct(MIN_RATE)}.` }) + '\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-pokoj-1536.webp" media="(min-width: 861px)">\n<link rel="preload" as="image" fetchpriority="high" href="/assets/hero-pokoj-m-900.webp" media="(max-width: 860px)">' })}
 <body class="pg-home">
 ${header('', false, true)}
 <main id="obsah">

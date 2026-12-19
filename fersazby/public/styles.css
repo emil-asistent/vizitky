@@ -274,7 +274,7 @@ select.txt { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg x
 .phero-bg { position: absolute; inset: 0 0 0 40%; background: var(--img) center / cover no-repeat; z-index: -1; opacity: .5; }
 .phero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy), rgba(13, 31, 58, .55) 50%, rgba(13, 31, 58, .35)); }
 .phero-in { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 56px; align-items: center; }
-.phero h1 { font-size: clamp(40px, 5.6vw, 78px); line-height: 1; letter-spacing: -.045em; font-weight: 800; max-width: 12ch; }
+.phero h1 { font-size: clamp(40px, 5.6vw, 78px); line-height: 1.1; letter-spacing: -.045em; font-weight: 800; max-width: 12ch; }
 .crumbs { display: flex; gap: 10px; font-size: 13px; color: rgba(255, 255, 255, .55); margin-bottom: 26px; }
 .crumbs a { text-decoration: none; }
 .crumbs a:hover { color: #fff; }

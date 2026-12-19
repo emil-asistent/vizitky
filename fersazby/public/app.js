@@ -258,7 +258,7 @@
       out('rozdil', kc(Math.max(0, worst - s.pay)));
     }
     const sv = $('[data-hv="uspora"]', form);
-    if (sv) { const save = s.splatka - s.pay; sv.innerHTML = save > 0 ? `<span>Ušetříte až</span><b>${kc(save)}<small>/měs.</small></b>` : '<span>Úsporu vám spočítáme osobně</span>'; }
+    if (sv) { const save = s.splatka - s.pay; sv.innerHTML = save > 0 ? `<span>Ušetříte až</span> <b>${kc(save)}<small>/měs.</small></b>` : '<span>Úsporu vám spočítáme osobně</span>'; }
     if (form.dataset.mode === 'page' || (form.dataset.mode === 'home' && !form.hidden)) renderOffers(s);
     return s;
   }
@@ -282,7 +282,7 @@
       const base = worst ? (s.pay / worst) * 100 : 0, over = worst ? ((r.pay - s.pay) / worst) * 100 : 0;
       const lg = (window.FS_LOGOS || {})[r.bank];
       const name = lg ? `<img class="ol-logo" src="/assets/banky/${lg[0]}" alt="" style="height:${lg[1]}px" decoding="async"><span class="sr">${r.bank}</span>` : r.bank;
-      return `<li><span class="ol-bank" title="${r.bank}">${name}</span><span class="ol-bar" role="img" aria-label="Navíc ${kc(r.pay - s.pay)} měsíčně"><i class="b0" style="width:${base.toFixed(1)}%"></i><i class="b1" style="width:${over.toFixed(1)}%;animation-delay:${i * 50}ms"></i></span><span class="ol-rate">${pct(r.rate)}</span><span class="ol-pay"><b>${kc(r.pay)}</b><small>+${kc(r.pay - s.pay)}</small></span></li>`;
+      return `<li><span class="ol-bank" title="${r.bank}">${name}</span> <span class="ol-bar" role="img" aria-label="Navíc ${kc(r.pay - s.pay)} měsíčně"><i class="b0" style="width:${base.toFixed(1)}%"></i><i class="b1" style="width:${over.toFixed(1)}%;animation-delay:${i * 50}ms"></i></span> <span class="ol-rate">${pct(r.rate)}</span> <span class="ol-pay"><b>${kc(r.pay)}</b> <small>+${kc(r.pay - s.pay)}</small></span></li>`;
     }).join('');
     const more = $('[data-o="more"]');
     if (more && !list.dataset.all) { list.classList.add('short'); more.hidden = rows.length <= 5; more.textContent = `Ukázat všech ${rows.length} bank`; }

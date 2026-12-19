@@ -158,3 +158,9 @@ Otevřené: splatnost kalkulačky úvěru 240 vs. spotřebitelský úvěr max. 1
 - SAB kontakt na reklamy: Filip Kosík, filip.kosik.ext@sabservis.cz, +420 776 236 365 (14. 12. nebyl na příjmu, od 15. 12.).
 - Faktury Google Ads a cookie lišta: bez odpovědi.
 - HOTOVO 14. 12. večer (dc35474, Vojta): obecná věta „Doba splatnosti je od 12 do 360 měsíců podle typu úvěru“; info@ → fersazby@gmail.com teď včetně nevyžádané pošty (sieve id 13). Filipovi Kosíkovi volat až při ověření finančních služeb v Ads.
+
+## 19. 12. 2026: WhatsApp Denisa (podklady/denisa-2026-12-19, IMG_5813–5816, mailem od Vojty) – JEN ROZBOR, nic neupraveno
+- Google Ads: účet 552-826-2890 je ověřený (mail od Googlu na foto 1, číslo sedí s naším účtem, ocid 8718144692). Ptá se, zda bude vše hotové do konce roku a od Nového roku se spustí. Web ještě jednou celý zkontroluje.
+- „3,97 %úroková sazba“, „od1 813 Kč“ ve výsledku Googlu (foto 2): není to Ads, ale běžné hledání, Google si text bere z bloku `.offer-ours` (build.mjs `offers()`), kde mezi prvky chybí v HTML mezera. Na stránce to není vidět. Oprava: mezery + `data-nosnippet` na blok, aby Google bral popis stránky.
+- „fer sazby“ Google opravuje na „fed sazby“ (foto 3), „fer-sazby“ web najde. Není to chyba webu, dá se jen podpořit (alternateName, „Fér sazby“ dvěma slovy v textu) nebo koupit v Ads.
+- Řádkování nadpisů podstránek (foto 4): v CSS všude stejné (38/38 px, změřeno ve WebKitu na 390 i 430 px), užší dojem dělají písmena p, y, j sahající pod řádek.
