@@ -435,6 +435,8 @@ const FAQ = [
   ['Co všechno můžu sloučit?', 'Spotřebitelské úvěry, kreditní karty, kontokorenty i půjčky od nebankovních společností. Výsledkem je jedna splátka u jedné banky.'],
   ['Co když mi v bance zamítli úvěr, půjde to u vás řešit?', 'Ano, u nás již zamítnutý úvěr v bance není žádným problémem.'],
   ['Co když vím, že nemám dostatečný příjem?', 'I s tímto si poradíme – známe metodiky jednotlivých bank, které příjmy i výdaje započítávají různě, a prověříme, kde to lze nastavit tak, aby žádost dávala smysl.'],
+  // Denisa 20. 12.: „Dejte to tam do těch častých dotazů. Zkusíme to.“ (aby Google poznal i „fér sazby“ dvěma slovy)
+  ['Kde najdu fér sazby na úvěr?', 'Fér sazby hledáme u bank i dalších poskytovatelů za vás. Stačí vyplnit krátkou poptávku a ozveme se vám.'],
 ];
 
 const faq = (key) => `
