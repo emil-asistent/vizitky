@@ -166,3 +166,9 @@ Otevřené: splatnost kalkulačky úvěru 240 vs. spotřebitelský úvěr max. 1
 - Řádkování nadpisů podstránek (foto 4): v CSS všude stejné (38/38 px, změřeno ve WebKitu na 390 i 430 px), užší dojem dělají písmena p, y, j sahající pod řádek.
 - HOTOVO 19. 12. na ostré (022dccf, Vojta): mezery mezi čísly a popisky (build.mjs, app.js), `data-nosnippet` na `.offers-grid`, `.phero h1` line-height 1.1, alternateName „Fér sazby / Fer sazby“ a popis úvodu „Fér sazby od 3,97 %“. Viditelné texty beze změny. Odpověď Denise: návrh dán Vojtovi do chatu.
 - 19. 12. Vojta odeslal zprávu Denise i mail do SAB. ČEKÁ SE: (1) Denisa, zda smí do části Kdo za tím stojí přibýt věta „Fér sazby hledáme u bank i dalších poskytovatelů za vás.“ a zda po projití webu nemá další připomínky, (2) SAB, ověření finančních služeb pro Google Ads. Kampaň zatím nezačatá, plán jen textová reklama ve vyhledávání, spuštění nejdřív první pracovní týden v lednu. Od 1. 2. 2027 varování v reklamě na úvěry (zákon 217/2026 Sb.).
+
+## 20. 12. 2026: WhatsApp Denisa (podklady/denisa-2026-12-20, IMG_5821–5823, mailem od Vojty)
+- Na zprávu z 19. 12. „Je to v pořádku.“ K větě „Fér sazby hledáme u bank i dalších poskytovatelů za vás.“ se ptá, kde by byla a zda je kvůli hledání „fer sazby“ na Googlu. Výslovné ano zatím NEDALA, na web nepřidávat.
+- Návrh umístění: Kdo za tím stojí, pod nadpisem „Působíme po celé České republice“, MÍSTO první věty „Portál FérSazby srovnává nabídky bank a dalších poskytovatelů za vás.“ (říká skoro totéž).
+- Ptá se, zda už jsou v Google Ads klíčová slova (nejsou, kampaň nezačatá, její exporty jsou v podklady/denisa-2026-12-03) a nabízí přístup do Ads účtu nejsazby. Návrh: ano, přístup jen pro čtení pro fersazby@gmail.com, ne heslo; ověřit, že účet patří jí.
+- Odpověď Denise: návrh dán Vojtovi do chatu, odeslání nepotvrzeno. SAB se v Gmailu neozval.
